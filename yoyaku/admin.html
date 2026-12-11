@@ -348,7 +348,7 @@ function closeAll(){$('#dr').classList.remove('on');$('#md').classList.remove('o
 $('#ov').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 /* ---------- 電話予約 ---------- */
 function openMd(pre){
-  pre=pre||{};const sl=K.slotsFor(V.date);
+  pre=pre||{};pre.time=pre.time||(V.meal==='lunch'&&K.isWeekend(V.date)?'11:30':'18:00');const sl=K.slotsFor(V.date);
   $('#md').innerHTML='<h2 id="mdh">電話予約を入れる</h2><div class="fg">'+
    '<div><label for="m-date">日付</label><input type="date" id="m-date" value="'+V.date+'" min="'+K.today()+'"></div>'+
    '<div><label for="m-time">時間</label><select id="m-time"></select></div>'+
@@ -368,7 +368,7 @@ function openMd(pre){
     const s=K.findSeats(st,{date:d,time:t,people:n,type:ty,plan:pl});
     if(!s){a.className='avail n';a.textContent='この時間・人数では、'+K.SEATS[ty].name+'が空いていません';return null}
     a.className='avail y';a.textContent='空いています:'+s.map(K.resLabel).join('・')+'(〜'+K.m2t(K.t2m(t)+p.stay)+')';return s};
-  $('#md').querySelectorAll('select,input').forEach(e=>e.addEventListener('change',()=>{if(e.id==='m-date')fillT();chk()}));
+  $('#md').querySelectorAll('select,input').forEach(e=>e.addEventListener('change',()=>{if(e.id==='m-date')fillT();if(e.id==='m-time'||e.id==='m-date'){const ml=K.mealOf($('#m-time').value);if(K.plan($('#m-plan').value).meal!==ml)$('#m-plan').value=ml==='lunch'?'lunch':'koyomi'}chk()}));
   if(pre.time&&K.mealOf(pre.time)==='lunch')$('#m-plan').value='lunch';
   chk();
   $('#mcancel').onclick=closeAll;
