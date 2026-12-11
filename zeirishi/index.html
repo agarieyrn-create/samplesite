@@ -594,11 +594,10 @@ footer .copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,
   steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));
   bar.style.width=((i+1)/steps.length*100)+'%';
   day.textContent=steps[i].dataset.t;dayl.textContent=steps[i].dataset.l};
- /* 見出しが画面の中央付近にある間だけ文字をはっきり表示し、上の見出しと重ならないよう早めに薄くする */
- const so=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target.closest('.step');
-  if(e.isIntersecting){setStep(steps.indexOf(s));s.classList.add('on');s.classList.remove('past')}
-  else{s.classList.remove('on');s.classList.toggle('past',e.boundingClientRect.top<innerHeight/2)}}),{rootMargin:'-35% 0px -35% 0px'});
- if(shot)steps.forEach(s=>s.classList.add('on'));else steps.forEach(s=>so.observe(s.querySelector('h3')));
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ /* 読み終えた説明文は、上の見出しに重なる手前で消す */
+ const po=new IntersectionObserver(es=>es.forEach(e=>{e.target.closest('.step').classList.toggle('past',!e.isIntersecting&&e.boundingClientRect.top<innerHeight/2)}),{rootMargin:'-30% 0px 0px 0px'});
+ if(shot)steps.forEach(s=>s.classList.add('on'));else steps.forEach(s=>{so.observe(s);po.observe(s.querySelector('h3'))});
 
  /* 3. セクションごとに背景色をゆっくり変える */
  const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
