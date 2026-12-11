@@ -31,3 +31,6 @@
 ## サンプルを追加するとき
 
 新しいフォルダ(例: `salon/`)を作り、`index.html` と `images/` を入れます。トップの `index.html` にカードを1つ足せば一覧に並びます。新しいページにも `<meta name="robots" content="noindex,nofollow">` を入れてください。
+
+## 作り方のスキル
+`skills/motion-site/SKILL.md` に、このスタイルでサイトを作る手順をまとめています(Duet などのAIが読んで同じスタイルで作れます)。
