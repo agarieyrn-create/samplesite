@@ -491,6 +491,7 @@ footer .logo b{color:#fff}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
   e.target.querySelectorAll('.gb i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(location.search.includes('shot'))document.querySelectorAll('.rv').forEach(e=>{e.classList.add('in');e.querySelectorAll('.gb i').forEach(i=>i.style.width=i.dataset.w+'%')});
  // before / after
  const data=[
   {pl:'浦添市・マンション2LDK',h:'引っ越し前に、使わない家具と衣類をまとめて回収',d:[['作業','スタッフ2名・約3時間'],['プラン','2tトラック積み放題'],['料金','<b>64,800</b>円(買取 15,000円を値引き)']],v:'エレベーターのない4階でしたが、階段の追加料金なしで運び出しました。'},

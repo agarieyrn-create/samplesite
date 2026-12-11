@@ -458,6 +458,7 @@ footer .logo b{color:#fff}footer .logo small{color:#9fb0bc}
   if(t.classList.contains('cnt')&&!rm){const n=+t.dataset.n,u=t.querySelector('span').outerHTML,s=performance.now();
    const step=now=>{const p=Math.min(1,(now-s)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));t.innerHTML=v+u;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv,.cnt').forEach(el=>io.observe(el));
+ if(location.search.includes('shot'))document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('fmsg').textContent='これはサンプルのため、送信はされません。'});
 })();
 </script>
