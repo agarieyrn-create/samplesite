@@ -165,6 +165,7 @@ body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-30deg)}
 .step{min-height:100svh;display:flex;align-items:center}
 .step .box{margin-left:max(24px,calc((100% - 1180px)/2));max-width:470px;padding-right:24px;opacity:.15;transform:translateY(30px);transition:opacity .9s,transform .9s}
 .step.on .box{opacity:1;transform:none}
+.step.past .box{opacity:0;transform:translateY(-20px)}
 .step .lb{color:var(--brass-l)}
 .step h3{font-size:clamp(22px,2.7vw,31px);margin:10px 0 18px}
 .step p{font-size:15px;opacity:.9}
@@ -595,7 +596,8 @@ footer .copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,
   day.textContent=steps[i].dataset.t;dayl.textContent=steps[i].dataset.l};
  /* 見出しが画面の中央付近にある間だけ文字をはっきり表示し、上の見出しと重ならないよう早めに薄くする */
  const so=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target.closest('.step');
-  if(e.isIntersecting){setStep(steps.indexOf(s));s.classList.add('on')}else s.classList.remove('on')}),{rootMargin:'-35% 0px -35% 0px'});
+  if(e.isIntersecting){setStep(steps.indexOf(s));s.classList.add('on');s.classList.remove('past')}
+  else{s.classList.remove('on');s.classList.toggle('past',e.boundingClientRect.top<innerHeight/2)}}),{rootMargin:'-35% 0px -35% 0px'});
  if(shot)steps.forEach(s=>s.classList.add('on'));else steps.forEach(s=>so.observe(s.querySelector('h3')));
 
  /* 3. セクションごとに背景色をゆっくり変える */
