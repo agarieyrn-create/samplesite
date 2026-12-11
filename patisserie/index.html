@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>こもれび菓子店｜浦添市の洋菓子店・ケーキ屋</title>
+<meta name="description" content="架空の洋菓子店のサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* 写真の読み込み: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#3a2b26;--sub:#6e5d55;--mute:#9a8a82;
+  --cream:#fbf6ef;--paper:#fffdf9;--line:#eadfd3;
+  --berry:#c4465a;--berry-d:#a8354a;--berry-p:#f8e6e6;
+  --pista:#8aa57a;--cocoa:#5b3d32;
+  --bg:var(--cream);
+  --max:1160px;
+  --fz-en:"Cormorant Garamond",serif;
+  --fz-h:"Zen Old Mincho",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:16px;line-height:1.95;letter-spacing:.05em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.2s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-h);font-weight:500;line-height:1.6;margin:0;letter-spacing:.1em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+.en{font-family:var(--fz-en);font-style:italic;font-weight:500;letter-spacing:.06em}
+.sample{background:var(--cocoa);color:#f3e7dc;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,color .4s;color:#fff}
+header.on{background:rgba(251,246,239,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;width:min(1280px,100% - 40px);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font-family:var(--fz-h);font-weight:700;font-size:19px;letter-spacing:.16em;line-height:1.3}
+.logo small{display:block;font-family:var(--fz-en);font-style:italic;font-size:13px;letter-spacing:.12em;opacity:.8;line-height:1}
+.gnav{display:flex;align-items:center;gap:30px;font-size:14px}
+.gnav a{text-decoration:none;position:relative}
+.gnav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.gnav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 26px;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .3s,transform .3s;letter-spacing:.08em}
+.btn-b{background:var(--berry);color:#fff}
+.btn-b:hover{background:var(--berry-d);transform:translateY(-2px)}
+.btn-o{border:1px solid currentColor}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:1.5px;background:currentColor;margin:6px 0;transition:transform .3s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--cream);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:40px;font-family:var(--fz-h);font-size:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen header{color:var(--ink)}
+body.dopen .menu i:first-child{transform:translateY(3.75px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+
+/* ---------- hero (自動で切り替わる写真) ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#2a1e1a}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(30,18,14,.45) 0%,rgba(30,18,14,0) 30%,rgba(30,18,14,0) 45%,rgba(30,18,14,.7) 100%)}
+.hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));bottom:clamp(96px,14vh,150px);right:24px}
+.hcopy .en{font-size:clamp(17px,1.8vw,21px);opacity:.9}
+.hcopy h1{font-size:clamp(30px,4.6vw,56px);margin-top:10px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hcopy h1 span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hcopy h1 span:nth-child(2){animation-delay:.25s}
+.hcopy p.lead{margin-top:14px;font-size:clamp(14px,1.3vw,16px);opacity:0;animation:fade 1.4s .8s forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes fade{to{opacity:.92}}
+.hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:clamp(40px,6vh,60px);display:flex;align-items:center;gap:18px;font-size:13px}
+.hcap .t{min-width:11em;text-align:right;transition:opacity .6s}
+.dots{display:flex;gap:8px}
+.dots button{width:36px;height:2px;padding:10px 0;background:none;border:0;cursor:pointer;position:relative}
+.dots button::before,.dots button::after{content:"";position:absolute;left:0;top:9px;height:2px;background:rgba(255,255,255,.35);width:100%}
+.dots button::after{background:#fff;width:0}
+.dots button.on::after{animation:bar var(--dur,6s) linear forwards}
+@keyframes bar{to{width:100%}}
+.scroll{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--fz-en);font-style:italic;font-size:13px;letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85}
+.scroll i{width:1px;height:38px;background:rgba(255,255,255,.4);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;inset:0;background:#fff;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* ---------- 共通の見出し・ふわっと表示 ---------- */
+section{position:relative}
+.sec{padding:clamp(88px,11vw,140px) 0}
+.ttl{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.ttl .en{display:block;color:var(--berry);font-size:19px}
+.ttl h2{font-size:clamp(24px,3vw,34px);margin-top:4px}
+.ttl p{margin-top:16px;color:var(--sub);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* ---------- intro ---------- */
+.intro{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,90px);align-items:center}
+.intro .ph{position:relative}
+.intro .ph img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.intro .ph .sub{position:absolute;width:46%;right:-8%;bottom:-10%;aspect-ratio:1;border:8px solid var(--paper);border-radius:4px;box-shadow:0 24px 50px -30px rgba(60,30,20,.5)}
+.intro h2{font-size:clamp(24px,2.8vw,32px);line-height:1.8}
+.intro p{color:var(--sub);margin-top:24px}
+.intro .sign{margin-top:28px;font-family:var(--fz-h);font-size:15px}
+.intro .sign small{display:block;color:var(--mute);font-family:"Zen Kaku Gothic New";font-size:12.5px}
+
+/* ---------- story (スクロールで背景が変わる) ---------- */
+.story{position:relative;color:#fff;background:#2a1e1a}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage .bg{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.stage .bg.on{opacity:1}
+.stage .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 10s ease-out}
+.stage .bg.on img{transform:scale(1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,16,12,.72) 0%,rgba(28,16,12,.35) 50%,rgba(28,16,12,.05) 100%)}
+.clock{position:absolute;z-index:2;right:max(24px,calc((100% - 1160px)/2));top:110px;text-align:right}
+.clock b{display:block;font-family:var(--fz-en);font-weight:500;font-size:clamp(54px,8vw,104px);line-height:1;letter-spacing:.02em}
+.clock small{font-size:13px;letter-spacing:.2em;opacity:.85}
+.prog{position:absolute;z-index:2;left:max(24px,calc((100% - 1160px)/2));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.prog i{width:2px;height:28px;background:rgba(255,255,255,.3);transition:background .6s,height .6s}
+.prog i.on{background:#fff;height:48px}
+.steps{position:relative;z-index:3;margin-top:-100svh}
+.step{min-height:100svh;display:flex;align-items:center}
+.step .box{margin-left:max(64px,calc((100% - 1160px)/2 + 48px));max-width:440px;padding-right:24px}
+.step .en{font-size:18px;opacity:.85}
+.step h3{font-size:clamp(24px,3vw,34px);margin:6px 0 18px}
+.step p{font-size:15px;line-height:2.1;opacity:.92}
+.step .box{opacity:.15;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.step.on .box{opacity:1;transform:none}
+
+/* ---------- 今日のケーキ ---------- */
+.cakes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px) clamp(16px,2.4vw,32px)}
+.cake{background:var(--paper);border-radius:4px;overflow:hidden}
+.cake .im{overflow:hidden;aspect-ratio:1}
+.cake .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cake:hover .im img{transform:scale(1.06)}
+.cake .tx{padding:20px 22px 24px}
+.cake .tg{display:inline-block;font-size:11.5px;color:var(--berry);border:1px solid currentColor;border-radius:999px;padding:0 10px;line-height:22px;margin-bottom:8px}
+.cake .tg.g{color:var(--pista)}
+.cake h3{font-size:18px}
+.cake p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.85}
+.cake .pr{margin-top:12px;font-family:var(--fz-en);font-size:20px;color:var(--cocoa)}
+.cake .pr small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--mute);margin-left:4px}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:36px}
+
+/* ---------- ホールケーキ予約 ---------- */
+.order{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;background:var(--paper);border-radius:4px;overflow:hidden}
+.order .im{position:relative;min-height:420px;overflow:hidden}
+.order .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.order .tx{padding:clamp(36px,5vw,64px)}
+.order h2{font-size:clamp(22px,2.6vw,30px)}
+.order .lead{color:var(--sub);margin-top:14px;font-size:15px}
+.flow{list-style:none;padding:0;margin:28px 0 0;counter-reset:f}
+.flow li{position:relative;padding:0 0 22px 58px;counter-increment:f}
+.flow li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:-4px;font-family:var(--fz-en);font-size:30px;color:var(--berry);line-height:1}
+.flow li::after{content:"";position:absolute;left:18px;top:36px;bottom:4px;width:1px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow b{display:block;font-size:15.5px}
+.flow span{font-size:13.5px;color:var(--sub)}
+.sizes{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 28px}
+.sizes span{font-size:13px;background:var(--berry-p);border-radius:6px;padding:4px 12px}
+
+/* ---------- 店内 ---------- */
+.gal{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
+.gal figure{margin:0;overflow:hidden;border-radius:4px;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal .a{grid-row:span 2;aspect-ratio:auto}
+.gal figcaption{position:absolute;left:16px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.eat{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.eat div{border-top:1px solid var(--line);padding-top:18px}
+.eat b{font-family:var(--fz-h);font-weight:500;font-size:17px}
+.eat p{font-size:14px;color:var(--sub);margin-top:6px}
+
+/* ---------- アクセス ---------- */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+.access .ph img{border-radius:4px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.access dl{margin:0;display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line)}
+.access dt,.access dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.access dt{color:var(--sub)}
+.map{margin-top:24px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.8)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta .btn-o{color:var(--ink)}
+
+footer{background:var(--cocoa);color:#eadbd0;padding:64px 0 120px;font-size:13px}
+footer .ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{text-decoration:none;opacity:.85}
+footer .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.75;font-size:12px}
+
+.mbar{display:none}
+
+/* ---------- スマホ ---------- */
+@media (max-width:900px){
+  .gnav{display:none}.menu{display:block}
+  .intro,.order,.access{grid-template-columns:1fr}
+  .intro .ph{margin:0 8% 12% 0}
+  .cakes{grid-template-columns:1fr 1fr}
+  .order .im{min-height:280px}
+  .gal{grid-template-columns:1fr 1fr}.gal .a{grid-column:span 2;grid-row:auto;aspect-ratio:3/2}
+  .eat{grid-template-columns:1fr}
+  .hcap .t{display:none}
+  .stage::after{background:linear-gradient(0deg,rgba(28,16,12,.8) 0%,rgba(28,16,12,.35) 55%,rgba(28,16,12,.15) 100%)}
+  .step{align-items:flex-end;padding-bottom:18svh}
+  .step .box{margin-left:56px}
+  .clock{top:96px}
+  .prog{left:20px}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,246,239,.96);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:12px 8px}
+  .mbar .btn-o{color:var(--ink)}
+}
+@media (max-width:560px){
+  .cakes{grid-template-columns:1fr 1fr;gap:16px 12px}
+  .cake .tx{padding:14px 14px 18px}
+  .cake h3{font-size:15.5px}
+  .cake p{display:none}
+  .access dl{grid-template-columns:6em 1fr}
+}
+
+/* 動きを減らす設定の端末では、切り替えだけ残して動きを止める */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .sl img,.stage .bg img{transform:none!important;transition:none!important}
+  .hcopy h1 span,.hcopy p.lead{animation:none;opacity:1;transform:none;filter:none}
+  .rv,.step .box{opacity:1;transform:none;transition:none}
+  .scroll i::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空の洋菓子店のサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 30h20l-2 6H16z" fill="currentColor" opacity=".9"/><path d="M15 30c0-6 4-10 9-10s9 4 9 10" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="15" r="3.2" fill="#c4465a"/><path d="M24 12c1-2 3-3 4-2" stroke="#8aa57a" stroke-width="1.4" fill="none"/></svg><span><b>こもれび菓子店</b><small>Pâtisserie Komorebi</small></span></a>
+  <nav class="gnav">
+   <a href="#story">お菓子ができるまで</a><a href="#cakes">今日のケーキ</a><a href="#order">ホールケーキ</a><a href="#cafe">イートイン</a><a href="#access">アクセス</a>
+   <a class="btn btn-b" href="#order">ケーキを予約する</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#story">お菓子ができるまで</a><a href="#cakes">今日のケーキ</a><a href="#order">ホールケーキのご予約</a><a href="#cafe">イートイン</a><a href="#access">アクセス・営業時間</a>
+ <a class="btn btn-b" href="tel:0980000000" style="margin-top:12px;font-family:'Zen Kaku Gothic New'">お電話でのご予約</a>
+</div>
+
+<main id="top">
+ <!-- 自動で切り替わる写真(写真の順番・文言は data-cap で変更) -->
+ <section class="hero" aria-label="こもれび菓子店">
+  <div class="sl on" data-cap="朝7時、焼き上がったタルト"><img src="images/hero-1.jpg" data-u="1776797142667-dcee509ff200" data-w="1920" alt="ショーケースに並ぶフルーツタルト"></div>
+  <div class="sl" data-cap="定番のショートケーキ"><img src="images/hero-2.jpg" data-u="1774689407321-7b0ff1c77f85" data-w="1920" alt="いちごのショートケーキ" loading="lazy"></div>
+  <div class="sl" data-cap="通りに面した小さなお店"><img src="images/hero-3.jpg" data-u="1649985396968-094ecbf96076" data-w="1920" alt="青いひさしの店構え" loading="lazy"></div>
+  <div class="sl" data-cap="ひとつずつ、手で仕上げます"><img src="images/hero-4.jpg" data-u="1769596717694-dc2a0a55e5d3" data-w="1920" alt="厨房で仕上げをするパティシエ" loading="lazy"></div>
+  <div class="sl" data-cap="窓際のイートイン席"><img src="images/hero-5.jpg" data-u="1633073490205-27c0ad419a84" data-w="1920" alt="窓の大きなイートインスペース" loading="lazy"></div>
+  <div class="hcopy">
+   <span class="en">Pâtisserie Komorebi — since 2014</span>
+   <h1><span>果物を見てから、</span><br><span>今日のケーキを決めます。</span></h1>
+   <p class="lead">浦添の住宅街にある、小さな洋菓子店です。</p>
+  </div>
+  <div class="hcap"><span class="t" id="cap">朝7時、焼き上がったタルト</span><div class="dots" id="dots"></div></div>
+  <div class="scroll" aria-hidden="true">scroll<i></i></div>
+ </section>
+
+ <!-- ごあいさつ -->
+ <section class="sec" data-bg="#fbf6ef">
+  <div class="wrap intro">
+   <div class="ph rv">
+    <img src="images/intro.jpg" data-u="1549007953-2f2dc0b24019" data-w="900" alt="朝届いたいちご" loading="lazy">
+    <img class="sub" src="images/intro-sub.jpg" data-u="1627308595171-d1b5d67129c4" data-w="500" alt="いちごのケーキ" loading="lazy">
+   </div>
+   <div>
+    <span class="en rv" style="color:var(--berry);font-size:18px">About</span>
+    <h2 class="rv d1">「いつもの」と言ってもらえる<br>ケーキを、毎日。</h2>
+    <p class="rv d2">朝いちばんに市場と農家さんから届いた果物を見て、その日に作るケーキを決めています。いちごの甘さは日によって違うので、クリームの砂糖も少しずつ変えています。</p>
+    <p class="rv d2">誕生日のケーキも、仕事帰りの1個も、同じ手間で作ります。気になるケーキがあれば、ショーケースの前で気軽に声をかけてください。</p>
+    <p class="sign rv d3"><small>オーナーパティシエ</small>比嘉 まどか</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- スクロールで背景が切り替わる -->
+ <section class="story" id="story" aria-label="お菓子ができるまで">
+  <div class="stage">
+   <div class="bg on"><img src="images/story-1.jpg" data-u="1519733870-f96bef9bc85f" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/story-2.jpg" data-u="1583338917451-face2751d8d5" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/story-3.jpg" data-u="1762117863153-6db91d93eb66" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/story-4.jpg" data-u="1772030412680-37184e2f08eb" data-w="1920" alt="" loading="lazy"></div>
+   <div class="clock"><b id="clk">5:30</b><small id="clkl">仕込み</small></div>
+   <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="steps">
+   <div class="step on" data-t="5:30" data-l="仕込み"><div class="box">
+    <span class="en">01 — Morning</span><h3>まだ暗いうちに、<br>生地を仕込む。</h3>
+    <p>スポンジは毎朝その日の分だけ焼きます。クリームの絞りやマカロンの生地づくりも、開店前の静かな時間に済ませます。</p>
+   </div></div>
+   <div class="step" data-t="7:00" data-l="果物が届く"><div class="box">
+    <span class="en">02 — Fruits</span><h3>届いた果物で、<br>今日のケーキが決まる。</h3>
+    <p>冬はいちごとタンカン、夏は県産のマンゴー。届いた果物の色と香りを見て、タルトやケーキの組み合わせを決めます。</p>
+   </div></div>
+   <div class="step" data-t="10:00" data-l="開店"><div class="box">
+    <span class="en">03 — Open</span><h3>ショーケースに、<br>15種類ほどが並びます。</h3>
+    <p>人気のショートケーキは昼過ぎに売り切れることもあります。お取り置きは前日までのお電話で承ります。</p>
+   </div></div>
+   <div class="step" data-t="19:00" data-l="閉店まで"><div class="box">
+    <span class="en">04 — Take out</span><h3>持ち帰って、<br>家で開けるまでが楽しみに。</h3>
+    <p>崩れにくい箱と保冷剤をお付けします。お持ち帰りの時間を伝えていただければ、保冷剤の量を調整します。</p>
+   </div></div>
+  </div>
+ </section>
+
+ <!-- 今日のケーキ -->
+ <section class="sec" id="cakes" data-bg="#fdf1ef">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Today's cakes</span><h2>今日のケーキ</h2><p>季節や果物の入り方によって、並ぶケーキが変わります。</p></div>
+   <div class="cakes">
+    <article class="cake rv"><div class="im"><img src="images/cake-1.jpg" data-u="1602663491496-73f07481dbea" data-w="700" alt="苺のショートケーキ" loading="lazy"></div><div class="tx"><span class="tg">いちばん人気</span><h3>苺のショートケーキ</h3><p>甘さを控えた生クリームと、ふんわりしたスポンジ。いちごは毎朝届いたものだけを使います。</p><div class="pr">¥580<small>税込</small></div></div></article>
+    <article class="cake rv d1"><div class="im"><img src="images/cake-2.jpg" data-u="1611293388250-580b08c4a145" data-w="700" alt="フレジエ" loading="lazy"></div><div class="tx"><span class="tg">冬季限定</span><h3>フレジエ</h3><p>いちごを丸ごと並べ、ピスタチオ入りのバタークリームで包んだフランスの定番。</p><div class="pr">¥680<small>税込</small></div></div></article>
+    <article class="cake rv d2"><div class="im"><img src="images/cake-3.jpg" data-u="1743294856703-b8d4ec96454e" data-w="700" alt="季節のタルト" loading="lazy"></div><div class="tx"><span class="tg g">季節の果物</span><h3>季節のフルーツタルト</h3><p>サクサクのタルト生地にカスタードを詰め、その日いちばんの果物を盛りつけます。</p><div class="pr">¥620<small>税込</small></div></div></article>
+    <article class="cake rv"><div class="im"><img src="images/cake-4.jpg" data-u="1762032313029-7d799c618eae" data-w="700" alt="シュークリーム" loading="lazy"></div><div class="tx"><span class="tg">焼きたて</span><h3>苺のシュー</h3><p>注文を受けてからクリームを詰めるので、皮がサクッとしたまま食べられます。</p><div class="pr">¥380<small>税込</small></div></div></article>
+    <article class="cake rv d1"><div class="im"><img src="images/cake-5.jpg" data-u="1558326567-98ae2405596b" data-w="700" alt="マカロン" loading="lazy"></div><div class="tx"><span class="tg g">ギフトにも</span><h3>マカロン 6個入り</h3><p>塩キャラメル、紅いも、シークヮーサーなど6種類。箱入りで手土産にどうぞ。</p><div class="pr">¥1,650<small>税込</small></div></div></article>
+    <article class="cake rv d2"><div class="im"><img src="images/cake-6.jpg" data-u="1679654596640-c13b7b3c7216" data-w="700" alt="ネイキッドケーキ" loading="lazy"></div><div class="tx"><span class="tg">要予約</span><h3>ネイキッドケーキ</h3><p>クリームを薄く塗ってスポンジを見せた、写真映えするお祝い用のケーキです。</p><div class="pr">¥4,800〜<small>税込</small></div></div></article>
+   </div>
+   <p class="note">価格はすべて税込です。売り切れの際はご容赦ください。</p>
+  </div>
+ </section>
+
+ <!-- ホールケーキ予約 -->
+ <section class="sec" id="order" data-bg="#f6efe6" style="padding-top:0">
+  <div class="wrap">
+   <div class="order rv">
+    <div class="im"><img src="images/order.jpg" data-u="1679654596720-88713073abfd" data-w="1100" alt="ホールケーキを切り分ける様子" loading="lazy"></div>
+    <div class="tx">
+     <span class="en" style="color:var(--berry);font-size:18px">Order</span>
+     <h2>誕生日・記念日の<br>ホールケーキ</h2>
+     <p class="lead">ショートケーキ、チョコレート、季節のタルトから選べます。メッセージプレートとろうそくは無料です。</p>
+     <div class="sizes"><span>4号(2〜4名)¥3,600〜</span><span>5号(4〜6名)¥4,800〜</span><span>6号(6〜8名)¥6,000〜</span></div>
+     <ol class="flow">
+      <li><b>3日前までにご予約</b><span>お電話か店頭で、種類・サイズ・受け取り日時をお伝えください。</span></li>
+      <li><b>メッセージを決める</b><span>プレートの文字(20文字まで)と、ろうそくの本数をお知らせください。</span></li>
+      <li><b>当日、店頭で受け取り</b><span>お支払いは受け取り時です。現金・カード・QR決済が使えます。</span></li>
+     </ol>
+     <div class="cta"><a class="btn btn-b" href="tel:0980000000">電話で予約する 098-000-0000</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 店内 -->
+ <section class="sec" id="cafe" data-bg="#eef1e8">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Eat in</span><h2>窓際で、焼きたてを。</h2><p>店内には8席のイートインがあります。</p></div>
+   <div class="gal">
+    <figure class="a rv"><img src="images/cafe-1.jpg" data-u="1740667893752-a679d86604a1" data-w="1200" alt="窓際の席でくつろぐお客さま" loading="lazy"><figcaption>午後の窓際の席</figcaption></figure>
+    <figure class="rv d1"><img src="images/cafe-2.jpg" data-u="1769655103034-6a8abfa7523b" data-w="800" alt="皿にのったショートケーキ" loading="lazy" style="aspect-ratio:3/2"><figcaption>イートインはお皿でお出しします</figcaption></figure>
+    <figure class="rv d2"><img src="images/cafe-3.jpg" data-u="1495147466023-ac5c588e2e94" data-w="800" alt="色とりどりのタルト" loading="lazy" style="aspect-ratio:3/2"><figcaption>小さなタルトは5種類から</figcaption></figure>
+   </div>
+   <div class="eat">
+    <div class="rv"><b>ドリンクセット</b><p>お好きなケーキに、コーヒーか紅茶を付けて +¥400。</p></div>
+    <div class="rv d1"><b>小さなお子さまも</b><p>子ども用の椅子と取り皿があります。ベビーカーのまま入れます。</p></div>
+    <div class="rv d2"><b>ラストオーダー</b><p>イートインは18:00まで。お持ち帰りは閉店まで承ります。</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- アクセス -->
+ <section class="sec" id="access" data-bg="#fbf6ef">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Access</span><h2>営業時間・アクセス</h2></div>
+   <div class="access">
+    <div class="rv">
+     <div class="ph"><img src="images/exterior.jpg" data-u="1743512948548-1d80e5edf654" data-w="1000" alt="お店の外観" loading="lazy"></div>
+     <div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E6%B5%A6%E6%B7%BB%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div>
+    </div>
+    <div class="rv d1">
+     <dl>
+      <dt>店名</dt><dd>こもれび菓子店</dd>
+      <dt>住所</dt><dd>沖縄県浦添市(架空)<br>こもれび通り 1-2-3</dd>
+      <dt>営業時間</dt><dd>10:00〜19:00<br><small style="color:var(--sub)">イートインは18:00ラストオーダー</small></dd>
+      <dt>定休日</dt><dd>毎週火曜日・第3水曜日</dd>
+      <dt>電話</dt><dd><a href="tel:0980000000">098-000-0000</a></dd>
+      <dt>駐車場</dt><dd>お店の前に3台(満車の際は近くのコインパーキングをご利用ください)</dd>
+      <dt>お支払い</dt><dd>現金・クレジットカード・QR決済</dd>
+     </dl>
+     <div class="cta"><a class="btn btn-b" href="tel:0980000000">電話する</a><a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%A6%E6%B7%BB%E5%B8%82" target="_blank" rel="noopener">Googleマップで開く</a></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <a class="logo" href="#top" style="color:#fff"><span><b>こもれび菓子店</b><small>Pâtisserie Komorebi</small></span></a>
+   <nav><a href="#story">お菓子ができるまで</a><a href="#cakes">今日のケーキ</a><a href="#order">ホールケーキ</a><a href="#cafe">イートイン</a><a href="#access">アクセス</a></nav>
+  </div>
+  <div class="copy"><span>© KOMOREBI (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</span></div>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話する</a><a class="btn btn-b" href="#order">ケーキを予約</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ /* ヘッダーとスマホ下部ボタン */
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),hero=document.querySelector('.hero');
+ const onS=()=>{const y=scrollY;hd.classList.toggle('on',y>hero.offsetHeight-90);mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. トップの写真を一定時間で自動切り替え */
+ const DUR=6000,sl=[...document.querySelectorAll('.hero .sl')],dots=document.getElementById('dots'),cap=document.getElementById('cap');
+ let cur=0,timer;
+ dots.style.setProperty('--dur',DUR+'ms');
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=()=>go(i);dots.appendChild(b)});
+ const bs=[...dots.children];
+ function go(n){
+  sl[cur].classList.remove('on');bs[cur].classList.remove('on');
+  cur=(n+sl.length)%sl.length;
+  const img=sl[cur].querySelector('img');img.loading='eager';
+  sl[cur].classList.add('on');void bs[cur].offsetWidth;bs[cur].classList.add('on');
+  cap.style.opacity=0;setTimeout(()=>{cap.textContent=sl[cur].dataset.cap;cap.style.opacity=1},400);
+  sl[(cur+1)%sl.length].querySelector('img').loading='eager'; // 次の写真を先読み
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
+ }
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 2. スクロールで背景写真・時刻が切り替わる */
+ const steps=[...document.querySelectorAll('.step')],bgs=[...document.querySelectorAll('.stage .bg')],pg=[...document.querySelectorAll('#prog i')];
+ const clk=document.getElementById('clk'),clkl=document.getElementById('clkl');
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ let act=0;
+ const setStep=i=>{if(i===act)return;act=i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));pg.forEach((p,k)=>p.classList.toggle('on',k===i));
+  clk.textContent=steps[i].dataset.t;clkl.textContent=steps[i].dataset.l};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. セクションごとにページの背景色をゆっくり変える */
+ const secs=[...document.querySelectorAll('[data-bg]')];
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
+ secs.forEach(s=>bo.observe(s));
+
+ /* 4. 画面に入ったらふわっと表示 */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>
