@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>木と暮らす家 なんじょう工務店｜南城市の注文住宅・リフォーム</title>
+<meta name="description" content="架空の工務店のサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Josefin+Sans:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#24261f;--sub:#646a5d;--base:#f6f3ec;--paper:#fffdf8;--line:#dfd8c8;
+  --wood:#b07a45;--wood-l:#e6d3b5;--green:#46613f;--green-d:#334a2e;--white:#fff;
+  --max:1160px;
+  --fz-s:"Noto Serif JP",serif;--fz-en:"Josefin Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:16px;line-height:2;letter-spacing:.05em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.2s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-s);font-weight:700;margin:0;line-height:1.6;letter-spacing:.08em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 44px);margin-inline:auto}
+.en{font-family:var(--fz-en);letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.sample{background:var(--green-d);color:#e7ecdf;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em;position:relative;z-index:60}
+
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .4s,color .4s}
+header.on{background:rgba(246,243,236,.95);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;width:min(1280px,100% - 36px);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font-family:var(--fz-s);font-size:18px;letter-spacing:.14em;line-height:1.3}
+.logo small{display:block;font-family:var(--fz-en);font-size:10.5px;letter-spacing:.22em;opacity:.75;line-height:1.3}
+.gnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.gnav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;font-weight:700;font-size:14.5px;text-decoration:none;letter-spacing:.1em;transition:background .3s,color .3s}
+.btn::after{content:"→";font-family:var(--fz-en);transition:transform .3s}
+.btn:hover::after{transform:translateX(4px)}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d)}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-o{border:1px solid currentColor}
+.btn-l{background:#06c755;color:#fff}
+.gnav .btn{padding:10px 22px}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:2px;background:currentColor;margin:6px 0;transition:transform .3s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--green-d);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px;font-family:var(--fz-s);font-size:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen header{color:#fff;background:none;box-shadow:none}
+body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero: 写真が横にスライドしながら切り替わる */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--ink);color:#fff}
+.hero .sl{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.hero .sl.on{clip-path:inset(0 0 0 0);z-index:2}
+.hero .sl.prev{clip-path:inset(0 0 0 0);z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s ease-out}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(20,22,16,.7),rgba(20,22,16,.05) 55%),linear-gradient(90deg,rgba(20,22,16,.35),transparent 60%)}
+.hero .copy{position:absolute;z-index:4;left:max(22px,calc((100% - var(--max))/2));bottom:14svh;right:22px}
+.hero .copy .en{font-size:13px;opacity:.85}
+.hero h1{font-size:clamp(30px,4.8vw,58px);margin-top:12px;line-height:1.5}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.2s}
+@keyframes up{to{transform:none}}
+.hero .copy p{margin-top:16px;max-width:32em;opacity:0;animation:fade 1.4s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.hero .info{position:absolute;z-index:4;right:max(22px,calc((100% - var(--max))/2));bottom:6svh;display:flex;align-items:center;gap:16px;font-family:var(--fz-en);font-size:13px;letter-spacing:.12em}
+.hero .info b{font-family:var(--fz-s);font-weight:500;letter-spacing:.1em}
+.hero .nums{display:flex;gap:6px}
+.hero .nums i{width:26px;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.hero .nums i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}}
+
+.sec{padding:clamp(90px,11vw,140px) 0;position:relative}
+.ttl{margin-bottom:clamp(36px,5vw,60px)}
+.ttl .en{display:flex;align-items:center;gap:12px;color:var(--wood);font-size:13px}
+.ttl .en::before{content:"";width:28px;height:1px;background:currentColor}
+.ttl h2{font-size:clamp(24px,3vw,34px);margin-top:8px}
+.ttl p{margin-top:14px;color:var(--sub);max-width:40em}
+.ttl.c{text-align:center}.ttl.c .en{justify-content:center}.ttl.c p{margin-inline:auto}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
+
+/* 大切にしていること */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px)}
+.val .im{aspect-ratio:4/5;overflow:hidden}
+.val .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s}
+.val:hover .im img{transform:scale(1.05)}
+.val .no{font-family:var(--fz-en);color:var(--wood);font-size:40px;line-height:1;margin-top:-22px;position:relative;background:var(--base);display:inline-block;padding:4px 12px 0 0}
+.val h3{font-size:19px;margin-top:6px}
+.val p{color:var(--sub);font-size:14.5px;margin-top:8px}
+
+/* 家ができるまで: スクロールで家の線画が描かれていく */
+.build{background:var(--paper)}
+.build .g{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px)}
+.bstick{position:sticky;top:10svh;height:80svh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.bpic{position:relative;aspect-ratio:4/3;overflow:hidden}
+.bpic .bg{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.bpic .bg.on{opacity:1}
+.bpic .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease-out}
+.bpic .bg.on img{transform:scale(1)}
+.draw{display:flex;align-items:center;gap:18px}
+.draw svg{width:150px;flex:none}
+.draw svg path,.draw svg line,.draw svg rect{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.draw .meta b{display:block;font-family:var(--fz-s);font-size:20px}
+.draw .meta span{font-family:var(--fz-en);color:var(--wood);font-size:13px;letter-spacing:.16em}
+.bar{height:3px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--wood);width:0;transition:width .8s}
+.bsteps .step{min-height:72svh;display:flex;align-items:center}
+.bsteps .box{opacity:.2;transition:opacity .8s}
+.bsteps .step.on .box{opacity:1}
+.bsteps .en{color:var(--wood);font-size:13px}
+.bsteps h3{font-size:clamp(20px,2.4vw,26px);margin:10px 0 12px}
+.bsteps p{color:var(--sub);font-size:15px}
+.bsteps .when{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);padding:2px 12px}
+
+/* 施工事例: 縦スクロールで横に流れる */
+.works{position:relative;background:var(--ink);color:#f1eee6}
+.works .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.works .head{width:min(var(--max),100% - 44px);margin:0 auto 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.works .head .en{color:var(--wood-l)}
+.works .head .cnt{font-family:var(--fz-en);font-size:14px;letter-spacing:.16em;color:#a9ab9f}
+.works .rail{display:flex;gap:28px;padding-left:max(22px,calc((100% - var(--max))/2));will-change:transform}
+.work{flex:none;width:min(440px,78vw)}
+.work .im{aspect-ratio:4/3;overflow:hidden}
+.work .im img{width:100%;height:100%;object-fit:cover}
+.work .lb{font-family:var(--fz-en);font-size:12px;color:var(--wood-l);letter-spacing:.16em;margin-top:14px}
+.work h3{font-size:18px;margin-top:4px}
+.work p{font-size:13.5px;color:#b7b9ad;margin-top:4px}
+
+/* ビフォー・アフター(つまみを動かして比べる) */
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .knob{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.ba .knob::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font-size:12px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);letter-spacing:0}
+.ba .t{position:absolute;top:14px;background:rgba(36,38,31,.75);color:#fff;font-family:var(--fz-en);font-size:12px;letter-spacing:.16em;padding:3px 12px}
+.ba .t.b{left:14px}.ba .t.a{right:14px}
+.reform{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.reform ul{list-style:none;padding:0;margin:20px 0 28px}
+.reform li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14.5px}
+.reform li b{font-family:var(--fz-en);font-weight:600}
+
+/* 職人 */
+.crew{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.crew .ph{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.crew .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.crew .ph img:last-child{margin-top:40%;aspect-ratio:1}
+.crew p{color:var(--sub);margin-top:16px}
+.crew .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.crew .facts div{border-top:2px solid var(--wood);padding-top:10px}
+.crew .facts b{display:block;font-family:var(--fz-en);font-size:30px;font-weight:600;line-height:1.1}
+.crew .facts span{font-size:12.5px;color:var(--sub)}
+
+/* 相談 */
+.contact{background:var(--green);color:#fff;text-align:center}
+.contact .ttl .en{color:var(--wood-l)}
+.contact .ttl p{color:#dfe7da}
+.contact .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact .ev{margin:44px auto 0;max-width:720px;display:grid;grid-template-columns:auto 1fr;gap:18px 26px;text-align:left;background:rgba(255,255,255,.08);padding:26px 30px}
+.contact .ev b{font-family:var(--fz-en);font-size:15px;letter-spacing:.1em;color:var(--wood-l)}
+
+.company{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.company dl{margin:0;display:grid;grid-template-columns:7em 1fr}
+.company dt,.company dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.company dt{color:var(--sub)}
+.map{aspect-ratio:4/3;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.5)}
+
+footer{background:var(--ink);color:#b7b9ad;padding:52px 0 110px;text-align:center;font-size:13px}
+footer .logo{justify-content:center;color:#fff}
+footer nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+footer nav a{text-decoration:none}
+footer .copy{font-size:12px;color:#7f8275}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .gnav{display:none}.menu{display:block}
+  .values{grid-template-columns:1fr;gap:44px}
+  .val{display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:center}
+  .val .no{margin-top:0;padding:0}
+  .build .g,.reform,.crew,.company{grid-template-columns:1fr}
+  .bstick{top:76px;height:auto;z-index:1;background:var(--paper);padding:10px 0 14px;gap:10px}
+  .draw svg{width:90px}
+  .bsteps{position:relative;z-index:2}
+  .bsteps .step{min-height:60svh;align-items:flex-start;padding-top:24px}
+  .bsteps .box{background:var(--base);padding:20px;border:1px solid var(--line)}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(246,243,236,.96);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:12px 6px}
+  .mbar .btn-o{color:var(--ink)}
+}
+@media (max-width:600px){
+  .val{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .ba{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero *{animation:none!important;opacity:1!important;transform:none!important}
+  .hero .sl{transition:none}
+  .rv,.bsteps .box{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空の工務店のサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 20 6l16 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17v17h22V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 34V24" stroke="#b07a45" stroke-width="2.4" stroke-linecap="round"/><path d="M20 26c-4 0-6-3-6-6 3 0 6 2 6 6Zm0-2c3 0 5-2 5-5-3 0-5 2-5 5Z" fill="#46613f"/></svg><span><b>なんじょう工務店</b><small>Nanjo Komuten</small></span></a>
+  <nav class="gnav">
+   <a href="#values">家づくりの考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#company">会社案内</a>
+   <a class="btn btn-g" href="#contact">相談する</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#values">家づくりの考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#crew">職人</a><a href="#contact">ご相談・見学会</a><a href="#company">会社案内</a>
+</div>
+
+<main id="top">
+ <!-- 写真が横にめくれるように切り替わる -->
+ <section class="hero" id="hero">
+  <div class="sl on" data-t="南城市・平屋の家"><img src="images/hero-1.jpg" data-u="1747892736982-ee5fb3f6481f" data-w="1920" alt="日差しを受ける木造の家"></div>
+  <div class="sl" data-t="木の梁を見せた居間"><img src="images/hero-2.jpg" data-u="1715760374522-a609a0c2f65e" data-w="1920" alt="木の梁がある部屋" loading="lazy"></div>
+  <div class="sl" data-t="庭に面した縁側"><img src="images/hero-3.jpg" data-u="1749646594612-cd0a2fd0b584" data-w="1920" alt="庭に面した木の廊下" loading="lazy"></div>
+  <div class="sl" data-t="芝生のある小さな家"><img src="images/hero-4.jpg" data-u="1636680463293-7d7a81e24799" data-w="1920" alt="芝生と小さな木の家" loading="lazy"></div>
+  <div class="sl" data-t="造作のキッチン"><img src="images/hero-5.jpg" data-u="1628797285815-453c1d0d21e3" data-w="1920" alt="木のアイランドキッチン" loading="lazy"></div>
+  <div class="copy">
+   <span class="en">Wooden houses in Nanjo, Okinawa</span>
+   <h1><span class="ln"><span>風が通って、</span></span><span class="ln"><span>木のにおいがする家。</span></span></h1>
+   <p>南城市で40年、地元の大工が木の家を建てています。台風や湿気に強いつくりと、夏でも涼しい間取りを、いっしょに考えます。</p>
+  </div>
+  <div class="info"><b id="ht">南城市・平屋の家</b><span class="nums" id="nums"></span></div>
+ </section>
+
+ <!-- 大切にしていること -->
+ <section class="sec" id="values" data-bg="#f6f3ec">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Our policy</span><h2>家づくりで、大切にしていること</h2><p>建てる前の相談から、住んだあとの手入れまで。同じ大工が、ずっと担当します。</p></div>
+   <div class="values">
+    <div class="val rv"><div class="im"><img src="images/value-1.jpg" data-u="1659930087003-2d64e33181f7" data-w="800" alt="木材に墨付けをする手元" loading="lazy"></div><div><span class="no">01</span><h3>大工が、自分の手で刻む</h3><p>柱や梁は、工場で切るのではなく、自社の作業場で一本ずつ加工しています。</p></div></div>
+    <div class="val rv d1"><div class="im"><img src="images/value-2.jpg" data-u="1749646594612-cd0a2fd0b584" data-w="800" alt="風が抜ける縁側" loading="lazy"></div><div><span class="no">02</span><h3>沖縄の気候に合わせる</h3><p>窓の位置と軒の深さで、風を通して日差しをさえぎる。エアコンに頼りすぎない家にします。</p></div></div>
+    <div class="val rv d2"><div class="im"><img src="images/value-3.jpg" data-u="1632790929202-a79cd10d9076" data-w="800" alt="木の家具がある部屋" loading="lazy"></div><div><span class="no">03</span><h3>建てたあとも、近くにいる</h3><p>事務所から車で30分以内の地域だけで建てています。困ったときに、すぐ行ける距離です。</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 家ができるまで: 線画が描かれていく -->
+ <section class="sec build" id="build" data-bg="#fffdf8">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Process</span><h2>家ができるまで</h2><p>はじめての相談から引き渡しまで、だいたい10〜12か月です。</p></div>
+   <div class="g">
+    <div class="bstick">
+     <div class="bpic">
+      <div class="bg on"><img src="images/build-1.jpg" data-u="1590880795696-20c7dfadacde" data-w="1100" alt="" loading="lazy"></div>
+      <div class="bg"><img src="images/build-2.jpg" data-u="1659930087003-2d64e33181f7" data-w="1100" alt="" loading="lazy"></div>
+      <div class="bg"><img src="images/build-3.jpg" data-u="1676802037786-3697d60497ae" data-w="1100" alt="" loading="lazy"></div>
+      <div class="bg"><img src="images/build-4.jpg" data-u="1690719095815-549c60090c9f" data-w="1100" alt="" loading="lazy"></div>
+      <div class="bg"><img src="images/build-5.jpg" data-u="1693664681816-f7f8422758f0" data-w="1100" alt="" loading="lazy"></div>
+     </div>
+     <div class="draw">
+      <svg viewBox="0 0 160 120" aria-hidden="true" id="house">
+       <line x1="10" y1="112" x2="150" y2="112"/>
+       <path d="M30 112V58M130 112V58"/>
+       <path d="M30 58H130M30 85H130"/>
+       <path d="M18 62 80 18l62 44"/>
+       <rect x="44" y="72" width="26" height="22"/><path d="M96 112V80h20v32"/>
+      </svg>
+      <div class="meta"><span id="bEn">STEP 01</span><b id="bJp">相談・土地さがし</b></div>
+     </div>
+     <div class="bar"><i id="bBar"></i></div>
+    </div>
+    <div class="bsteps">
+     <div class="step on" data-en="STEP 01" data-jp="相談・土地さがし"><div class="box"><span class="en">Step 01</span><h3>まずは、今の暮らしを<br>聞かせてください。</h3><p>家族の人数、休みの日の過ごし方、今の家で困っていること。土地がまだの方は、いっしょに探します。</p><span class="when">約1〜2か月</span></div></div>
+     <div class="step" data-en="STEP 02" data-jp="設計・お見積り"><div class="box"><span class="en">Step 02</span><h3>図面と模型で、<br>何度でも話し合います。</h3><p>間取りが決まるまで、打ち合わせは平均6回。お見積りは項目ごとに分けて、何にいくらかかるかを見えるようにします。</p><span class="when">約3か月</span></div></div>
+     <div class="step" data-en="STEP 03" data-jp="着工・基礎"><div class="box"><span class="en">Step 03</span><h3>地鎮祭をして、<br>工事が始まります。</h3><p>シロアリ対策をした基礎の上に、作業場で刻んだ柱を立てていきます。現場の写真は、毎週LINEでお送りします。</p><span class="when">約2か月</span></div></div>
+     <div class="step" data-en="STEP 04" data-jp="上棟・屋根"><div class="box"><span class="en">Step 04</span><h3>一日で、家の形が<br>立ち上がります。</h3><p>上棟の日は、大工が5〜6人集まって骨組みを一気に組み上げます。屋根は台風に備えて、金物でしっかり固定します。</p><span class="when">約3か月</span></div></div>
+     <div class="step" data-en="STEP 05" data-jp="お引き渡し"><div class="box"><span class="en">Step 05</span><h3>鍵をお渡しして、<br>ここからが本番です。</h3><p>引き渡しのあとは、1年・5年・10年に点検にうかがいます。小さな不具合でも、気軽に電話してください。</p><span class="when">点検は10年まで無料</span></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 施工事例: 横に流れる -->
+ <section class="works" id="works" data-bg="#24261f">
+  <div class="pin">
+   <div class="head"><div class="ttl" style="margin:0"><span class="en">Works</span><h2>施工事例</h2></div><span class="cnt" id="wc">01 / 06</span></div>
+   <div class="rail" id="rail">
+    <article class="work"><div class="im"><img src="images/works-1.jpg" data-u="1747892736982-ee5fb3f6481f" data-w="900" alt="" loading="lazy"></div><p class="lb">Nanjo / 2025</p><h3>深い軒の平屋</h3><p>夫婦ふたり・延床 28坪</p></article>
+    <article class="work"><div class="im"><img src="images/works-2.jpg" data-u="1712232907812-4bd219a99a49" data-w="900" alt="" loading="lazy"></div><p class="lb">Yonabaru / 2025</p><h3>引き戸でつながる和室</h3><p>4人家族・延床 34坪</p></article>
+    <article class="work"><div class="im"><img src="images/works-3.jpg" data-u="1560440021-33f9b867899d" data-w="900" alt="" loading="lazy"></div><p class="lb">Haebaru / 2024</p><h3>台所が真ん中の家</h3><p>5人家族・延床 38坪</p></article>
+    <article class="work"><div class="im"><img src="images/works-4.jpg" data-u="1656733911006-fcad49fa0d52" data-w="900" alt="" loading="lazy"></div><p class="lb">Nanjo / 2024</p><h3>木の階段がある2階建て</h3><p>3人家族・延床 32坪</p></article>
+    <article class="work"><div class="im"><img src="images/works-5.jpg" data-u="1577790668485-b3e70d84b462" data-w="900" alt="" loading="lazy"></div><p class="lb">Chinen / 2023</p><h3>海が見える小さな家</h3><p>ひとり暮らし・延床 22坪</p></article>
+    <article class="work"><div class="im"><img src="images/works-6.jpg" data-u="1631048835473-73c7aaf86096" data-w="900" alt="" loading="lazy"></div><p class="lb">Tamagusuku / 2023</p><h3>造作キッチンの家</h3><p>4人家族・延床 35坪</p></article>
+   </div>
+  </div>
+ </section>
+
+ <!-- リフォーム: ビフォーアフター -->
+ <section class="sec" id="reform" data-bg="#f6f3ec">
+  <div class="wrap reform">
+   <div class="rv">
+    <div class="ba" id="ba">
+     <img src="images/before.jpg" data-u="1704742950992-9815a104820c" data-w="1400" alt="リフォーム前" loading="lazy">
+     <img class="after" src="images/after.jpg" data-u="1693664681816-f7f8422758f0" data-w="1400" alt="リフォーム後" loading="lazy">
+     <span class="t b">BEFORE</span><span class="t a">AFTER</span><span class="knob"></span>
+    </div>
+   </div>
+   <div>
+    <div class="ttl rv" style="margin-bottom:0"><span class="en">Renovation</span><h2>リフォーム・修繕</h2><p>築40年の家を、骨組みを残して住みやすく。網戸の張り替えのような小さな工事も受けています。写真のつまみを左右に動かすと、工事の前と後を比べられます。</p></div>
+    <ul class="rv d1">
+     <li><span>キッチン入れ替え</span><b>¥800,000〜</b></li>
+     <li><span>浴室・洗面</span><b>¥900,000〜</b></li>
+     <li><span>屋根・外壁の塗り替え</span><b>¥1,200,000〜</b></li>
+     <li><span>シロアリ点検</span><b>無料</b></li>
+    </ul>
+    <a class="btn btn-g rv d2" href="#contact">リフォームの相談</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- 職人 -->
+ <section class="sec" id="crew" data-bg="#fffdf8">
+  <div class="wrap crew">
+   <div class="ph rv"><img src="images/crew-1.jpg" data-u="1779031242528-da09f3af18c7" data-w="800" alt="木材を削る大工" loading="lazy"><img src="images/crew-2.jpg" data-u="1708409858829-7b5a062e2e6b" data-w="600" alt="大工道具" loading="lazy"></div>
+   <div>
+    <div class="ttl rv" style="margin-bottom:0"><span class="en">Craftsmen</span><h2>社員大工が、<br>最初から最後まで。</h2></div>
+    <p class="rv d1">現場を担当するのは、うちの社員の大工です。下請けに任せないので、打ち合わせで話したことがそのまま現場に伝わります。若い大工も3人、いっしょに育てています。</p>
+    <div class="facts rv d2"><div><b>40</b><span>年 創業から</span></div><div><b>7</b><span>人 社員大工</span></div><div><b>320</b><span>棟 建てた家</span></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 相談・見学会 -->
+ <section class="sec contact" id="contact" data-bg="#46613f">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Contact</span><h2>まずは、話を聞かせてください。</h2><p>相談・お見積りは無料です。しつこい営業の電話はしません。</p></div>
+   <div class="cta rv d1"><a class="btn btn-w" href="#">見学会を予約する</a><a class="btn btn-l" href="#">LINEで相談</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
+   <div class="ev rv d2"><b>EVENT</b><span>1月の完成見学会:南城市佐敷の平屋(1組ずつのご案内・要予約)</span><b>OFFICE</b><span>事務所には、木の模型と床材のサンプルを置いています。ふらっと見に来ても大丈夫です。</span></div>
+  </div>
+ </section>
+
+ <!-- 会社案内 -->
+ <section class="sec" id="company" data-bg="#f6f3ec">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Company</span><h2>会社案内</h2></div>
+   <div class="company">
+    <dl class="rv">
+     <dt>会社名</dt><dd>有限会社なんじょう工務店</dd>
+     <dt>所在地</dt><dd>沖縄県南城市(架空)佐敷 5-8</dd>
+     <dt>創業</dt><dd>1985年</dd>
+     <dt>代表</dt><dd>大城 ただし</dd>
+     <dt>営業時間</dt><dd>8:30〜17:30(日曜・祝日休み)</dd>
+     <dt>施工エリア</dt><dd>南城市・与那原町・南風原町・八重瀬町</dd>
+     <dt>許可</dt><dd>沖縄県知事許可(般-00)第0000号(架空)</dd>
+    </dl>
+    <div class="map rv d1"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E5%8D%97%E5%9F%8E%E5%B8%82%E5%BD%B9%E6%89%80&z=13&output=embed"></iframe></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <a class="logo" href="#top"><span><b>なんじょう工務店</b><small>Nanjo Komuten</small></span></a>
+ <nav><a href="#values">考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#company">会社案内</a></nav>
+ <p class="copy">© Nanjo Komuten (sample)　このサイトは制作サンプルです。会社名・人物・住所・価格・許可番号は架空です。仮の写真はUnsplashより。</p>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話</a><a class="btn btn-g" href="#contact">相談する</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar');
+ const sh=document.querySelector('.sample').offsetHeight;
+ const works=document.getElementById('works');
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';
+  const r=works.getBoundingClientRect(),inW=r.top<80&&r.bottom>80;
+  hd.classList.toggle('on',y>innerHeight*.7&&!inW);mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. 写真が横にめくれるように切り替わる */
+ const DUR=6000,sl=[...document.querySelectorAll('#hero .sl')],nums=document.getElementById('nums'),ht=document.getElementById('ht');
+ sl.forEach(()=>nums.appendChild(document.createElement('i')));
+ const ns=[...nums.children];let cur=0,timer;
+ function go(n){
+  sl.forEach(s=>s.classList.remove('prev'));sl[cur].classList.remove('on');sl[cur].classList.add('prev');
+  ns[cur].classList.remove('on');cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';sl[cur].classList.add('on');sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  void ns[cur].offsetWidth;ns[cur].classList.add('on');ht.textContent=sl[cur].dataset.t;
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
+ }
+ sl[0].classList.remove('on');go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 2. 家ができるまで: 写真が変わり、家の線画が描かれていく */
+ const parts=[...document.querySelectorAll('#house > *')];
+ parts.forEach(p=>{const L=p.getTotalLength?Math.ceil(p.getTotalLength()):300;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 1.2s ease'});
+ const steps=[...document.querySelectorAll('.bsteps .step')],bgs=[...document.querySelectorAll('.bpic .bg')];
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ const drawUpTo=[1,3,4,5,6];/* 各段階で描く線の数 */
+ let act=-1;
+ const setStep=i=>{if(i===act)return;act=i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));
+  parts.forEach((p,k)=>p.style.strokeDashoffset=k<drawUpTo[i]?0:p.style.strokeDasharray);
+  document.getElementById('bEn').textContent=steps[i].dataset.en;document.getElementById('bJp').textContent=steps[i].dataset.jp;
+  document.getElementById('bBar').style.width=((i+1)/steps.length*100)+'%'};
+ setStep(0);
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. 施工事例: 縦にスクロールすると横に流れる */
+ const rail=document.getElementById('rail'),wc=document.getElementById('wc'),wk=[...rail.children];
+ function sizeWorks(){const dist=Math.max(0,rail.scrollWidth-innerWidth+40);works.style.height=(innerHeight+dist)+'px';works.dataset.d=dist;moveWorks()}
+ function moveWorks(){const d=+works.dataset.d||0,top=works.getBoundingClientRect().top,p=Math.min(1,Math.max(0,-top/(d||1)));
+  rail.style.transform='translateX('+(-d*p)+'px)';wc.textContent=String(Math.min(wk.length,Math.round(p*(wk.length-1))+1)).padStart(2,'0')+' / '+String(wk.length).padStart(2,'0')}
+ addEventListener('resize',sizeWorks);addEventListener('scroll',moveWorks,{passive:true});
+ addEventListener('load',sizeWorks);sizeWorks();
+
+ /* 4. ビフォーアフター: つまみを左右に動かす */
+ const ba=document.getElementById('ba');
+ const setX=cx=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--x',Math.min(100,Math.max(0,(cx-r.left)/r.width*100))+'%')};
+ let drag=false;
+ ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setX(e.clientX)});
+ ba.addEventListener('pointermove',e=>{if(drag)setX(e.clientX)});
+ ba.addEventListener('pointerup',()=>drag=false);
+ /* 画面に入ったら一度だけ、つまみが動いて見本を見せる */
+ const bo1=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!reduce){bo1.disconnect();let t=0;const a=setInterval(()=>{t+=.04;if(drag||t>Math.PI*2){clearInterval(a);return}ba.style.setProperty('--x',(50+Math.sin(t)*25)+'%')},30)}}),{threshold:.6});
+ bo1.observe(ba);
+
+ /* 5. 背景色・ふわっと表示 */
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
+ document.querySelectorAll('section[data-bg]').forEach(s=>bo.observe(s));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>

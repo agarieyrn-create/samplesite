@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>海辺の宿 ゆくい｜本部町の小さなゲストハウス</title>
+<meta name="description" content="架空のゲストハウスのサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Lexend:wght@300;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#1f3440;--sub:#5d717b;--base:#f2f7f6;--paper:#fff;--line:#d6e4e3;
+  --sea:#2a9aa6;--sea-d:#1d7883;--sand:#f3e9d6;--coral:#ec7c5b;--leaf:#5d9a6b;
+  --max:1120px;
+  --fz-h:"Klee One",serif;--fz-en:"Lexend",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:16px;line-height:2;letter-spacing:.05em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.2s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-h);font-weight:600;margin:0;line-height:1.6;letter-spacing:.08em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 44px);margin-inline:auto}
+.en{font-family:var(--fz-en);font-weight:300;letter-spacing:.24em;text-transform:uppercase}
+.sample{background:var(--ink);color:#d7e6e8;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em;position:relative;z-index:60}
+
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .4s,color .4s}
+header.on{background:rgba(242,247,246,.94);backdrop-filter:blur(8px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:74px;width:min(1260px,100% - 36px);margin-inline:auto}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:36px;height:36px}
+.logo b{display:block;font-family:var(--fz-h);font-size:20px;letter-spacing:.16em;line-height:1.3}
+.logo small{display:block;font-family:var(--fz-en);font-size:10px;letter-spacing:.3em;opacity:.8;line-height:1.3}
+.gnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.gnav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;letter-spacing:.08em;transition:background .3s,transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-s{background:var(--sea);color:#fff}.btn-s:hover{background:var(--sea-d)}
+.btn-c{background:var(--coral);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-l{background:#06c755;color:#fff}
+.gnav .btn{padding:9px 22px}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:2px;background:currentColor;margin:6px 0;transition:transform .3s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--sea-d);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px;font-family:var(--fz-h);font-size:21px;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen header{color:#fff;background:none;box-shadow:none}
+body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero: 波の線が動き、写真が切り替わる */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:var(--ink)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.15) translateX(2%);transition:transform 9s ease-out}
+.hero .sl.on img{transform:scale(1.02) translateX(0)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(15,35,45,.55),transparent 50%),linear-gradient(180deg,rgba(15,35,45,.35),transparent 30%)}
+.hero .copy{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+.hero .copy .en{font-size:13px;opacity:0;animation:fade 2s .2s forwards}
+.hero h1{font-size:clamp(30px,5vw,60px);margin-top:12px;text-shadow:0 2px 20px rgba(0,0,0,.25);letter-spacing:.14em}
+.hero h1 span{display:inline-block;opacity:0;filter:blur(8px);animation:clear 1.6s forwards}
+@keyframes clear{to{opacity:1;filter:none}}
+@keyframes fade{to{opacity:1}}
+.hero .copy p{margin-top:14px;opacity:0;animation:fade 2s 1.4s forwards}
+.waves{position:absolute;z-index:3;left:0;right:0;bottom:-2px;height:90px;pointer-events:none;overflow:hidden}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%}
+.waves .w1{animation:wave 14s linear infinite;opacity:.5}
+.waves .w2{animation:wave 9s linear infinite reverse;opacity:.9}
+@keyframes wave{to{transform:translateX(-50%)}}
+.hero .where{position:absolute;z-index:4;left:max(22px,calc((100% - var(--max))/2));bottom:110px;font-family:var(--fz-en);font-size:13px;letter-spacing:.14em;display:flex;align-items:center;gap:10px;transition:opacity .5s}
+.hero .where::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+
+.sec{padding:clamp(90px,10vw,130px) 0;position:relative}
+.ttl{margin-bottom:clamp(36px,5vw,56px)}
+.ttl.c{text-align:center}
+.ttl .en{display:block;color:var(--sea);font-size:13px}
+.ttl h2{font-size:clamp(24px,3vw,34px);margin-top:6px}
+.ttl p{margin-top:12px;color:var(--sub)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.3s}.rv.d3{transition-delay:.45s}
+
+/* 宿について */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.about .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.about .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.about .ph img:nth-child(2){margin-top:30%}
+.about p{color:var(--sub);margin-top:16px}
+.points{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.points span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 16px;font-size:13.5px}
+
+/* 島での一日: 空の色が変わり、太陽と月が動く */
+.day{position:relative}
+.sky{position:sticky;top:0;height:100svh;overflow:hidden;background:#8fd0e0;transition:background 1.4s ease}
+.sky .stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
+.sky .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.sky .orb{position:absolute;width:70px;height:70px;border-radius:50%;left:calc(var(--ox,10%) - 35px);top:calc(var(--oy,60%) - 35px);transition:left 1.4s ease,top 1.4s ease,background 1.4s,box-shadow 1.4s}
+.sky .sea{position:absolute;left:0;right:0;bottom:0;height:30%;transition:background 1.4s}
+.sky .photo{position:absolute;right:max(22px,calc((100% - var(--max))/2));top:50%;transform:translateY(-50%);width:min(460px,42vw);aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.sky .photo .bg{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.sky .photo .bg.on{opacity:1}
+.sky .photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 7s ease-out}
+.sky .photo .bg.on img{transform:scale(1)}
+.sky .time{position:absolute;left:max(22px,calc((100% - var(--max))/2));top:16svh;font-family:var(--fz-en);font-weight:300;font-size:clamp(44px,6vw,76px);line-height:1;transition:color 1.4s}
+.ds{margin-top:-100svh;position:relative;z-index:2}
+.ds .step{min-height:100svh;display:flex;align-items:center;width:min(var(--max),100% - 44px);margin-inline:auto}
+.ds .box{max-width:min(420px,44%);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:22px;padding:28px 30px;opacity:.2;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.ds .step.on .box{opacity:1;transform:none}
+.ds .en{color:var(--sea);font-size:12.5px}
+.ds h3{font-size:clamp(20px,2.3vw,25px);margin:6px 0 10px}
+.ds p{color:var(--sub);font-size:14.5px}
+
+/* お部屋 */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(31,52,64,.5)}
+.room .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.room .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.room .im img.on{opacity:1}
+.room .im .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2}
+.room .im .dots i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5}
+.room .im .dots i.on{opacity:1}
+.room .tx{padding:20px 24px 26px}
+.room h3{font-size:19px}
+.room p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.85}
+.room .spec{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.room .spec span{font-size:12px;background:var(--base);border-radius:6px;padding:0 10px}
+.room .pr{margin-top:14px;font-family:var(--fz-en);font-weight:500;font-size:22px;color:var(--sea-d)}
+.room .pr small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--sub);font-weight:400;margin-left:4px}
+
+/* 朝ごはん */
+.food{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.food .ph{position:relative}
+.food .ph img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.food .ph .s{position:absolute;width:40%;aspect-ratio:1;right:-6%;bottom:-12%;border:8px solid var(--sand);border-radius:50%}
+.food p{color:var(--sub);margin-top:14px}
+
+/* まわりの楽しみ */
+.around{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.spot{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;color:#fff}
+.spot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.spot:hover img{transform:scale(1.06)}
+.spot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,35,45,.75),transparent 55%)}
+.spot div{position:absolute;z-index:2;left:16px;right:16px;bottom:14px}
+.spot b{font-family:var(--fz-h);font-size:17px;display:block}
+.spot small{font-size:12px;opacity:.9}
+
+/* 予約 */
+.book{background:linear-gradient(160deg,var(--sea) 0%,var(--sea-d) 100%);color:#fff;text-align:center}
+.book .ttl .en{color:#bfe9ee}
+.book .ttl p{color:#dff2f4}
+.book .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.book .note{margin-top:24px;font-size:13px;color:#cfe9ec}
+
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.access dl{margin:0;display:grid;grid-template-columns:7em 1fr}
+.access dt,.access dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.access dt{color:var(--sub)}
+.map{aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--ink);color:#a9bec4;padding:50px 0 110px;text-align:center;font-size:13px}
+footer .logo{justify-content:center;color:#fff}
+footer nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+footer nav a{text-decoration:none}
+footer .copy{font-size:12px;color:#7d949a}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .gnav{display:none}.menu{display:block}
+  .about,.food,.access{grid-template-columns:minmax(0,1fr)}
+  .rooms{grid-template-columns:1fr 1fr}
+  .around{grid-template-columns:1fr 1fr}
+  .sky .photo{width:62vw;top:auto;bottom:34%;transform:none;aspect-ratio:1}
+  .sky .time{top:13svh}
+  .ds .step{align-items:flex-end;padding-bottom:6svh}
+  .ds .box{max-width:100%}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(242,247,246,.96);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:11px 6px}
+}
+@media (max-width:600px){
+  .rooms{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero *{animation:none!important;opacity:1!important;filter:none!important}
+  .waves svg,.sky .stars i{animation:none}
+  .hero .sl img,.sky .photo img{transform:none!important;transition:none!important}
+  .rv,.ds .box{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空のゲストハウスのサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="7" fill="#ec7c5b"/><path d="M3 27c4-3 8-3 12 0s8 3 12 0 7-3 10-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 33c4-3 8-3 12 0s8 3 12 0 7-3 10-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg><span><b>海辺の宿 ゆくい</b><small>Guesthouse Yukui</small></span></a>
+  <nav class="gnav">
+   <a href="#about">宿について</a><a href="#day">島での一日</a><a href="#rooms">お部屋と料金</a><a href="#food">朝ごはん</a><a href="#access">アクセス</a>
+   <a class="btn btn-c" href="#book">空室を見る</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#about">宿について</a><a href="#day">島での一日</a><a href="#rooms">お部屋と料金</a><a href="#food">朝ごはん</a><a href="#around">まわりの楽しみ</a><a href="#book">ご予約</a><a href="#access">アクセス</a>
+</div>
+
+<main id="top">
+ <section class="hero" id="hero">
+  <div class="sl on" data-w="Bise beach / 5 min walk"><img src="images/hero-1.jpg" data-u="1633311764953-e415d9c074ab" data-w="1920" alt="橋が見える白い砂浜"></div>
+  <div class="sl" data-w="Sunset pier / 3 min walk"><img src="images/hero-2.jpg" data-u="1761141954529-54828386c768" data-w="1920" alt="夕日を見る桟橋" loading="lazy"></div>
+  <div class="sl" data-w="Yanbaru forest / 20 min drive"><img src="images/hero-3.jpg" data-u="1610971250019-f677bc1300be" data-w="1920" alt="海辺の森" loading="lazy"></div>
+  <div class="sl" data-w="Hidden cove / 10 min drive"><img src="images/hero-4.jpg" data-u="1754228811035-d220f70b86d9" data-w="1920" alt="青い入り江" loading="lazy"></div>
+  <div class="copy">
+   <span class="en">Small guesthouse in Motobu, Okinawa</span>
+   <h1><span>なにもしない</span><span style="animation-delay:.5s">をしに、</span><br><span style="animation-delay:.9s">海辺の宿へ。</span></h1>
+   <p>本部町の海まで歩いて5分。一日3組だけの、小さな宿です。</p>
+  </div>
+  <p class="where" id="where">Bise beach / 5 min walk</p>
+  <div class="waves" aria-hidden="true">
+   <svg class="w1" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z" fill="#f2f7f6"/></svg>
+   <svg class="w2" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 62c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v28H0z" fill="#f2f7f6"/></svg>
+  </div>
+ </section>
+
+ <section class="sec" id="about" data-bg="#f2f7f6">
+  <div class="wrap about">
+   <div class="ph rv"><img src="images/about-1.jpg" data-u="1753552502151-93914d36ecf2" data-w="700" alt="宿の和室" loading="lazy"><img src="images/about-2.jpg" data-u="1610970182773-ea35a6ed6586" data-w="700" alt="海の近くのテーブル" loading="lazy"></div>
+   <div>
+    <div class="ttl rv" style="margin-bottom:0"><span class="en">About</span><h2>「ゆくい」は、<br>沖縄の言葉で「ひと休み」。</h2></div>
+    <p class="rv d1">祖母が住んでいた古い家を、夫婦で手直しして宿にしました。観光の予定をぎっしり入れるより、縁側で海風に当たって昼寝をする。そんな過ごし方をしてほしい宿です。</p>
+    <p class="rv d1">美ら海水族館までは車で10分。観光にも便利な場所です。</p>
+    <div class="points rv d2"><span>一日3組まで</span><span>海まで徒歩5分</span><span>駐車場無料</span><span>朝ごはん付き</span><span>Wi-Fiあり</span></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 島での一日: 空の色と太陽・月が動く -->
+ <section class="day" id="day" data-bg="#1f3440" aria-label="島での一日">
+  <div class="sky" id="sky">
+   <div class="stars" id="stars"></div>
+   <div class="orb" id="orb"></div>
+   <div class="sea" id="seaC"></div>
+   <div class="time" id="tm">15:00</div>
+   <div class="photo">
+    <div class="bg on"><img src="images/day-1.jpg" data-u="1610970182773-ea35a6ed6586" data-w="900" alt="" loading="lazy"></div>
+    <div class="bg"><img src="images/day-2.jpg" data-u="1633311765840-d2a5476f55a2" data-w="900" alt="" loading="lazy"></div>
+    <div class="bg"><img src="images/day-3.jpg" data-u="1761141954529-54828386c768" data-w="900" alt="" loading="lazy"></div>
+    <div class="bg"><img src="images/day-4.jpg" data-u="1722534644214-430b053a7921" data-w="900" alt="" loading="lazy"></div>
+    <div class="bg"><img src="images/day-5.jpg" data-u="1680137242594-851460c9170a" data-w="900" alt="" loading="lazy"></div>
+   </div>
+  </div>
+  <div class="ds">
+   <div class="step on" data-t="15:00" data-sky="linear-gradient(180deg,#7cc8dc,#cdebf0)" data-sea="#2a9aa6" data-orb="#fff4c4" data-glow="0 0 60px 20px rgba(255,240,180,.8)" data-x="38%" data-y="16%" data-c="#1f3440"><div class="box"><span class="en">Check in</span><h3>冷たいさんぴん茶で、<br>おかえりなさい。</h3><p>チェックインは15時から。荷物を置いたら、サンダルを借りて海までどうぞ。</p></div></div>
+   <div class="step" data-t="16:30" data-sky="linear-gradient(180deg,#8fd3e6,#e6f5f0)" data-sea="#2fb0b5" data-orb="#fff8d8" data-glow="0 0 60px 20px rgba(255,240,180,.7)" data-x="45%" data-y="24%" data-c="#1f3440"><div class="box"><span class="en">Beach</span><h3>夕方の海は、<br>人が少なくて静か。</h3><p>波がおだやかな浜なので、小さなお子さんも安心です。シュノーケルセットも無料で貸し出しています。</p></div></div>
+   <div class="step" data-t="18:40" data-sky="linear-gradient(180deg,#f4a46b,#f7d29a 60%,#f9e4c2)" data-sea="#c9765e" data-orb="#ffb36b" data-glow="0 0 80px 30px rgba(255,140,80,.7)" data-x="47%" data-y="69%" data-c="#3a2418"><div class="box"><span class="en">Sunset</span><h3>夕日は、<br>宿の前の桟橋から。</h3><p>晴れた日は、海に沈む夕日が見られます。日の入りの時間は、フロントの黒板に毎日書いておきます。</p></div></div>
+   <div class="step" data-t="21:00" data-sky="linear-gradient(180deg,#0d1b2e,#1b3150)" data-sea="#0c1a28" data-orb="#f4f1e2" data-glow="0 0 40px 10px rgba(240,240,220,.35)" data-x="40%" data-y="14%" data-c="#e6eef2" data-star="1"><div class="box"><span class="en">Night</span><h3>電気を消すと、<br>星が近くなります。</h3><p>まわりに明かりが少ないので、天の川が見える日もあります。庭のハンモックから、のんびり眺めてください。</p></div></div>
+   <div class="step" data-t="7:30" data-sky="linear-gradient(180deg,#bfe3ea,#f6efe0)" data-sea="#5fb7b8" data-orb="#fffbe8" data-glow="0 0 60px 20px rgba(255,250,220,.8)" data-x="48%" data-y="64%" data-c="#1f3440"><div class="box"><span class="en">Breakfast</span><h3>朝ごはんは、<br>島の野菜をたっぷり。</h3><p>ゆし豆腐、島野菜のおひたし、フーチバー(よもぎ)のじゅーしー。縁側で、ゆっくりどうぞ。</p></div></div>
+  </div>
+ </section>
+
+ <!-- お部屋 -->
+ <section class="sec" id="rooms" data-bg="#f2f7f6">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Rooms</span><h2>お部屋と料金</h2><p>1泊朝食付き・1室あたりの料金(税込)です。写真は自動で切り替わります。</p></div>
+   <div class="rooms">
+    <article class="room rv"><div class="im"><img class="on" src="images/room-a1.jpg" data-u="1496113329550-ce8886d06d54" data-w="800" alt="畳の和室" loading="lazy"><img src="images/room-a2.jpg" data-u="1712232907812-4bd219a99a49" data-w="800" alt="引き戸のある和室" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>海の見える和室</h3><p>縁側から海が見える、いちばん人気のお部屋。布団を敷いて最大4名まで。</p><div class="spec"><span>8畳+縁側</span><span>〜4名</span><span>バス・トイレ共用</span></div><div class="pr">¥16,500〜<small>/2名1室</small></div></div></article>
+    <article class="room rv d1"><div class="im"><img class="on" src="images/room-b1.jpg" data-u="1610375233775-6e0166927193" data-w="800" alt="窓辺の机" loading="lazy"><img src="images/room-b2.jpg" data-u="1698879837900-9dd9c4c2db80" data-w="800" alt="テーブルのある部屋" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>庭に面したツイン</h3><p>ベッド2台の洋室。窓の外は、ハイビスカスとバナナの木がある庭です。</p><div class="spec"><span>ベッド2台</span><span>〜2名</span><span>シャワー付き</span></div><div class="pr">¥14,300〜<small>/2名1室</small></div></div></article>
+    <article class="room rv d2"><div class="im"><img class="on" src="images/room-c1.jpg" data-u="1730787056513-66090abd076d" data-w="800" alt="ソファのある離れ" loading="lazy"><img src="images/room-c2.jpg" data-u="1771100888030-02662cf85bdc" data-w="800" alt="ダイニング" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>一棟貸しの離れ</h3><p>キッチン付きで、家族や友だち同士の連泊にぴったり。小さな子ども連れも歓迎です。</p><div class="spec"><span>2部屋+居間</span><span>〜6名</span><span>キッチン付き</span></div><div class="pr">¥28,600〜<small>/4名1棟</small></div></div></article>
+   </div>
+  </div>
+ </section>
+
+ <!-- 朝ごはん -->
+ <section class="sec" id="food" data-bg="#f3e9d6">
+  <div class="wrap food">
+   <div class="ph rv"><img src="images/food-1.jpg" data-u="1680137242594-851460c9170a" data-w="1000" alt="木のテーブルに並んだ朝ごはん" loading="lazy"><img class="s" src="images/food-2.jpg" data-u="1680137248903-7af5d51a3350" data-w="500" alt="汁もの" loading="lazy"></div>
+   <div>
+    <div class="ttl rv" style="margin-bottom:0"><span class="en">Breakfast</span><h2>おかみの、<br>島の朝ごはん。</h2></div>
+    <p class="rv d1">となりの畑の野菜と、近くの豆腐屋さんのゆし豆腐。品数は多くありませんが、毎朝ていねいに作っています。</p>
+    <p class="rv d1">アレルギーや苦手なものは、予約のときに教えてください。</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- まわりの楽しみ -->
+ <section class="sec" id="around" data-bg="#f2f7f6">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Around</span><h2>宿のまわりの楽しみ</h2></div>
+   <div class="around">
+    <a class="spot rv" href="#"><img src="images/spot-1.jpg" data-u="1664888883235-dd2b4055ae26" data-w="600" alt="" loading="lazy"><div><b>目の前の浜</b><small>徒歩5分</small></div></a>
+    <a class="spot rv d1" href="#"><img src="images/spot-2.jpg" data-u="1754228781615-cc3d79670b0e" data-w="600" alt="" loading="lazy"><div><b>SUP体験</b><small>車で5分・宿で予約できます</small></div></a>
+    <a class="spot rv d2" href="#"><img src="images/spot-3.jpg" data-u="1610971250019-f677bc1300be" data-w="600" alt="" loading="lazy"><div><b>森の散歩道</b><small>車で20分</small></div></a>
+    <a class="spot rv d3" href="#"><img src="images/spot-4.jpg" data-u="1722534644255-aed1836da990" data-w="600" alt="" loading="lazy"><div><b>星空観察</b><small>宿の庭で</small></div></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec book" id="book" data-bg="#f2f7f6">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Reservation</span><h2>ご予約・空室確認</h2><p>予約サイトよりも、こちらからのご予約がいちばんお得です。</p></div>
+   <div class="cta rv d1"><a class="btn btn-c" href="#">空室カレンダーを見る</a><a class="btn btn-l" href="#">LINEで問い合わせ</a><a class="btn btn-w" href="tel:0980000000">電話 0980-00-0000</a></div>
+   <p class="note rv d2">チェックイン 15:00〜20:00 / チェックアウト 10:00　キャンセルは3日前まで無料です。</p>
+  </div>
+ </section>
+
+ <section class="sec" id="access" data-bg="#f2f7f6">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Access</span><h2>アクセス</h2></div>
+   <div class="access">
+    <dl class="rv">
+     <dt>宿名</dt><dd>海辺の宿 ゆくい</dd>
+     <dt>住所</dt><dd>沖縄県国頭郡本部町(架空)備瀬 2-14</dd>
+     <dt>車で</dt><dd>那覇空港から約1時間40分(高速道路利用)</dd>
+     <dt>バスで</dt><dd>やんばる急行バス「記念公園前」から徒歩15分(送迎あり)</dd>
+     <dt>駐車場</dt><dd>3台・無料</dd>
+     <dt>お支払い</dt><dd>現金・クレジットカード</dd>
+    </dl>
+    <div class="map rv d1"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E5%82%99%E7%80%AC%E3%81%AE%E3%83%95%E3%82%AF%E3%82%AE%E4%B8%A6%E6%9C%A8&z=14&output=embed"></iframe></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <a class="logo" href="#top"><span><b>海辺の宿 ゆくい</b><small>Guesthouse Yukui</small></span></a>
+ <nav><a href="#about">宿について</a><a href="#day">島での一日</a><a href="#rooms">お部屋</a><a href="#food">朝ごはん</a><a href="#access">アクセス</a></nav>
+ <p class="copy">© Guesthouse Yukui (sample)　このサイトは制作サンプルです。宿名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-w" href="tel:0980000000" style="border:1px solid var(--line)">電話</a><a class="btn btn-c" href="#book">空室を見る</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),dayS=document.getElementById('day');
+ const sh=document.querySelector('.sample').offsetHeight;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';
+  const r=dayS.getBoundingClientRect();hd.classList.toggle('on',y>innerHeight*.7&&!(r.top<70&&r.bottom>70));mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. トップの写真を切り替え */
+ const DUR=6500,sl=[...document.querySelectorAll('#hero .sl')],wh=document.getElementById('where');
+ let cur=0,timer;
+ function go(n){
+  sl[cur].classList.remove('on');cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';sl[cur].classList.add('on');sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  wh.style.opacity=0;setTimeout(()=>{wh.textContent=sl[cur].dataset.w;wh.style.opacity=1},500);
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
+ }
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 2. 島での一日: 空の色・太陽と月・写真が時間とともに変わる */
+ const stars=document.getElementById('stars');
+ for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*65+'%';s.style.animationDelay=(-Math.random()*3)+'s';if(Math.random()<.2){s.style.width=s.style.height='3px'}stars.appendChild(s)}
+ const sky=document.getElementById('sky'),orb=document.getElementById('orb'),sea=document.getElementById('seaC'),tm=document.getElementById('tm');
+ const steps=[...document.querySelectorAll('.ds .step')],bgs=[...document.querySelectorAll('.sky .photo .bg')];
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ let act=-1;
+ const setStep=i=>{if(i===act)return;act=i;const s=steps[i].dataset;
+  steps.forEach((x,k)=>x.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));
+  sky.style.background=s.sky;sea.style.background=s.sea;orb.style.background=s.orb;orb.style.boxShadow=s.glow;
+  orb.style.setProperty('--ox',s.x);orb.style.setProperty('--oy',s.y);
+  stars.style.opacity=s.star?1:0;tm.textContent=s.t;tm.style.color=s.c};
+ setStep(0);
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. お部屋の写真を少しずつずらして切り替え */
+ document.querySelectorAll('.room .im').forEach((box,k)=>{
+  const ims=[...box.querySelectorAll('img')],ds=[...box.querySelectorAll('.dots i')];let c=0;
+  if(reduce||shot)return;
+  setTimeout(()=>setInterval(()=>{ims[c].classList.remove('on');ds[c].classList.remove('on');c=(c+1)%ims.length;ims[c].loading='eager';ims[c].classList.add('on');ds[c].classList.add('on')},4000),k*1300);
+ });
+
+ /* 4. 背景色・ふわっと表示 */
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
+ document.querySelectorAll('section[data-bg]').forEach(s=>bo.observe(s));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>
