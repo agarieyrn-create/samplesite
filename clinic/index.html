@@ -579,9 +579,10 @@ footer .copy{margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,
   steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));
   bar.style.width=((i+1)/steps.length*100)+'%';
   clk.textContent=steps[i].dataset.t;clkl.textContent=steps[i].dataset.l};
- const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
- steps.forEach(s=>so.observe(s));
- if(shot)steps.forEach(s=>s.classList.add('on'));
+ /* 見出しが画面の中央付近にある間だけ文字をはっきり表示し、上の見出しと重ならないよう早めに薄くする */
+ const so=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target.closest('.step');
+  if(e.isIntersecting){setStep(steps.indexOf(s));s.classList.add('on')}else s.classList.remove('on')}),{rootMargin:'-35% 0px -35% 0px'});
+ if(shot)steps.forEach(s=>s.classList.add('on'));else steps.forEach(s=>so.observe(s.querySelector('h3')));
 
  /* 3. セクションごとにページの背景色をゆっくり変える */
  const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
