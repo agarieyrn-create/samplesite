@@ -150,7 +150,7 @@ section{position:relative}
 /* ---------- ホールケーキ予約 ---------- */
 .order{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;background:var(--paper);border-radius:4px;overflow:hidden}
 .order .im{position:relative;min-height:420px;overflow:hidden}
-.order .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.order .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 80%}
 .order .tx{padding:clamp(36px,5vw,64px)}
 .order h2{font-size:clamp(22px,2.6vw,30px)}
 .order .lead{color:var(--sub);margin-top:14px;font-size:15px}
@@ -170,6 +170,7 @@ section{position:relative}
 .gal figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
 .gal figure:hover img{transform:scale(1.04)}
 .gal .a{grid-row:span 2;aspect-ratio:auto}
+.gal .a img{object-position:85% 60%}
 .gal figcaption{position:absolute;left:16px;bottom:12px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .eat{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .eat div{border-top:1px solid var(--line);padding-top:18px}
@@ -221,6 +222,7 @@ footer .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,
   .cake h3{font-size:15.5px}
   .cake p{display:none}
   .access dl{grid-template-columns:6em 1fr}
+  .hcopy h1{font-size:25px;letter-spacing:.06em}
 }
 
 /* 動きを減らす設定の端末では、切り替えだけ残して動きを止める */
@@ -256,7 +258,7 @@ footer .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,
  <section class="hero" aria-label="こもれび菓子店">
   <div class="sl on" data-cap="朝7時、焼き上がったタルト"><img src="images/hero-1.jpg" data-u="1776797142667-dcee509ff200" data-w="1920" alt="ショーケースに並ぶフルーツタルト"></div>
   <div class="sl" data-cap="定番のショートケーキ"><img src="images/hero-2.jpg" data-u="1774689407321-7b0ff1c77f85" data-w="1920" alt="いちごのショートケーキ" loading="lazy"></div>
-  <div class="sl" data-cap="通りに面した小さなお店"><img src="images/hero-3.jpg" data-u="1649985396968-094ecbf96076" data-w="1920" alt="青いひさしの店構え" loading="lazy"></div>
+  <div class="sl" data-cap="朝焼いた焼き菓子も並びます"><img src="images/hero-3.jpg" data-u="1767379755386-1b213fb63c07" data-w="1920" alt="棚に並ぶ焼き菓子" loading="lazy"></div>
   <div class="sl" data-cap="ひとつずつ、手で仕上げます"><img src="images/hero-4.jpg" data-u="1769596717694-dc2a0a55e5d3" data-w="1920" alt="厨房で仕上げをするパティシエ" loading="lazy"></div>
   <div class="sl" data-cap="窓際のイートイン席"><img src="images/hero-5.jpg" data-u="1633073490205-27c0ad419a84" data-w="1920" alt="窓の大きなイートインスペース" loading="lazy"></div>
   <div class="hcopy">
@@ -414,7 +416,8 @@ footer .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,
 
  /* ヘッダーとスマホ下部ボタン */
  const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),hero=document.querySelector('.hero');
- const onS=()=>{const y=scrollY;hd.classList.toggle('on',y>hero.offsetHeight-90);mb.classList.toggle('show',y>500)};
+ const sh=document.querySelector('.sample').offsetHeight;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';hd.classList.toggle('on',y>hero.offsetHeight-90);mb.classList.toggle('show',y>500)};
  addEventListener('scroll',onS,{passive:true});onS();
  const m=document.querySelector('.menu'),d=document.getElementById('drawer');
  m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});

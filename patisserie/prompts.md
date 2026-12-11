@@ -9,7 +9,7 @@
 3. できた画像を、書いてあるファイル名(例: `hero-1.jpg`)で保存し、GitHub で `patisserie/images/` にアップロードする
 4. JPG で、長辺1920px以下・1枚500KB以下にすると表示が速くなります
 
-人物が写る写真(hero-4、story-1、cafe-1、exterior)は、仮の写真だと日本人に見えないものがあります。優先して差し替えてください。
+人物が写る写真(hero-4、story-1、cafe-1、exterior)は、仮の写真だと日本人に見えないものがあります。また exterior の仮写真には実在の商店会の看板が写っています。この4枚は優先して差し替えてください。
 
 ## 共通の指定(毎回、先頭に付ける)
 
@@ -25,8 +25,8 @@
 ### `hero-2.jpg` — ショートケーキ
 - English: A slice of Japanese strawberry shortcake on a white plate on a wooden table by the window, soft backlight.
 
-### `hero-3.jpg` — 店構え
-- English: The storefront of a small pâtisserie with a dusty pink awning and large windows showing cakes inside, quiet residential street, afternoon.
+### `hero-3.jpg` — 焼き菓子の棚
+- English: Freshly baked pastries and croissants lined up on a wooden shelf in the pâtisserie, morning light.
 
 ### `hero-4.jpg` — 仕上げをするパティシエ
 - English: A Japanese female pastry chef in a white chef coat carefully placing strawberries on a cake in a bright small kitchen, hands in focus.
