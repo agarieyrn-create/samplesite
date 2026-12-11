@@ -32,6 +32,8 @@ function img(name,w,alt){return '<img src="images/'+name+'.jpg" data-u="'+IMG[na
 
 var SLOTS={lunch:['11:30','12:00','12:30','13:00'],dinner:['17:30','18:00','18:30','19:00','19:30','20:00','20:30']};
 var PURPOSES=['お食事','記念日・誕生日','接待・会食','顔合わせ・お祝い','家族のお食事','その他'];
+var SEEDP=['お食事','お食事','お食事','お食事','接待・会食','接待・会食','家族のお食事','家族のお食事','記念日・誕生日','顔合わせ・お祝い'];
+function isCeleb(r){return r.plan==='kinenbi'||/記念|誕生/.test(r.purpose)}
 var ALLERGENS=['えび','かに','小麦','そば','卵','乳','落花生','魚卵','貝類','生もの'];
 
 /* ---- 日付 ---- */
@@ -156,7 +158,7 @@ function seed(prev){
       var nm=NAMES[Math.floor(R()*NAMES.length)],gv=GIVEN[Math.floor(R()*GIVEN.length)];
       var r={date:date,time:time,people:people,plan:pid,type:type,stay:plan(pid).stay,
         name:nm[0]+' '+gv[0],kana:nm[1]+' '+gv[1],tel:'090-0000-'+(1000+Math.floor(R()*9000)),email:'',
-        purpose:pid==='kinenbi'?'記念日・誕生日':PURPOSES[Math.floor(R()*PURPOSES.length)],
+        purpose:pid==='kinenbi'?'記念日・誕生日':SEEDP[Math.floor(R()*SEEDP.length)],
         allergy:R()<.18?[ALLERGENS[Math.floor(R()*ALLERGENS.length)]]:[],allergyNote:'',
         note:pid==='kinenbi'?NOTES[4]:NOTES[Math.floor(R()*NOTES.length)],source:R()<.62?'web':'tel',memo:''};
       var seats=findSeats(st,r);if(!seats)continue;
@@ -176,7 +178,7 @@ function ics(r){
     'DTSTART:'+d+'T'+hm(s),'DTEND:'+d+'T'+hm(e),'SUMMARY:'+SHOP.name+' ご予約('+r.people+'名)',
     'DESCRIPTION:予約番号 '+r.id+' / '+plan(r.plan).name,'LOCATION:'+SHOP.address,'END:VEVENT','END:VCALENDAR'].join('\r\n')}
 
-window.Koyomi={SHOP:SHOP,IMG:IMG,img:img,RESOURCES:RESOURCES,SEATS:SEATS,PLANS:PLANS,SLOTS:SLOTS,PURPOSES:PURPOSES,ALLERGENS:ALLERGENS,
+window.Koyomi={isCeleb:isCeleb,SHOP:SHOP,IMG:IMG,img:img,RESOURCES:RESOURCES,SEATS:SEATS,PLANS:PLANS,SLOTS:SLOTS,PURPOSES:PURPOSES,ALLERGENS:ALLERGENS,
   load:load,save:save,reset:reset,findSeats:findSeats,typesFree:typesFree,slotOpen:slotOpen,slotLevel:slotLevel,dayStatus:dayStatus,
   planReason:planReason,create:create,get:get,visits:visits,total:total,plan:plan,resLabel:resLabel,isClosed:isClosed,
   ymd:ymd,parse:parse,addDays:addDays,today:today,diffDays:diffDays,t2m:t2m,m2t:m2t,jdate:jdate,yen:yen,slotsFor:slotsFor,mealOf:mealOf,isWeekend:isWeekend,WD:WD,ics:ics,pad:pad};

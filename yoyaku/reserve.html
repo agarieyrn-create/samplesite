@@ -70,7 +70,7 @@ p{margin:0}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .wd{text-align:center;font-size:11.5px;color:var(--sub);padding:4px 0}
 .cal .wd:first-child{color:var(--ng)}.cal .wd:last-child{color:var(--ai)}
-.day{aspect-ratio:1/.92;border:1px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;border-radius:6px;padding:0;transition:.2s}
+.day{height:60px;border:1px solid transparent;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;border-radius:6px;padding:0;transition:.2s}
 .day span{font-size:14px}
 .day i{font-style:normal;font-size:13px;margin-top:3px;height:16px}
 .day.ok i{color:var(--ok)}.day.few i{color:var(--warn)}.day.full i,.day.closed i,.day.past i,.day.far i{color:var(--mute)}
@@ -155,6 +155,7 @@ p{margin:0}
 /* まとめ */
 aside{position:sticky;top:16px}
 .sum{background:var(--paper);border:1px solid var(--line)}
+.sum:empty{display:none}
 .sum .im{aspect-ratio:16/9;overflow:hidden;background:var(--line)}
 .sum .im img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
 .sum .bd{padding:18px 20px}
@@ -204,6 +205,7 @@ footer a{margin:0 8px}
   .fm .row{grid-template-columns:1fr}
   .ck{grid-template-columns:1fr}
   .stepper li{font-size:10.5px;letter-spacing:0}
+  .day{height:52px}
   .head{padding-top:24px}
   .nav .btn{flex:1;padding:13px 10px}
 }

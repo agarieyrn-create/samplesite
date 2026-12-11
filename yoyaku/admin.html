@@ -262,7 +262,7 @@ function kpi(){
   const rs=st.res.filter(r=>r.date===V.date&&active(r));
   const ppl=rs.reduce((a,r)=>a+r.people,0),sales=rs.reduce((a,r)=>a+K.total(r),0);
   const by={};rs.forEach(r=>by[r.plan]=(by[r.plan]||0)+r.people);
-  const al=rs.filter(r=>r.allergy.length||r.allergyNote),kin=rs.filter(r=>r.plan==='kinenbi'||/記念|誕生|祝/.test(r.purpose+r.note));
+  const al=rs.filter(r=>r.allergy.length||r.allergyNote),kin=rs.filter(K.isCeleb);
   const lunch=rs.filter(r=>K.mealOf(r.time)==='lunch').length;
   $('#kpi').innerHTML=
    '<div class="kc"><p class="l">ご予約</p><p class="v">'+rs.length+'<small>組</small> '+ppl+'<small>名</small></p><p class="s">'+(lunch?'昼 '+lunch+'組・':'')+'夜 '+(rs.length-lunch)+'組/Web '+rs.filter(r=>r.source==='web').length+'・電話 '+rs.filter(r=>r.source==='tel').length+'</p></div>'+
@@ -284,7 +284,7 @@ function timeline(){
   st.res.filter(r=>r.date===V.date&&active(r)).forEach(r=>{
     const a=K.t2m(r.time),b=a+r.stay;if(b<=s||a>=e)return;
     const c1=Math.max(0,(a-s)/u),c2=Math.min(n,(b-s)/u),rows=r.seats.map(id=>R.findIndex(x=>x.id===id)).sort((x,y)=>x-y);
-    const ic=(r.allergy.length||r.allergyNote?'<i class="ic" title="アレルギー">⚠️</i>':'')+(r.plan==='kinenbi'||/記念|誕生/.test(r.purpose)?'<i class="ic" title="記念日">★</i>':'')+(r.status==='visited'?'<i class="ic">✓</i>':'')+(K.visits(st,r.tel)>=2?'<i class="ic" title="常連">◎</i>':'');
+    const ic=(r.allergy.length||r.allergyNote?'<i class="ic" title="アレルギー">⚠️</i>':'')+(K.isCeleb(r)?'<i class="ic" title="記念日">★</i>':'')+(r.status==='visited'?'<i class="ic">✓</i>':'')+(K.visits(st,r.tel)>=2?'<i class="ic" title="常連">◎</i>':'');
     h+='<button type="button" class="rb '+r.status+(isNew(r)?' new':'')+'" data-id="'+r.id+'" style="--c:'+pc(r.plan)+';grid-row:'+(rows[0]+2)+'/span '+rows.length+';grid-column:'+(c1+2)+'/'+(c2+2)+'"><b>'+esc(r.name.split(' ')[0])+'様 '+r.people+'名'+ic+'</b><span>'+r.time+'〜 '+SHORT[r.plan]+(r.source==='web'?'・Web':'・電話')+'</span></button>'});
   h+='</div>';w.innerHTML=h;
   if(V.date===K.today()){const now=new Date(),m=now.getHours()*60+now.getMinutes();
