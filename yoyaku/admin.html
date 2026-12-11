@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>予約台帳(店側の管理画面・デモ)｜旬彩 こよみ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a2622;--sub:#6f665d;--mute:#a49a8f;--bg:#f1eee9;--card:#fff;--line:#e4ddd2;--line2:#d2c8b9;--dark:#24201c;--gold:#a8834a;--ok:#3f7a5a;--warn:#b5642a;--ng:#b23b3b;--ai:#2f4a5e;
+ --p-koyomi:#a8834a;--p-irodori:#3f7a5a;--p-kinenbi:#b5576b;--p-seat:#5f6f80;--p-lunch:#c08a3e}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:14px;line-height:1.7;letter-spacing:.03em;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500}
+p{margin:0}
+.sample{background:#000;color:#cfc6bb;font-size:12px;text-align:center;padding:5px 10px}
+.ah{background:var(--dark);color:#efe8de}
+.ah .in{display:flex;align-items:center;gap:20px;height:58px;padding:0 20px}
+.ah .lg{font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.2em;white-space:nowrap}
+.ah .lg small{font-family:inherit;font-size:11px;letter-spacing:.1em;color:#a99f93;margin-left:10px}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tabs button{background:none;border:0;color:#bdb3a6;padding:8px 14px;border-radius:6px;position:relative;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:#3a342e;color:#fff}
+.tabs .bd{position:absolute;top:2px;right:2px;min-width:16px;height:16px;border-radius:8px;background:var(--ng);color:#fff;font-size:10px;line-height:16px;padding:0 4px;display:none}
+.ah .rt{margin-left:auto;display:flex;gap:14px;font-size:12.5px;align-items:center;white-space:nowrap}
+.ah .rt a{color:#cfc6bb;text-decoration:none}
+.ah .rt a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:6px;border:1px solid var(--line2);background:#fff;font-size:13.5px;transition:.2s;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.pr{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.pr:hover{background:#8a6a39}
+.btn.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.ng{color:var(--ng);border-color:#e7c6c6}
+.btn.ng:hover{background:var(--ng);color:#fff;border-color:var(--ng)}
+.main{padding:18px 20px 60px;max-width:1500px;margin-inline:auto}
+/* 日付バー */
+.db{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.db .d{font-family:"Shippori Mincho",serif;font-size:21px;font-weight:600;letter-spacing:.06em;min-width:9.5em}
+.db .d small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;font-weight:400;color:var(--sub);margin-left:8px}
+.db .ar{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#fff}
+.db input[type=date]{border:1px solid var(--line2);border-radius:6px;padding:6px 8px;font:inherit;background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 14px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.db .sp{flex:1}
+.flag{font-size:12px;padding:3px 10px;border-radius:999px;background:#f4dede;color:var(--ng)}
+.flag.ai{background:#dfe7ee;color:var(--ai)}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kc .l{font-size:12px;color:var(--sub)}
+.kc .v{font-size:24px;font-weight:700;letter-spacing:.02em;line-height:1.4}
+.kc .v small{font-size:13px;font-weight:400;margin-left:2px}
+.kc .s{font-size:12px;color:var(--sub);line-height:1.6}
+.kc.al .v{color:var(--warn)}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin:6px 0 4px}
+.bar i{display:block;height:100%}
+/* タイムライン */
+.tlw{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:auto;position:relative}
+.tl{display:grid;position:relative;min-width:860px}
+.tl .rh{position:sticky;left:0;z-index:4;background:#faf8f5;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;font-size:12px;display:flex;align-items:center;white-space:nowrap}
+.tl .rh small{color:var(--mute);margin-left:4px}
+.tl .rh.grp{border-top:2px solid var(--line2)}
+.tl .hd{position:sticky;top:0;z-index:5;background:#faf8f5;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--sub);padding:6px 0 4px 4px;height:32px}
+.tl .hd.corner{left:0;z-index:6;border-right:1px solid var(--line)}
+.tl .cell{border-bottom:1px solid #f0ebe3;border-left:1px solid transparent;cursor:copy}
+.tl .cell.h{border-left-color:#ece6dc}
+.tl .cell.grp{border-top:2px solid var(--line2)}
+.tl .cell:hover{background:#faf5ec}
+.rb{z-index:2;margin:3px 2px;border-radius:6px;padding:3px 8px;font-size:12px;line-height:1.35;overflow:hidden;cursor:pointer;border:1px solid rgba(0,0,0,.06);border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);transition:box-shadow .2s,transform .2s;text-align:left;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.rb:hover{box-shadow:0 4px 14px rgba(0,0,0,.12);transform:translateY(-1px)}
+.rb b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb span{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.rb .ic{font-style:normal;margin-left:3px}
+.rb.visited{opacity:.55}
+.rb.new{animation:glow 1.6s ease 3}
+@keyframes glow{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent)}}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--ng);z-index:3;pointer-events:none}
+.now::before{content:attr(data-t);position:absolute;top:8px;left:4px;background:var(--ng);color:#fff;font-size:10px;padding:0 5px;border-radius:3px}
+.closedmsg{padding:60px 20px;text-align:center;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--sub);margin:10px 2px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* 一覧 */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input[type=search]{border:1px solid var(--line2);border-radius:6px;padding:8px 10px;font:inherit;min-width:240px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px}
+.tbl th{background:#faf8f5;text-align:left;font-weight:500;color:var(--sub);font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid #f0ebe3;vertical-align:top}
+.tbl tr.r{cursor:pointer}
+.tbl tr.r:hover td{background:#faf5ec}
+.tbl tr.off td{color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.pill{display:inline-block;font-size:11px;padding:0 8px;border-radius:999px;background:#eee8df;color:var(--sub);white-space:nowrap}
+.pill.web{background:#e6eef3;color:var(--ai)}
+.pill.booked{background:#e3f0e8;color:var(--ok)}
+.pill.visited{background:#eee8df}
+.pill.cancel,.pill.noshow{background:#f4dede;color:var(--ng)}
+.pill.al{background:#fbe9da;color:var(--warn)}
+.tblw{overflow-x:auto}
+/* 受付設定 */
+.set{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{font-size:15px;margin-bottom:4px}
+.card .hint{font-size:12px;color:var(--sub);margin-bottom:12px}
+.days{display:grid;gap:0}
+.days .r{display:grid;grid-template-columns:9em 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ebe3;font-size:13px}
+.days .r.mon{color:var(--mute)}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;white-space:nowrap}
+.sw input{accent-color:var(--ng);width:16px;height:16px}
+.sw.ai input{accent-color:var(--ai)}
+.flow{margin:0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.flow li{margin-bottom:6px}
+/* 詳細パネル */
+.ov{position:fixed;inset:0;background:rgba(20,17,14,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:41;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.dr.on{transform:none}
+.dr .dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+.dr .dh h2{font-size:18px;font-family:"Shippori Mincho",serif;font-weight:600}
+.dr .dh .x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;padding:4px 8px}
+.dr .db2{padding:14px 18px;overflow:auto;flex:1}
+.kv{width:100%;border-collapse:collapse;font-size:13px}
+.kv th{width:7em;text-align:left;color:var(--sub);font-weight:400;padding:7px 0;vertical-align:top}
+.kv td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.alert{background:#fbe9da;color:#7a3f12;border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
+.stbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dr textarea,.md textarea{width:100%;border:1px solid var(--line2);border-radius:6px;padding:9px;font:inherit;min-height:70px}
+.dr label{font-size:12px;color:var(--sub);display:block;margin:14px 0 4px}
+.saved{font-size:11px;color:var(--ok);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+/* 電話予約モーダル */
+.md{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(560px,100% - 24px);max-height:calc(100svh - 24px);overflow:auto;background:#fff;border-radius:12px;z-index:42;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+.md.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.md h2{font-size:17px;font-family:"Shippori Mincho",serif;font-weight:600;margin-bottom:12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.fg .w{grid-column:1/-1}
+.fg label{font-size:12px;color:var(--sub);display:block;margin-bottom:3px}
+.fg input,.fg select{width:100%;border:1px solid var(--line2);border-radius:6px;padding:8px 9px;font:inherit;font-size:15px;background:#fff}
+.avail{font-size:12.5px;margin-top:10px;min-height:1.6em}
+.avail.y{color:var(--ok)}.avail.n{color:var(--ng)}
+.md .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+/* 通知 */
+.toast{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--dark);color:#fff;border-radius:10px;padding:12px 16px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);max-width:calc(100% - 36px);cursor:pointer}
+.toast.on{transform:none}
+.toast b{display:block;color:#e7cf9f;font-size:12px;font-weight:500}
+@media (max-width:980px){
+  .ah .in{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px 12px}
+  .tabs{order:3;width:100%;margin:0;overflow-x:auto}
+  .ah .rt{gap:10px}
+  .kpi{grid-template-columns:1fr 1fr}
+  .set{grid-template-columns:1fr}
+  .main{padding:14px 12px 60px}
+}
+@media (max-width:600px){
+  .ah .rt .hide-sp{display:none}
+  .db .d{font-size:18px;min-width:0;width:100%}
+  .db .sp{display:none}
+  .kc .v{font-size:20px}
+  .days .r{grid-template-columns:1fr auto;row-gap:2px}
+  .days .r .cnt{grid-column:1/-1;order:3}
+  .fg{grid-template-columns:1fr}
+  .tools input[type=search]{min-width:0;flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sample">架空のお店の管理画面(デモ)です。データはこのブラウザの中にだけ保存されます。</div>
+<header class="ah"><div class="in">
+ <span class="lg">こよみ 予約台帳<small>旬彩 こよみ</small></span>
+ <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="tl" aria-selected="true">台帳</button>
+  <button role="tab" data-tab="ls" aria-selected="false">予約一覧<span class="bd" id="badge"></span></button>
+  <button role="tab" data-tab="set" aria-selected="false">受付設定</button>
+ </nav>
+ <div class="rt"><a class="hide-sp" href="reserve.html" target="_blank" rel="noopener">お客様の予約画面 ↗</a><a class="hide-sp" href="./">お店のページ</a><button class="btn pr sm" id="telBtn" type="button">＋ 電話予約を入れる</button></div>
+</div></header>
+
+<div class="main">
+ <div class="db" id="dbar">
+  <button class="ar" id="prev" type="button" aria-label="前の日">‹</button>
+  <button class="btn sm" id="today" type="button">今日</button>
+  <button class="ar" id="nextd" type="button" aria-label="次の日">›</button>
+  <span class="d" id="dlabel"></span>
+  <input type="date" id="dpick" aria-label="日付を選ぶ">
+  <span class="sp"></span>
+  <span id="dflag"></span>
+  <span class="seg" id="meal"><button type="button" data-m="lunch" aria-pressed="false">昼</button><button type="button" data-m="dinner" aria-pressed="true">夜</button></span>
+ </div>
+
+ <section id="v-tl">
+  <div class="kpi" id="kpi"></div>
+  <div class="tlw" id="tlw"></div>
+  <div class="legend" id="legend"></div>
+  <p class="legend">空いているマスを押すと、その時間で電話予約を入れられます。予約を押すと詳細が開きます。</p>
+ </section>
+
+ <section id="v-ls" hidden>
+  <div class="tools">
+   <span class="seg" id="range"><button type="button" data-r="day" aria-pressed="true">この日</button><button type="button" data-r="week" aria-pressed="false">7日間</button><button type="button" data-r="new" aria-pressed="false">新しいWeb予約</button></span>
+   <input type="search" id="find" placeholder="お名前・電話番号・予約番号で探す">
+  </div>
+  <div class="tblw"><table class="tbl" id="tbl"></table></div>
+ </section>
+
+ <section id="v-set" hidden>
+  <div class="set">
+   <div class="card"><h2>受付の調整(30日分)</h2><p class="hint">臨時休業にするとWebの空席カレンダーが「休」に、Web受付を止めると「電話のみ」になります。</p><div class="days" id="days"></div></div>
+   <div>
+    <div class="card"><h2>この予約システムでできること</h2><ol class="flow">
+     <li>お客様はWebで、空いている日時・コース・お席だけを選べます(カウンター8席・テーブル3卓・個室2室を自動で割り当て)。</li>
+     <li>コースごとの締切(前日・2日前)や、昼は土日のみといった条件を自動で守ります。</li>
+     <li>電話の予約もこの台帳に入れると、Webの空席にすぐ反映されます。</li>
+     <li>アレルギーや記念日の予約は、台帳と一覧で目印が付きます。</li>
+     <li>来店済み・キャンセル・無断キャンセルを記録すると、次の来店時に回数が見えます。</li>
+    </ol></div>
+    <div class="card" style="margin-top:16px"><h2>デモのデータ</h2><p class="hint">台帳には、今日の前後の日付で架空の予約が入っています。初期化すると、自分で入れた予約も消えます。</p><button class="btn ng" id="resetBtn" type="button">デモのデータを初期化する</button></div>
+   </div>
+  </div>
+ </section>
+</div>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-hidden="true"></aside>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdh"></div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+(()=>{
+const K=Koyomi;let st=K.load();
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+const V={date:(q.get('date')&&/^\d{4}-\d\d-\d\d$/.test(q.get('date')))?q.get('date'):K.today(),meal:null,tab:'tl',range:'day',find:''};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHORT={koyomi:'暦',irodori:'彩',kinenbi:'記念日',seat:'席のみ',lunch:'昼御膳'};
+const pc=id=>'var(--p-'+id+')';
+const STATUS={booked:'予約中',visited:'来店済み',cancel:'キャンセル',noshow:'無断キャンセル'};
+const active=r=>r.status==='booked'||r.status==='visited';
+const isNew=r=>r.mine&&r.created>(st.seen||0);
+function autoMeal(){const n=new Date();V.meal=K.isWeekend(V.date)&&V.date===K.today()&&n.getHours()<15?'lunch':'dinner';if(!K.isWeekend(V.date))V.meal='dinner'}
+autoMeal();
+if(q.get('date')){const r=st.res.find(x=>x.mine&&x.date===V.date);if(r)V.meal=K.mealOf(r.time)}
+
+/* ---------- 日付バー ---------- */
+function bar(){
+  $('#dlabel').innerHTML=K.jdate(V.date,true).replace(/^\d+年/,'')+(V.date===K.today()?'<small>今日</small>':'<small>'+(K.diffDays(K.today(),V.date)>0?K.diffDays(K.today(),V.date)+'日後':-K.diffDays(K.today(),V.date)+'日前')+'</small>');
+  $('#dpick').value=V.date;
+  const f=K.isClosed(st,V.date)?'<span class="flag">'+(K.parse(V.date).getDay()===1?'定休日':'臨時休業')+'</span>':(st.stop&&st.stop[V.date]?'<span class="flag ai">Web受付停止中</span>':'');
+  $('#dflag').innerHTML=f;
+  const wk=K.isWeekend(V.date);$('#meal').querySelector('[data-m=lunch]').disabled=!wk;if(!wk)V.meal='dinner';
+  $('#meal').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===V.meal));
+}
+/* ---------- 数字 ---------- */
+function kpi(){
+  const rs=st.res.filter(r=>r.date===V.date&&active(r));
+  const ppl=rs.reduce((a,r)=>a+r.people,0),sales=rs.reduce((a,r)=>a+K.total(r),0);
+  const by={};rs.forEach(r=>by[r.plan]=(by[r.plan]||0)+r.people);
+  const al=rs.filter(r=>r.allergy.length||r.allergyNote),kin=rs.filter(r=>r.plan==='kinenbi'||/記念|誕生|祝/.test(r.purpose+r.note));
+  const lunch=rs.filter(r=>K.mealOf(r.time)==='lunch').length;
+  $('#kpi').innerHTML=
+   '<div class="kc"><p class="l">ご予約</p><p class="v">'+rs.length+'<small>組</small> '+ppl+'<small>名</small></p><p class="s">'+(lunch?'昼 '+lunch+'組・':'')+'夜 '+(rs.length-lunch)+'組/Web '+rs.filter(r=>r.source==='web').length+'・電話 '+rs.filter(r=>r.source==='tel').length+'</p></div>'+
+   '<div class="kc"><p class="l">コースの内訳(人数)</p><div class="bar">'+K.PLANS.map(p=>by[p.id]?'<i style="width:'+(by[p.id]/ppl*100)+'%;background:'+pc(p.id)+'"></i>':'').join('')+'</div><p class="s">'+(K.PLANS.filter(p=>by[p.id]).map(p=>SHORT[p.id]+' '+by[p.id]).join('・')||'—')+'</p></div>'+
+   '<div class="kc al"><p class="l">アレルギー・記念日</p><p class="v">'+al.length+'<small>組</small> <span style="color:var(--p-kinenbi)">★'+kin.length+'</span></p><p class="s">'+(al.length?esc(al.slice(0,2).map(r=>r.name.split(' ')[0]+'様 '+(r.allergy.join('・')||'あり')).join('/'))+(al.length>2?' ほか':''):'この日はありません')+'</p></div>'+
+   '<div class="kc"><p class="l">売上の見込み(お料理)</p><p class="v">'+sales.toLocaleString()+'<small>円</small></p><p class="s">お飲み物・席のみの注文は含みません</p></div>';
+}
+/* ---------- タイムライン ---------- */
+function timeline(){
+  const w=$('#tlw');
+  if(K.isClosed(st,V.date)){w.innerHTML='<p class="closedmsg">この日は'+(K.parse(V.date).getDay()===1?'定休日':'臨時休業')+'です。</p>';$('#legend').innerHTML='';return}
+  const [s,e]=V.meal==='lunch'?[11*60,15*60]:[17*60,23*60],u=15,n=(e-s)/u,R=K.RESOURCES;
+  let h='<div class="tl" style="grid-template-columns:132px repeat('+n+',minmax(18px,1fr));grid-template-rows:32px repeat('+R.length+',46px)">';
+  h+='<div class="hd corner" style="grid-row:1;grid-column:1">お席</div>';
+  for(let m=s;m<e;m+=60)h+='<div class="hd" style="grid-row:1;grid-column:'+(2+(m-s)/u)+'/span 4">'+(m/60)+':00</div>';
+  R.forEach((r,i)=>{const g=i===8||i===11;
+    h+='<div class="rh'+(g?' grp':'')+'" style="grid-row:'+(i+2)+';grid-column:1">'+r.label.replace(/(\(.+\))/,'<small>$1</small>')+'</div>';
+    for(let k=0;k<n;k++)h+='<div class="cell'+(k%4===0?' h':'')+(g?' grp':'')+'" data-r="'+r.id+'" data-t="'+K.m2t(s+k*u)+'" style="grid-row:'+(i+2)+';grid-column:'+(k+2)+'"></div>'});
+  st.res.filter(r=>r.date===V.date&&active(r)).forEach(r=>{
+    const a=K.t2m(r.time),b=a+r.stay;if(b<=s||a>=e)return;
+    const c1=Math.max(0,(a-s)/u),c2=Math.min(n,(b-s)/u),rows=r.seats.map(id=>R.findIndex(x=>x.id===id)).sort((x,y)=>x-y);
+    const ic=(r.allergy.length||r.allergyNote?'<i class="ic" title="アレルギー">⚠️</i>':'')+(r.plan==='kinenbi'||/記念|誕生/.test(r.purpose)?'<i class="ic" title="記念日">★</i>':'')+(r.status==='visited'?'<i class="ic">✓</i>':'')+(K.visits(st,r.tel)>=2?'<i class="ic" title="常連">◎</i>':'');
+    h+='<button type="button" class="rb '+r.status+(isNew(r)?' new':'')+'" data-id="'+r.id+'" style="--c:'+pc(r.plan)+';grid-row:'+(rows[0]+2)+'/span '+rows.length+';grid-column:'+(c1+2)+'/'+(c2+2)+'"><b>'+esc(r.name.split(' ')[0])+'様 '+r.people+'名'+ic+'</b><span>'+r.time+'〜 '+SHORT[r.plan]+(r.source==='web'?'・Web':'・電話')+'</span></button>'});
+  h+='</div>';w.innerHTML=h;
+  if(V.date===K.today()){const now=new Date(),m=now.getHours()*60+now.getMinutes();
+    if(m>=s&&m<e){const tl=w.querySelector('.tl'),cw=(tl.offsetWidth-132)/n,x=132+(m-s)/u*cw;
+      const ln=document.createElement('div');ln.className='now';ln.style.left=x+'px';ln.dataset.t=K.m2t(m);tl.appendChild(ln);
+      if(x>w.clientWidth)w.scrollLeft=x-w.clientWidth/2}}
+  w.querySelectorAll('.rb').forEach(b=>b.onclick=()=>openDr(b.dataset.id));
+  w.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{const r=K.RESOURCES.find(x=>x.id===c.dataset.r);openMd({time:snap(c.dataset.t),type:r.type})});
+  $('#legend').innerHTML=K.PLANS.map(p=>'<span><i style="background:'+pc(p.id)+'"></i>'+p.name+'</span>').join('')+'<span>⚠️ アレルギー</span><span>★ 記念日</span><span>◎ 2回以上ご来店</span>';
+}
+function snap(t){const m=K.t2m(t);const sl=K.slotsFor(V.date);let best=sl[0];sl.forEach(x=>{if(Math.abs(K.t2m(x)-m)<Math.abs(K.t2m(best)-m))best=x});return best}
+/* ---------- 一覧 ---------- */
+function list(){
+  let rs=st.res.slice();
+  if(V.range==='day')rs=rs.filter(r=>r.date===V.date);
+  else if(V.range==='week')rs=rs.filter(r=>{const d=K.diffDays(V.date,r.date);return d>=0&&d<7});
+  else rs=rs.filter(r=>r.mine);
+  const f=V.find.trim().toLowerCase().replace(/-/g,'');
+  if(f)rs=st.res.filter(r=>(r.name+r.kana+r.tel.replace(/-/g,'')+r.id).toLowerCase().replace(/-/g,'').includes(f));
+  rs.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const t=$('#tbl');
+  if(!rs.length){t.innerHTML='<tr><td style="padding:30px;text-align:center;color:var(--sub)">'+(V.range==='new'&&!f?'まだWebから入れた予約はありません。<a href="reserve.html">お客様の予約画面</a>で予約を入れると、ここに出ます。':'該当する予約はありません')+'</td></tr>';return}
+  t.innerHTML='<tr><th>日時</th><th>お名前</th><th>人数</th><th>コース</th><th>お席</th><th>経路</th><th>状態</th><th>メモ</th></tr>'+rs.map(r=>
+   '<tr class="r'+(active(r)?'':' off')+'" data-id="'+r.id+'"><td style="white-space:nowrap">'+(V.range==='day'&&!f?'':K.jdate(r.date).replace(/\(.\)/,'')+' ')+r.time+'</td><td><b>'+esc(r.name)+'</b> 様'+(isNew(r)?' <span class="pill booked">新着</span>':'')+'<br><small style="color:var(--sub)">'+esc(r.tel)+'・'+r.id+'</small></td><td>'+r.people+'名</td>'+
+   '<td><span class="dot" style="--c:'+pc(r.plan)+'"></span>'+SHORT[r.plan]+'</td><td style="white-space:nowrap">'+r.seats.map(K.resLabel).map(x=>x.replace(/\(.+\)/,'').replace('カウンター ','C').replace('テーブル ','T')).join('・')+'</td>'+
+   '<td><span class="pill '+r.source+'">'+(r.source==='web'?'Web':'電話')+'</span></td><td><span class="pill '+r.status+'">'+STATUS[r.status]+'</span></td>'+
+   '<td>'+(r.allergy.length||r.allergyNote?'<span class="pill al">'+esc(r.allergy.join('・')||'アレルギー')+'</span> ':'')+'<small>'+esc(r.note||r.memo||'')+'</small></td></tr>').join('');
+  t.querySelectorAll('tr.r').forEach(tr=>tr.onclick=()=>openDr(tr.dataset.id));
+}
+/* ---------- 受付設定 ---------- */
+function settings(){
+  let h='';
+  for(let i=0;i<30;i++){const d=K.addDays(K.today(),i),mon=K.parse(d).getDay()===1;
+    const cnt=st.res.filter(r=>r.date===d&&r.status==='booked');
+    h+='<div class="r'+(mon?' mon':'')+'"><span>'+K.jdate(d)+'</span><span class="cnt" style="font-size:12px;color:var(--sub)">'+(mon?'定休日':cnt.length+'組 '+cnt.reduce((a,r)=>a+r.people,0)+'名')+'</span>'+
+     (mon?'<span></span><span></span>':'<label class="sw"><input type="checkbox" data-cl="'+d+'"'+(st.closed[d]?' checked':'')+'>臨時休業</label><label class="sw ai"><input type="checkbox" data-st="'+d+'"'+(st.stop[d]?' checked':'')+'>Web受付を止める</label>')+'</div>'}
+  $('#days').innerHTML=h;
+  $('#days').querySelectorAll('[data-cl]').forEach(c=>c.onchange=()=>{st=K.load();if(c.checked)st.closed[c.dataset.cl]=1;else delete st.closed[c.dataset.cl];K.save(st);toast('設定を変えました',K.jdate(c.dataset.cl)+' を'+(c.checked?'臨時休業にしました':'営業日に戻しました'))});
+  $('#days').querySelectorAll('[data-st]').forEach(c=>c.onchange=()=>{st=K.load();if(c.checked)st.stop[c.dataset.st]=1;else delete st.stop[c.dataset.st];K.save(st);toast('設定を変えました',K.jdate(c.dataset.st)+' のWeb受付を'+(c.checked?'止めました(電話のみ)':'再開しました'))});
+}
+/* ---------- 詳細 ---------- */
+function openDr(id){
+  const r=K.get(st,id);if(!r)return;const p=K.plan(r.plan),v=K.visits(st,r.tel);
+  if(isNew(r)){st.seen=Date.now();K.save(st)}
+  $('#dr').innerHTML='<div class="dh"><div><span class="pill '+r.status+'">'+STATUS[r.status]+'</span> <span class="pill '+r.source+'">'+(r.source==='web'?'Web予約':'電話予約')+'</span><h2 style="margin-top:6px">'+esc(r.name)+' 様</h2><small style="color:var(--sub)">'+esc(r.kana)+'・'+r.id+'</small></div><button class="x" id="drx" type="button" aria-label="閉じる">×</button></div>'+
+   '<div class="db2">'+((r.allergy.length||r.allergyNote)?'<div class="alert">⚠️ アレルギー:'+esc(r.allergy.join('・'))+(r.allergyNote?'<br>'+esc(r.allergyNote):'')+'</div>':'')+
+   '<table class="kv"><tr><th>日時</th><td>'+K.jdate(r.date,true)+' '+r.time+'〜'+K.m2t(K.t2m(r.time)+r.stay)+'</td></tr><tr><th>人数</th><td>'+r.people+'名</td></tr><tr><th>コース</th><td><span class="dot" style="--c:'+pc(r.plan)+'"></span>'+p.name+'</td></tr><tr><th>お席</th><td>'+r.seats.map(K.resLabel).join('・')+'</td></tr>'+
+   '<tr><th>お電話</th><td><a href="tel:'+esc(r.tel)+'">'+esc(r.tel)+'</a></td></tr><tr><th>目的</th><td>'+esc(r.purpose)+'</td></tr><tr><th>ご要望</th><td>'+(esc(r.note)||'—')+'</td></tr><tr><th>ご来店</th><td>'+(v?v+'回目以降のお客様':'はじめてのお客様')+'</td></tr><tr><th>見込み</th><td>'+(K.total(r)?K.total(r).toLocaleString()+'円':'当日のご注文')+'</td></tr></table>'+
+   '<label for="memo">お店のメモ <span class="saved" id="sv">保存しました</span></label><textarea id="memo" placeholder="例:前回は日本酒をお好みでした">'+esc(r.memo)+'</textarea>'+
+   '<div class="stbtns">'+(r.status!=='visited'?'<button class="btn dk" data-s="visited" type="button">来店済みにする</button>':'')+(r.status!=='booked'?'<button class="btn" data-s="booked" type="button">予約中に戻す</button>':'')+(r.status!=='cancel'?'<button class="btn ng" data-s="cancel" type="button">キャンセル</button>':'')+(r.status!=='noshow'?'<button class="btn ng" data-s="noshow" type="button">無断キャンセル</button>':'')+'</div>'+
+   '<p style="font-size:12px;color:var(--sub);margin-top:12px">キャンセルにすると、そのお席はすぐにWebの空席に戻ります。</p></div>';
+  $('#dr').classList.add('on');$('#ov').classList.add('on');$('#dr').setAttribute('aria-hidden','false');
+  $('#drx').onclick=closeAll;
+  let tm;$('#memo').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{st=K.load();K.get(st,id).memo=e.target.value;K.save(st);$('#sv').classList.add('on');setTimeout(()=>$('#sv').classList.remove('on'),1200)},400)};
+  $('#dr').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st=K.load();const x=K.get(st,id);
+    if(b.dataset.s==='booked'&&!K.findSeats(st,{date:x.date,time:x.time,people:x.people,type:x.type,plan:x.plan,exclude:x.id})){toast('戻せませんでした','そのお席にはもう別の予約が入っています');return}
+    if(b.dataset.s==='booked'){x.seats=K.findSeats(st,{date:x.date,time:x.time,people:x.people,type:x.type,plan:x.plan,exclude:x.id})}
+    x.status=b.dataset.s;K.save(st);refresh();openDr(id)});
+}
+function closeAll(){$('#dr').classList.remove('on');$('#md').classList.remove('on');$('#ov').classList.remove('on');$('#dr').setAttribute('aria-hidden','true')}
+$('#ov').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+/* ---------- 電話予約 ---------- */
+function openMd(pre){
+  pre=pre||{};const sl=K.slotsFor(V.date);
+  $('#md').innerHTML='<h2 id="mdh">電話予約を入れる</h2><div class="fg">'+
+   '<div><label for="m-date">日付</label><input type="date" id="m-date" value="'+V.date+'" min="'+K.today()+'"></div>'+
+   '<div><label for="m-time">時間</label><select id="m-time"></select></div>'+
+   '<div><label for="m-people">人数</label><select id="m-people">'+[1,2,3,4,5,6,7,8].map(n=>'<option'+(n===2?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'+
+   '<div><label for="m-type">お席</label><select id="m-type">'+Object.keys(K.SEATS).map(k=>'<option value="'+k+'"'+(k===pre.type?' selected':'')+'>'+K.SEATS[k].name+'</option>').join('')+'</select></div>'+
+   '<div class="w"><label for="m-plan">コース</label><select id="m-plan">'+K.PLANS.map(p=>'<option value="'+p.id+'">'+p.name+(p.price?'('+p.price.toLocaleString()+'円)':'')+'</option>').join('')+'</select></div>'+
+   '<div><label for="m-name">お名前</label><input id="m-name" placeholder="比嘉 美咲"></div>'+
+   '<div><label for="m-tel">お電話番号</label><input id="m-tel" type="tel" placeholder="090-0000-0000"></div>'+
+   '<div class="w"><label for="m-al">アレルギー・ご要望</label><input id="m-al" placeholder="例:えび不可/誕生日のケーキ持ち込み希望"></div>'+
+   '</div><p class="avail" id="avail"></p><div class="acts"><button class="btn" type="button" id="mcancel">やめる</button><button class="btn pr" type="button" id="msave">台帳に入れる</button></div>';
+  const fillT=()=>{const d=$('#m-date').value||V.date,cur=$('#m-time').value||pre.time;$('#m-time').innerHTML=K.slotsFor(d).map(t=>'<option'+(t===cur?' selected':'')+'>'+t+'</option>').join('')};
+  fillT();
+  const chk=()=>{const d=$('#m-date').value,t=$('#m-time').value,pl=$('#m-plan').value,p=K.plan(pl),ty=$('#m-type').value,n=+$('#m-people').value,a=$('#avail');
+    if(!d||!t){a.textContent='';return null}
+    if(K.isClosed(st,d)){a.className='avail n';a.textContent='この日はお休みです';return null}
+    if(K.mealOf(t)!==p.meal){a.className='avail n';a.textContent=p.meal==='lunch'?'昼の御膳は昼の時間だけです':'このコースは夜だけです';return null}
+    const s=K.findSeats(st,{date:d,time:t,people:n,type:ty,plan:pl});
+    if(!s){a.className='avail n';a.textContent='この時間・人数では、'+K.SEATS[ty].name+'が空いていません';return null}
+    a.className='avail y';a.textContent='空いています:'+s.map(K.resLabel).join('・')+'(〜'+K.m2t(K.t2m(t)+p.stay)+')';return s};
+  $('#md').querySelectorAll('select,input').forEach(e=>e.addEventListener('change',()=>{if(e.id==='m-date')fillT();chk()}));
+  if(pre.time&&K.mealOf(pre.time)==='lunch')$('#m-plan').value='lunch';
+  chk();
+  $('#mcancel').onclick=closeAll;
+  $('#msave').onclick=()=>{if(!chk())return;const nm=$('#m-name').value.trim()||'(お名前未入力)',al=$('#m-al').value.trim();
+    st=K.load();const r=K.create(st,{date:$('#m-date').value,time:$('#m-time').value,people:+$('#m-people').value,plan:$('#m-plan').value,type:$('#m-type').value,
+      name:nm,kana:'',tel:$('#m-tel').value.trim()||'—',email:'',purpose:'お食事',allergy:[],allergyNote:/不可|アレルギ/.test(al)?al:'',note:/不可|アレルギ/.test(al)?'':al,source:'tel'});
+    if(!r)return chk();
+    closeAll();V.date=r.date;V.meal=K.mealOf(r.time);refresh();toast('台帳に入れました',K.jdate(r.date)+' '+r.time+' '+nm+'様 '+r.people+'名')};
+  $('#md').classList.add('on');$('#ov').classList.add('on');setTimeout(()=>$('#m-name').focus(),50);
+}
+$('#telBtn').onclick=()=>openMd();
+/* ---------- 通知 ---------- */
+let tt;function toast(h,t,fn){const el=$('#toast');el.innerHTML='<b>'+esc(h)+'</b>'+esc(t);el.classList.add('on');el.onclick=()=>{el.classList.remove('on');fn&&fn()};clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),5200)}
+function badge(){const n=st.res.filter(isNew).length,b=$('#badge');b.textContent=n;b.style.display=n?'inline-block':'none'}
+function checkNew(){const fresh=st.res.filter(isNew).sort((a,b)=>b.created-a.created);
+  if(fresh.length){const r=fresh[0];toast('新しいWeb予約',K.jdate(r.date)+' '+r.time+' '+r.name.split(' ')[0]+'様 '+r.people+'名・'+K.plan(r.plan).name,()=>{V.date=r.date;V.meal=K.mealOf(r.time);setTab('tl');refresh();openDr(r.id)})}}
+/* ---------- 切り替え ---------- */
+function setTab(t){V.tab=t;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  ['tl','ls','set'].forEach(k=>$('#v-'+k).hidden=k!==t);$('#dbar').style.display=t==='set'?'none':'';$('#meal').style.display=t==='tl'?'':'none';refresh()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function refresh(){bar();badge();if(V.tab==='tl'){kpi();timeline()}else if(V.tab==='ls')list();else settings()}
+$('#prev').onclick=()=>{V.date=K.addDays(V.date,-1);autoMeal();refresh()};
+$('#nextd').onclick=()=>{V.date=K.addDays(V.date,1);autoMeal();refresh()};
+$('#today').onclick=()=>{V.date=K.today();autoMeal();refresh()};
+$('#dpick').onchange=e=>{if(e.target.value){V.date=e.target.value;autoMeal();refresh()}};
+$('#meal').querySelectorAll('button').forEach(b=>b.onclick=()=>{V.meal=b.dataset.m;refresh()});
+$('#range').querySelectorAll('button').forEach(b=>b.onclick=()=>{V.range=b.dataset.r;$('#range').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()});
+$('#find').oninput=e=>{V.find=e.target.value;list()};
+$('#resetBtn').onclick=function(){if(!this.dataset.c){this.dataset.c=1;this.textContent='もう一度押すと初期化します';return}st=K.reset();this.dataset.c='';this.textContent='デモのデータを初期化する';refresh();toast('初期化しました','架空の予約を入れ直しました')};
+/* お客様の予約画面(別タブ)で予約が入ったら、すぐ台帳に反映 */
+addEventListener('storage',e=>{if(e.key&&e.key.indexOf('koyomi')===0){const before=new Set(st.res.map(r=>r.id));st=K.load();refresh();if(st.res.some(r=>!before.has(r.id)&&r.source==='web'))checkNew()}});
+setInterval(()=>{if(V.tab==='tl'&&V.date===K.today())timeline()},60000);
+addEventListener('resize',()=>{if(V.tab==='tl')timeline()});
+refresh();setTimeout(checkNew,600);
+})();
+</script>
+</body>
+</html>
