@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Webサイト制作サンプル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f2;color:#1f2328;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.8;letter-spacing:.04em}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto;padding:72px 0 96px}
+h1{font-size:clamp(26px,3.4vw,36px);margin:0;letter-spacing:.08em}
+.ld{color:#5c636b;margin:10px 0 0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;margin-top:48px}
+a.card{display:block;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 0 #e7e4dd;transition:transform .3s,box-shadow .3s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(0,0,0,.4)}
+.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card div{padding:20px 22px 24px}
+.card small{color:#7a8088;font-size:12.5px}
+.card h2{font-size:19px;margin:4px 0 6px}
+.card p{font-size:14px;color:#5c636b;margin:0}
+footer{margin-top:56px;font-size:12.5px;color:#8a9097}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Webサイト制作サンプル</h1>
+ <p class="ld">業種ごとに作った架空のサイトです。会社名・人物・数字はすべて架空です。</p>
+ <div class="g">
+  <a class="card" href="clinic/"><img src="clinic/images/hero.jpg" alt=""><div><small>クリニック・医院</small><h2>そらいろ内科こどもクリニック</h2><p>本日の診療状況、診療時間表、はじめての方への案内、院内の写真、医師紹介</p></div></a>
+  <a class="card" href="zeirishi/"><img src="zeirishi/images/office.jpg" alt=""><div><small>税理士・会計事務所</small><h2>汐見税理士事務所</h2><p>対象の絞り込み、料金表、事例、事務所の写真、代表あいさつ、相談フォーム</p></div></a>
+  <a class="card" href="kaitori/"><img src="kaitori/images/hero.jpg" alt=""><div><small>不用品回収(LP)</small><h2>かるがる回収便</h2><p>電話・LINE・メールの窓口、料金プラン、作業前後の比較、お客様の声、対応エリア</p></div></a>
+ </div>
+ <footer>このページは検索エンジンに表示されない設定です。</footer>
+</div>
+</body>
+</html>
