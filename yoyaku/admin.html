@@ -103,6 +103,8 @@ p{margin:0}
 .pill.cancel,.pill.noshow{background:#f4dede;color:var(--ng)}
 .pill.al{background:#fbe9da;color:var(--warn)}
 .tblw{overflow-x:auto}
+.tbl{min-width:760px}
+.tbl td:nth-child(2){min-width:150px}
 /* 受付設定 */
 .set{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
@@ -231,7 +233,7 @@ p{margin:0}
 <div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdh"></div>
 <div class="toast" id="toast"></div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
 (()=>{
 const K=Koyomi;let st=K.load();

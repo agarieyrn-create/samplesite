@@ -138,6 +138,7 @@ function total(r){var p=plan(r.plan);return p.price*r.people+(r.type==='room'?SE
 var NAMES=[['比嘉','ひが'],['金城','きんじょう'],['宮城','みやぎ'],['大城','おおしろ'],['新垣','あらかき'],['玉城','たまき'],['島袋','しまぶくろ'],['上原','うえはら'],['佐藤','さとう'],['鈴木','すずき'],['高橋','たかはし'],['田中','たなか'],['伊藤','いとう'],['山本','やまもと'],['中村','なかむら'],['小林','こばやし'],['加藤','かとう'],['吉田','よしだ'],['山田','やまだ'],['仲宗根','なかそね'],['知念','ちねん'],['外間','ほかま']];
 var GIVEN=[['美咲','みさき'],['健太','けんた'],['陽子','ようこ'],['大輔','だいすけ'],['真由美','まゆみ'],['翔','しょう'],['恵','めぐみ'],['誠','まこと'],['さくら','さくら'],['隆','たかし'],['由紀','ゆき'],['悠斗','ゆうと']];
 var NOTES=['','','','','結婚記念日です。甘味にメッセージをお願いします','父の古希のお祝いです','窓側の席だと嬉しいです','少し遅れるかもしれません','車椅子で伺います','取引先との会食です','日本酒のペアリングを希望','子ども用の取り皿をお願いします'];
+var CALM=[NOTES[6],NOTES[7],NOTES[8],NOTES[10]];
 function rng(seed){var s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function seed(prev){
   var st={v:1,seeded:today(),res:[],closed:{},stop:{},seen:Date.now()};
@@ -160,7 +161,9 @@ function seed(prev){
         name:nm[0]+' '+gv[0],kana:nm[1]+' '+gv[1],tel:'090-0000-'+(1000+Math.floor(R()*9000)),email:'',
         purpose:pid==='kinenbi'?'記念日・誕生日':SEEDP[Math.floor(R()*SEEDP.length)],
         allergy:R()<.18?[ALLERGENS[Math.floor(R()*ALLERGENS.length)]]:[],allergyNote:'',
-        note:pid==='kinenbi'?NOTES[4]:NOTES[Math.floor(R()*NOTES.length)],source:R()<.62?'web':'tel',memo:''};
+        note:'',source:R()<.62?'web':'tel',memo:''};
+      var nr=R();r.note=isCeleb(r)?(nr<.5?NOTES[4]:NOTES[5]):(r.purpose==='接待・会食'?(nr<.5?NOTES[9]:''):(r.purpose==='家族のお食事'?(nr<.5?NOTES[11]:''):(nr<.45?CALM[Math.floor(nr*CALM.length/.45)]:'')));
+      if(meal==='lunch'&&r.note===NOTES[10])r.note='';
       var seats=findSeats(st,r);if(!seats)continue;
       r.id=newId(st);r.seats=seats;r.created=Date.now()-Math.floor(R()*20)*864e5;
       r.status=d<0?(R()<.06?'noshow':(R()<.08?'cancel':'visited')):(R()<.05?'cancel':'booked');
