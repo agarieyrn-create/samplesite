@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ゆいまーるレンタカー｜那覇空港から10分、家族でやっている小さなレンタカー屋</title>
+<meta name="description" content="架空の個人経営レンタカー店のサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#1d3140;--sub:#566a77;--mute:#8d9ca5;
+  --bg:#fbf8f2;--paper:#fff;--line:#e8e2d6;
+  --sea:#1689b8;--sea-d:#0f6e96;--sea-p:#e5f3f9;--deep:#0b3a52;
+  --coral:#f0785a;--coral-d:#de6243;--sun:#f6c445;--leaf:#4fa77a;
+  --max:1160px;
+  --fz-en:"Quicksand",sans-serif;
+  --fz-h:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:16px;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.2s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-h);font-weight:700;line-height:1.5;margin:0;letter-spacing:.06em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+.en{font-family:var(--fz-en);font-weight:700;letter-spacing:.12em}
+.sample{background:var(--deep);color:#cfe6f0;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em;position:relative;z-index:60}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .4s,box-shadow .4s,color .4s}
+header.on{background:rgba(251,248,242,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;width:min(1280px,100% - 40px);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-family:var(--fz-h);font-size:19px;letter-spacing:.08em;line-height:1.3}
+.logo small{display:block;font-family:var(--fz-en);font-size:11px;font-weight:700;letter-spacing:.16em;opacity:.8;line-height:1.2}
+.gnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.gnav a{text-decoration:none}
+.gnav a:not(.btn):hover{color:var(--sea)}
+header:not(.on) .gnav a:not(.btn):hover{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 26px;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .3s,transform .3s;letter-spacing:.06em}
+.btn-c{background:var(--coral);color:#fff;box-shadow:0 8px 20px -10px rgba(240,120,90,.8)}
+.btn-c:hover{background:var(--coral-d);transform:translateY(-2px)}
+.btn-l{background:#06c755;color:#fff}
+.btn-l:hover{transform:translateY(-2px)}
+.btn-o{border:1.5px solid currentColor}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:2px;border-radius:2px;background:currentColor;margin:6px 0;transition:transform .3s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px;font-family:var(--fz-h);font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen header{color:var(--ink)}
+body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero (自動で切り替わる写真) */
+.hero{position:relative;height:100svh;min-height:580px;overflow:hidden;color:#fff;background:var(--deep)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,40,60,.45) 0%,rgba(8,40,60,0) 28%,rgba(8,40,60,0) 42%,rgba(8,40,60,.72) 100%)}
+.hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));right:24px;bottom:clamp(110px,15vh,160px)}
+.hcopy .badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--deep);font-family:var(--fz-h);font-weight:700;font-size:14px;border-radius:999px;padding:4px 16px;opacity:0;animation:fade 1s .2s forwards}
+.hcopy h1{font-size:clamp(30px,4.6vw,56px);margin-top:16px;line-height:1.45;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hcopy h1 span{display:inline-block;opacity:0;transform:translateY(20px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.hcopy h1 span:nth-child(3){animation-delay:.2s}
+.hcopy p.lead{margin-top:14px;font-size:clamp(14px,1.3vw,16.5px);opacity:0;animation:fade 1.2s .7s forwards;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hcopy .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1.2s 1s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:40px;display:flex;align-items:center;gap:16px;font-size:13px}
+.hcap .t{display:flex;align-items:center;gap:6px;transition:opacity .6s}
+.hcap .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid #fff;background:transparent;cursor:pointer;transition:background .4s,transform .4s}
+.dots button.on{background:#fff;transform:scale(1.15)}
+
+/* 共通 */
+.sec{padding:clamp(84px,10vw,128px) 0}
+.ttl{text-align:center;margin-bottom:clamp(36px,5vw,56px)}
+.ttl .en{display:block;color:var(--sea);font-size:15px}
+.ttl h2{font-size:clamp(24px,3vw,34px);margin-top:4px}
+.ttl p{margin-top:14px;color:var(--sub);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* 特長 */
+.pts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pt{background:var(--paper);border-radius:20px;padding:34px 28px;text-align:center;position:relative}
+.pt .ic{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--sea-p);display:grid;place-items:center}
+.pt .ic svg{width:36px;height:36px}
+.pt .no{position:absolute;top:16px;left:20px;font-family:var(--fz-en);font-weight:700;color:var(--sun);font-size:24px}
+.pt h3{font-size:19px}
+.pt p{font-size:14px;color:var(--sub);margin-top:10px;text-align:left}
+.owner{margin-top:48px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--sea-p);border-radius:20px;padding:24px 32px}
+.owner img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff}
+.owner p{font-size:15px}
+.owner small{display:block;color:var(--sub);font-size:13px;margin-top:6px}
+
+/* 車種と料金 */
+.season{display:flex;justify-content:center;gap:6px;margin-bottom:32px;flex-wrap:wrap}
+.season button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--paper);color:var(--sub);border-radius:999px;padding:8px 20px;cursor:pointer;transition:all .3s}
+.season button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.car{background:var(--paper);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.car .im{aspect-ratio:3/2;overflow:hidden;position:relative}
+.car .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.car:hover .im img{transform:scale(1.06)}
+.car .cls{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);color:var(--deep);font-family:var(--fz-h);font-weight:700;font-size:13px;border-radius:999px;padding:2px 14px}
+.car .tx{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column}
+.car h3{font-size:18px}
+.car .spec{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:6px}
+.car .pr{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;gap:6px;border-top:1px dashed var(--line)}
+.car .pr small{font-size:12.5px;color:var(--sub)}
+.car .pr b{font-family:var(--fz-en);font-size:28px;color:var(--coral-d);transition:opacity .3s}
+.car .pr span{font-size:12.5px;color:var(--mute);margin-left:auto}
+.car.wide{grid-column:span 2;flex-direction:row}
+.car.wide .im{aspect-ratio:auto;width:52%;flex:none}
+.inc{margin-top:40px;background:var(--paper);border-radius:20px;padding:28px 32px;display:grid;grid-template-columns:auto 1fr;gap:20px 32px;align-items:center}
+.inc h3{font-size:17px;color:var(--sea-d)}
+.inc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+.inc li::before{content:"✓";color:var(--leaf);font-weight:700;margin-right:6px}
+.note{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
+
+/* story (スクロールで背景が変わる) */
+.story{position:relative;color:#fff;background:var(--deep)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage .bg{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.stage .bg.on{opacity:1}
+.stage .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 10s ease-out}
+.stage .bg.on img{transform:scale(1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,40,60,.82) 0%,rgba(8,40,60,.4) 50%,rgba(8,40,60,.05) 100%)}
+.stage .head{position:absolute;z-index:2;left:max(24px,calc((100% - 1160px)/2));top:110px}
+.stage .head .en{color:var(--sun);font-size:14px}
+.stage .head h2{font-size:clamp(20px,2.4vw,28px);margin-top:2px}
+.clock{position:absolute;z-index:2;right:max(24px,calc((100% - 1160px)/2));top:110px;text-align:right}
+.clock b{display:block;font-family:var(--fz-en);font-weight:600;font-size:clamp(54px,8vw,104px);line-height:1}
+.clock small{font-size:13px;letter-spacing:.16em;opacity:.9}
+.route{position:absolute;z-index:2;left:max(24px,calc((100% - 1160px)/2));right:max(24px,calc((100% - 1160px)/2));bottom:44px;display:flex;justify-content:space-between}
+.route::before{content:"";position:absolute;left:6px;right:6px;top:6px;border-top:2px dashed rgba(255,255,255,.35)}
+.route i{position:relative;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .5s,transform .5s}
+.route i.on{background:var(--sun);transform:scale(1.3)}
+.route .car-ic{position:absolute;top:-22px;left:0;width:38px;transition:left 1s cubic-bezier(.4,.1,.2,1)}
+.steps{position:relative;z-index:3;margin-top:-100svh}
+.step{min-height:100svh;display:flex;align-items:center}
+.step .box{margin-left:max(24px,calc((100% - 1160px)/2));max-width:440px;padding-right:24px;opacity:.15;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.step.on .box{opacity:1;transform:none}
+.step .en{font-size:14px;color:var(--sun)}
+.step h3{font-size:clamp(22px,2.8vw,32px);margin:6px 0 16px}
+.step p{font-size:15px;line-height:2.05;opacity:.94}
+
+/* ドライブ */
+.spots{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.spots figure{margin:0;border-radius:20px;overflow:hidden;position:relative;color:#fff;min-height:240px}
+.spots figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s}
+.spots figure:hover img{transform:scale(1.05)}
+.spots figure.a{grid-row:span 2;min-height:500px}
+.spots figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 20px;background:linear-gradient(transparent,rgba(8,40,60,.75))}
+.spots figcaption b{display:block;font-family:var(--fz-h);font-size:19px}
+.spots figcaption span{font-size:13px;opacity:.9}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--paper);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 24px;font-weight:700;position:relative;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:var(--fz-en);color:var(--sea);margin-right:12px;font-size:18px}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 24px 22px 54px;color:var(--sub);font-size:14.5px}
+
+/* 予約 */
+.reserve{background:linear-gradient(135deg,var(--sea) 0%,var(--deep) 100%);color:#fff;border-radius:28px;padding:clamp(40px,6vw,72px) clamp(24px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.reserve::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(246,196,69,.18)}
+.reserve h2{font-size:clamp(22px,3vw,32px)}
+.reserve p{opacity:.9;margin-top:12px}
+.reserve .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.reserve .tel{display:block;font-family:var(--fz-en);font-size:clamp(28px,4vw,40px);font-weight:700;text-decoration:none;margin-top:20px;letter-spacing:.06em}
+.reserve small{opacity:.8;font-size:13px}
+
+/* アクセス */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.access .ph img{border-radius:20px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.access dl{margin:0;display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line)}
+.access dt,.access dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.access dt{color:var(--sub)}
+.map{margin-top:20px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--deep);color:#c4dbe6;padding:56px 0 110px;font-size:13px}
+footer .ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;opacity:.75}
+.mbar{display:none}
+
+@media (max-width:960px){
+  .gnav{display:none}.menu{display:block}
+  .pts{grid-template-columns:1fr}
+  .cars{grid-template-columns:1fr 1fr}
+  .car.wide{grid-column:span 2}
+  .spots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .spots figure.a{grid-column:span 2;grid-row:auto;min-height:320px}
+  .access{grid-template-columns:1fr}
+  .hcap .t{display:none}
+  .stage::after{background:linear-gradient(0deg,rgba(8,40,60,.9) 0%,rgba(8,40,60,.45) 55%,rgba(8,40,60,.2) 100%)}
+  .step{align-items:flex-end;padding-bottom:20svh}
+  .stage .head{top:96px}.clock{top:150px}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,242,.96);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:12px 6px;font-size:14px}
+  .mbar .btn-o{color:var(--sea-d)}
+}
+@media (max-width:600px){
+  .cars{grid-template-columns:1fr}
+  .car.wide{grid-column:auto;flex-direction:column}
+  .car.wide .im{width:100%;aspect-ratio:3/2}
+  .spots{grid-template-columns:1fr}
+  .spots figure.a{grid-column:auto;min-height:280px}
+  .inc{grid-template-columns:1fr}
+  .owner{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hcopy h1{font-size:28px}
+  .access dl{grid-template-columns:6em 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .sl img,.stage .bg img{transform:none!important;transition:none!important}
+  .hcopy *{animation:none!important;opacity:1!important;transform:none!important}
+  .rv,.step .box{opacity:1;transform:none;transition:none}
+  .route .car-ic{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空のレンタカー店のサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f6c445"/><path d="M11 29l3-7a4 4 0 0 1 3.7-2.5h12.6A4 4 0 0 1 34 22l3 7v5a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1v-1.5h-17V34a1 1 0 0 1-1 1H12a1 1 0 0 1-1-1z" fill="#0b3a52"/><circle cx="17" cy="28.5" r="2" fill="#f6c445"/><circle cx="31" cy="28.5" r="2" fill="#f6c445"/><path d="M15.5 25.5l2-4.3h13l2 4.3z" fill="#e5f3f9"/></svg><span><b>ゆいまーるレンタカー</b><small>YUIMAARU RENT-A-CAR</small></span></a>
+  <nav class="gnav">
+   <a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">ドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a>
+   <a class="btn btn-c" href="#reserve">予約する</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">おすすめドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス・営業時間</a><a href="#reserve">ご予約</a>
+</div>
+
+<main id="top">
+ <section class="hero" aria-label="ゆいまーるレンタカー">
+  <div class="sl on" data-cap="古宇利大橋(今帰仁村)"><img src="images/hero-1.jpg" data-u="1785733249951-4d7bc8fb8472" data-w="1920" alt="海にかかる長い橋と小島"></div>
+  <div class="sl" data-cap="海沿いの一本道"><img src="images/hero-2.jpg" data-u="1607909572148-533d0fbd6f89" data-w="1920" alt="海へ続く道路" loading="lazy"></div>
+  <div class="sl" data-cap="北部の入り江"><img src="images/hero-3.jpg" data-u="1754228811035-d220f70b86d9" data-w="1920" alt="青い海の入り江" loading="lazy"></div>
+  <div class="sl" data-cap="畑の向こうに海が見える道"><img src="images/hero-4.jpg" data-u="1684334040867-5dba4c519e7c" data-w="1920" alt="畑のあいだの道と海" loading="lazy"></div>
+  <div class="sl" data-cap="ヤシの木のある道"><img src="images/hero-5.jpg" data-u="1676955201639-32d1236b3ee4" data-w="1920" alt="木々に囲まれた道路" loading="lazy"></div>
+  <div class="hcopy">
+   <span class="badge">那覇空港から車で10分・無料送迎</span>
+   <h1><span>家族でやっている、</span><br><span>小さなレンタカー屋です。</span></h1>
+   <p class="lead">保険もチャイルドシートも込みの料金。到着ロビーでお待ちしています。</p>
+   <div class="cta"><a class="btn btn-c" href="#reserve">空き状況を確認する</a><a class="btn btn-o" href="#cars">車種と料金を見る</a></div>
+  </div>
+  <div class="hcap"><span class="t" id="cap">古宇利大橋(今帰仁村)</span><div class="dots" id="dots"></div></div>
+ </section>
+
+ <!-- 特長 -->
+ <section class="sec" data-bg="#fbf8f2">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Why us</span><h2>ゆいまーるが選ばれる理由</h2><p>大手のような台数はありません。そのぶん、一組ずつ丁寧に。</p></div>
+   <div class="pts">
+    <div class="pt rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1689b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-5-2-3-6 1-5-5-2 1 3 5-5 1-2-2-2 1z"/><path d="M3 21h18"/></svg></div><h3>空港ロビーまでお迎え</h3><p>到着ゲートを出たところで、名前のボードを持って待っています。送迎車で約10分、待ち時間はほとんどありません。</p></div>
+    <div class="pt rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1689b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>保険込みの分かりやすい料金</h3><p>免責補償もはじめから料金に入っています。お店で「追加でいくら」と言われることはありません。</p></div>
+    <div class="pt rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1689b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-4a6 6 0 0 1 12 0v4"/><path d="M4 13h3M17 13h3"/></svg></div><h3>チャイルドシート無料</h3><p>ベビーシート・ジュニアシートも無料で貸し出し。予約のときにお子さまの年齢を教えてください。取り付けもこちらで済ませます。</p></div>
+   </div>
+   <div class="owner rv">
+    <img src="images/owner.jpg" data-u="1557598628-bdd7d0767917" data-w="300" alt="車の鍵を手渡すスタッフ" loading="lazy">
+    <div><p>「沖縄に来たら、まずは遠回りしてでも海沿いを走ってほしい。おすすめの道は、鍵をお渡しするときに地図に書き込んでお伝えしています。」</p><small>店主 大城 まさる・ゆかり</small></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 車種と料金 -->
+ <section class="sec" id="cars" data-bg="#eef6f9">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Cars &amp; Price</span><h2>車種と料金</h2><p>料金は24時間あたり。保険・免責補償・消費税・チャイルドシートを含みます。</p></div>
+   <div class="season rv" id="season">
+    <button class="on" data-s="0">通常期</button><button data-s="1">夏休み・連休</button><button data-s="2">冬(12〜2月)</button>
+   </div>
+   <div class="cars">
+    <article class="car rv"><div class="im"><img src="images/car-kei.jpg" data-u="1768554268975-aee4ae60fdd5" data-w="800" alt="軽自動車" loading="lazy" style="object-position:20% 60%"><span class="cls">軽自動車</span></div><div class="tx"><h3>ダイハツ ミラ ほか</h3><div class="spec"><span>4人乗り</span><span>スーツケース 1個</span><span>燃費◎</span></div><div class="pr"><small>1日</small><b data-p="3800,6800,3300">3,800</b><small>円</small><span>おひとり・ふたり旅に</span></div></div></article>
+    <article class="car rv d1"><div class="im"><img src="images/car-compact.jpg" data-u="1565043666747-69f6646db940" data-w="800" alt="コンパクトカー" loading="lazy"><span class="cls">コンパクト</span></div><div class="tx"><h3>トヨタ ヤリス ほか</h3><div class="spec"><span>5人乗り</span><span>スーツケース 2個</span><span>ハイブリッド</span></div><div class="pr"><small>1日</small><b data-p="4800,8500,4200">4,800</b><small>円</small><span>いちばん人気</span></div></div></article>
+    <article class="car rv d2"><div class="im"><img src="images/car-suv.jpg" data-u="1615887110697-0819ec23465f" data-w="800" alt="SUV" loading="lazy"><span class="cls">SUV</span></div><div class="tx"><h3>トヨタ RAV4 ほか</h3><div class="spec"><span>5人乗り</span><span>スーツケース 3個</span><span>4WD</span></div><div class="pr"><small>1日</small><b data-p="7500,12800,6500">7,500</b><small>円</small><span>北部の山道も楽に</span></div></div></article>
+    <article class="car wide rv"><div class="im"><img src="images/car-minivan.jpg" data-u="1648902180388-e52c0fdebcd4" data-w="1000" alt="ミニバン" loading="lazy"><span class="cls">ミニバン</span></div><div class="tx"><h3>トヨタ シエンタ・ノア ほか</h3><div class="spec"><span>7〜8人乗り</span><span>スーツケース 4個</span><span>スライドドア</span></div><p style="font-size:14px;color:var(--sub);margin-top:10px">三世代旅行やお子さま連れに人気です。ベビーカーもそのまま積めます。チャイルドシートは2台まで無料で取り付けます。</p><div class="pr"><small>1日</small><b data-p="8800,15800,7800">8,800</b><small>円</small><span>家族旅行に</span></div></div></article>
+    <article class="car rv d1"><div class="im"><img src="images/car-wagon.jpg" data-u="1675311183084-755007dbb223" data-w="800" alt="大型ワゴン" loading="lazy"><span class="cls">大型ワゴン</span></div><div class="tx"><h3>トヨタ アルファード ほか</h3><div class="spec"><span>8人乗り</span><span>スーツケース 5個</span><span>ゴルフバッグOK</span></div><div class="pr"><small>1日</small><b data-p="13800,22000,12000">13,800</b><small>円</small><span>グループに</span></div></div></article>
+   </div>
+   <div class="inc rv">
+    <h3>料金に含まれるもの</h3>
+    <ul><li>対人・対物・車両保険</li><li>免責補償</li><li>空港送迎</li><li>チャイルドシート</li><li>ETCカード車載器</li><li>カーナビ・Bluetooth</li><li>消費税</li></ul>
+   </div>
+   <p class="note">2日目以降は1日あたり500円引き。ガソリンは満タンでお返しください。</p>
+  </div>
+ </section>
+
+ <!-- スクロールで背景が切り替わる -->
+ <section class="story" id="flow" aria-label="ご利用の流れ">
+  <div class="stage">
+   <div class="bg on"><img src="images/flow-1.jpg" data-u="1707021766729-192efce00b5b" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-2.jpg" data-u="1757753465025-bf3ece73c5a9" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-3.jpg" data-u="1630165356623-266076eaceb6" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-4.jpg" data-u="1769321725199-fb4d1c22f5ca" data-w="1920" alt="" loading="lazy"></div>
+   <div class="head"><span class="en">Flow</span><h2>空港に着いてから、出発まで</h2></div>
+   <div class="clock"><b id="clk">14:00</b><small id="clkl">那覇空港に到着</small></div>
+   <div class="route" id="route"><svg class="car-ic" id="carIc" viewBox="0 0 48 30" aria-hidden="true"><path d="M3 20l4-9a5 5 0 0 1 4.6-3h20.8a5 5 0 0 1 4.6 3l4 9v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1.5H8V25a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#f6c445"/><path d="M9 17l3-6h20l3 6z" fill="#0b3a52" opacity=".55"/></svg><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="steps">
+   <div class="step on" data-t="14:00" data-l="那覇空港に到着"><div class="box">
+    <span class="en">Step 1</span><h3>到着ゲートを出たら、<br>名前のボードを探してください。</h3>
+    <p>飛行機の到着時刻は、こちらで確認しています。遅れても大丈夫です。荷物を受け取ったら、そのまま到着ロビーへ。</p>
+   </div></div>
+   <div class="step" data-t="14:15" data-l="送迎車でお店へ"><div class="box">
+    <span class="en">Step 2</span><h3>送迎車で、<br>お店まで約10分。</h3>
+    <p>大手のように送迎バスを長く待つことはありません。車内で、旅行の予定を少し聞かせてください。</p>
+   </div></div>
+   <div class="step" data-t="14:30" data-l="手続き・車の確認"><div class="box">
+    <span class="en">Step 3</span><h3>手続きは、<br>およそ10分で終わります。</h3>
+    <p>免許証の確認と、車の傷のチェックを一緒に行います。おすすめのドライブコースと、混みやすい時間帯もお伝えします。</p>
+   </div></div>
+   <div class="step" data-t="14:45" data-l="出発!"><div class="box">
+    <span class="en">Step 4</span><h3>いってらっしゃい。<br>海沿いの道へ。</h3>
+    <p>返却のときも空港までお送りします。出発便の1時間半前を目安に、お店へ戻ってきてください。</p>
+   </div></div>
+  </div>
+ </section>
+
+ <!-- ドライブコース -->
+ <section class="sec" id="drive" data-bg="#fbf8f2">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Drive course</span><h2>店主おすすめのドライブコース</h2><p>鍵をお渡しするときに、手書きの地図もお付けしています。</p></div>
+   <div class="spots">
+    <figure class="a rv"><img src="images/drive-1.jpg" data-u="1633311764953-e415d9c074ab" data-w="1200" alt="白い砂浜と遠くに見える橋" loading="lazy"><figcaption><b>北部の島めぐりコース</b><span>お店から約1時間40分・橋を渡って島のビーチへ</span></figcaption></figure>
+    <figure class="rv d1"><img src="images/drive-2.jpg" data-u="1754228781615-cc3d79670b0e" data-w="800" alt="穏やかな海でパドルボードをする人" loading="lazy"><figcaption><b>西海岸サンセットコース</b><span>お店から約50分・夕方の海沿いを北へ</span></figcaption></figure>
+    <figure class="rv d2"><img src="images/drive-3.jpg" data-u="1664888883235-dd2b4055ae26" data-w="800" alt="静かなビーチ" loading="lazy"><figcaption><b>南部の静かな海コース</b><span>お店から約30分・最終日にもおすすめ</span></figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <!-- FAQ -->
+ <section class="sec" id="faq" data-bg="#eef6f9">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">FAQ</span><h2>よくある質問</h2></div>
+   <div class="faq rv">
+    <details><summary>飛行機が遅れたら、どうなりますか?</summary><p>便名をうかがっているので、到着時刻に合わせてお迎えに行きます。追加料金はかかりません。</p></details>
+    <details><summary>当日の予約はできますか?</summary><p>空きがあれば可能です。お電話かLINEでお問い合わせください。夏休みや連休は早めの予約をおすすめします。</p></details>
+    <details><summary>キャンセル料はかかりますか?</summary><p>前日までは無料です。当日のキャンセルは料金の30%を頂いています。台風で飛行機が欠航した場合は無料です。</p></details>
+    <details><summary>運転に自信がないのですが、大丈夫ですか?</summary><p>沖縄は観光客の運転が多く、慣れない方も大勢います。混みやすい道や、運転しやすい時間帯を出発前にお伝えします。</p></details>
+    <details><summary>空港以外の場所で返却できますか?</summary><p>那覇市内のホテルへの乗り捨ては1,500円で承ります。それ以外の場所はご相談ください。</p></details>
+   </div>
+  </div>
+ </section>
+
+ <!-- 予約 -->
+ <section class="sec" id="reserve" data-bg="#fbf8f2">
+  <div class="wrap">
+   <div class="reserve rv">
+    <h2>ご予約・空き状況のお問い合わせ</h2>
+    <p>旅行の日程と人数を教えてください。合う車をこちらからご提案します。</p>
+    <a class="tel" href="tel:0980000000">098-000-0000</a>
+    <small>受付 8:00〜20:00(年中無休)</small>
+    <div class="cta"><a class="btn btn-l" href="#">LINEで予約・相談</a><a class="btn btn-c" href="#">予約フォーム</a></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- アクセス -->
+ <section class="sec" id="access" data-bg="#fbf8f2" style="padding-top:0">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Access</span><h2>アクセス・営業時間</h2></div>
+   <div class="access">
+    <div class="rv"><div class="ph"><img src="images/shop.jpg" data-u="1630165356623-266076eaceb6" data-w="1000" alt="お店の駐車場に並ぶ車" loading="lazy"></div></div>
+    <div class="rv d1">
+     <dl>
+      <dt>店名</dt><dd>ゆいまーるレンタカー</dd>
+      <dt>住所</dt><dd>沖縄県豊見城市(架空)ゆいまーる 3-4-5</dd>
+      <dt>営業時間</dt><dd>8:00〜20:00(年中無休)</dd>
+      <dt>送迎</dt><dd>那覇空港 到着ロビーから送迎車で約10分</dd>
+      <dt>台数</dt><dd>18台(軽自動車〜大型ワゴン)</dd>
+      <dt>電話</dt><dd><a href="tel:0980000000">098-000-0000</a></dd>
+      <dt>お支払い</dt><dd>現金・クレジットカード・QR決済</dd>
+     </dl>
+     <div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E8%B1%8A%E8%A6%8B%E5%9F%8E%E5%B8%82%E5%BD%B9%E6%89%80&z=14&output=embed"></iframe></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <a class="logo" href="#top" style="color:#fff"><span><b>ゆいまーるレンタカー</b><small>YUIMAARU RENT-A-CAR</small></span></a>
+   <nav><a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">ドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
+  </div>
+  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。仮の写真はUnsplashより。</span></div>
+ </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話する</a><a class="btn btn-c" href="#reserve">予約する</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ /* ヘッダーとスマホ下部ボタン */
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),hero=document.querySelector('.hero');
+ const sh=document.querySelector('.sample').offsetHeight;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';hd.classList.toggle('on',y>hero.offsetHeight-90);mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. トップの写真を一定時間で自動切り替え */
+ const DUR=6000,sl=[...document.querySelectorAll('.hero .sl')],dots=document.getElementById('dots'),cap=document.getElementById('cap');
+ let cur=0,timer;
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=()=>go(i);dots.appendChild(b)});
+ const bs=[...dots.children];
+ function go(n){
+  sl[cur].classList.remove('on');bs[cur].classList.remove('on');
+  cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';
+  sl[cur].classList.add('on');bs[cur].classList.add('on');
+  cap.style.opacity=0;setTimeout(()=>{cap.textContent=sl[cur].dataset.cap;cap.style.opacity=1},400);
+  sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
+ }
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 季節で料金を切り替え */
+ const sb=[...document.querySelectorAll('#season button')],prs=[...document.querySelectorAll('.car .pr b')];
+ sb.forEach(b=>b.onclick=()=>{sb.forEach(x=>x.classList.toggle('on',x===b));const s=+b.dataset.s;
+  prs.forEach(p=>{p.style.opacity=0;setTimeout(()=>{p.textContent=(+p.dataset.p.split(',')[s]).toLocaleString();p.style.opacity=1},250)})});
+
+ /* 2. スクロールで背景写真・時刻・車の位置が切り替わる */
+ const steps=[...document.querySelectorAll('.step')],bgs=[...document.querySelectorAll('.stage .bg')],pins=[...document.querySelectorAll('#route i')];
+ const clk=document.getElementById('clk'),clkl=document.getElementById('clkl'),carIc=document.getElementById('carIc');
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ const moveCar=i=>{const p=pins[i];carIc.style.left=(p.offsetLeft+7-19)+'px'};
+ let act=0;
+ const setStep=i=>{if(i===act)return;act=i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));pins.forEach((p,k)=>p.classList.toggle('on',k<=i));
+  moveCar(i);clk.textContent=steps[i].dataset.t;clkl.textContent=steps[i].dataset.l};
+ moveCar(0);addEventListener('resize',()=>moveCar(act));
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. セクションごとにページの背景色をゆっくり変える */
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
+ document.querySelectorAll('[data-bg]').forEach(s=>bo.observe(s));
+
+ /* 4. 画面に入ったらふわっと表示 */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>
