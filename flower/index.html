@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ことりフラワー｜宜野湾の小さな花屋・花束とギフト</title>
+<meta name="description" content="架空の花屋のサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#4a3f48;--sub:#7d7079;--mute:#a69aa2;
+  --base:#fffaf7;--paper:#fff;--line:#f1e4e6;
+  --pink:#f7d9de;--pink-d:#e8a2b0;--rose:#d9788c;--rose-d:#c4627a;
+  --lav:#e6defa;--mint:#d7f0e6;--butter:#fcf0c8;--sky:#dcecf8;
+  --max:1140px;
+  --fz-en:"Quicksand",sans-serif;
+  --fz-h:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:16px;line-height:1.95;letter-spacing:.05em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.2s ease}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-h);font-weight:700;line-height:1.6;margin:0;letter-spacing:.08em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+.en{font-family:var(--fz-en);font-weight:700;letter-spacing:.14em}
+.sample{background:var(--rose);color:#fff;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em;position:relative;z-index:60}
+
+/* ふわふわ浮かぶ丸(背景の飾り) */
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.75;pointer-events:none;animation:float 14s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-22px) scale(1.05)}66%{transform:translate(-14px,12px) scale(.96)}}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
+header.on{background:rgba(255,250,247,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:76px;width:min(1260px,100% - 40px);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{display:block;font-family:var(--fz-h);font-size:19px;letter-spacing:.1em;line-height:1.3}
+.logo small{display:block;font-family:var(--fz-en);font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--rose);line-height:1.2}
+.gnav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:500}
+.gnav a{text-decoration:none;position:relative}
+.gnav a:not(.btn)::after{content:"";position:absolute;left:50%;bottom:-8px;width:6px;height:6px;border-radius:50%;background:var(--rose);transform:translateX(-50%) scale(0);transition:transform .3s}
+.gnav a:not(.btn):hover::after{transform:translateX(-50%) scale(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 28px;font-weight:700;font-size:14.5px;text-decoration:none;transition:background .3s,transform .3s,box-shadow .3s;letter-spacing:.06em}
+.btn-r{background:var(--rose);color:#fff;box-shadow:0 10px 24px -12px rgba(217,120,140,.9)}
+.btn-r:hover{background:var(--rose-d);transform:translateY(-2px)}
+.btn-w{background:#fff;color:var(--ink);box-shadow:0 8px 20px -14px rgba(74,63,72,.5)}
+.btn-w:hover{transform:translateY(-2px)}
+.btn-l{background:#06c755;color:#fff}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:2px;border-radius:2px;background:currentColor;margin:6px 0;transition:transform .3s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--base);display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px;font-family:var(--fz-h);font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero: 丸い枠の中で写真が切り替わる */
+.hero{position:relative;padding:120px 0 80px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:center;position:relative;z-index:2}
+.hcopy .en{color:var(--rose);font-size:14px}
+.hcopy h1{font-size:clamp(30px,4.2vw,50px);margin-top:14px;line-height:1.55}
+.hcopy h1 span{display:inline-block;opacity:0;transform:translateY(16px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hcopy h1 span:nth-child(3){animation-delay:.18s}
+.hcopy h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--pink) 62%)}
+.hcopy p.lead{margin-top:18px;color:var(--sub);opacity:0;animation:fade 1.2s .6s forwards}
+.hcopy .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1.2s .9s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+.frame{position:relative;aspect-ratio:1/1.02;border-radius:48% 52% 46% 54%/52% 46% 54% 48%;overflow:hidden;box-shadow:0 30px 60px -30px rgba(217,120,140,.55);animation:morph 16s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:48% 52% 46% 54%/52% 46% 54% 48%}50%{border-radius:56% 44% 52% 48%/46% 56% 44% 54%}}
+.frame .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.frame .sl.on{opacity:1;z-index:1}
+.frame .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 8s linear}
+.frame .sl.on img{transform:scale(1)}
+.hside{position:relative}
+.hside .tag{position:absolute;z-index:3;left:-4%;bottom:8%;background:#fff;border-radius:999px;padding:10px 20px 10px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;box-shadow:0 14px 30px -16px rgba(74,63,72,.45);transition:opacity .5s}
+.hside .tag i{width:28px;height:28px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-style:normal}
+.dots{position:absolute;z-index:3;right:4%;bottom:4%;display:flex;gap:6px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#fff;opacity:.55;cursor:pointer;transition:all .4s}
+.dots button.on{opacity:1;width:26px;border-radius:999px;background:var(--rose)}
+
+/* 共通 */
+.sec{padding:clamp(84px,10vw,124px) 0;position:relative}
+.ttl{text-align:center;margin-bottom:clamp(36px,5vw,56px)}
+.ttl .en{display:block;color:var(--rose);font-size:14px}
+.ttl h2{font-size:clamp(24px,3vw,32px);margin-top:4px}
+.ttl p{margin-top:14px;color:var(--sub);font-size:15px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* 写真が流れる帯 */
+.marquee{overflow:hidden;padding:8px 0}
+.marquee .track{display:flex;gap:16px;width:max-content;animation:slide 48s linear infinite}
+.marquee img{width:220px;height:160px;object-fit:cover;border-radius:24px}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.about .ph{position:relative}
+.about .ph img{border-radius:32px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .ph .sub{position:absolute;right:-8%;bottom:-8%;width:42%;aspect-ratio:1;border-radius:50%;border:8px solid var(--base)}
+.about h2{font-size:clamp(22px,2.6vw,30px)}
+.about p{color:var(--sub);margin-top:20px}
+.about .sign{margin-top:24px;font-family:var(--fz-h);font-weight:700}
+.about .sign small{display:block;color:var(--mute);font-family:"Zen Kaku Gothic New";font-weight:400;font-size:12.5px}
+
+/* story: 写真が切り替わり、ページの色もパステルで変わる */
+.story{padding:clamp(60px,8vw,100px) 0}
+.story .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.stick{position:sticky;top:12svh;height:76svh;display:flex;align-items:center}
+.pic{position:relative;width:100%;aspect-ratio:4/5;max-height:76svh;border-radius:40px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(74,63,72,.5)}
+.pic .bg{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.pic .bg.on{opacity:1}
+.pic .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 8s ease-out}
+.pic .bg.on img{transform:scale(1)}
+.pic .clock{position:absolute;z-index:2;left:20px;top:20px;background:rgba(255,255,255,.9);border-radius:999px;padding:6px 18px;font-family:var(--fz-en);font-weight:700;font-size:15px;letter-spacing:.06em}
+.pic .clock small{font-family:"Zen Kaku Gothic New";font-weight:500;font-size:12.5px;margin-left:8px;color:var(--sub)}
+.steps .head{padding-top:8svh}
+.steps .head h2{font-size:clamp(24px,3vw,32px);margin-top:4px}
+.step{min-height:70svh;display:flex;align-items:center}
+.step .box{opacity:.25;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.step.on .box{opacity:1;transform:none}
+.step .no{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;font-family:var(--fz-en);font-weight:700;color:var(--rose);font-size:18px;box-shadow:0 10px 20px -12px rgba(74,63,72,.4)}
+.step h3{font-size:clamp(21px,2.4vw,27px);margin:16px 0 12px}
+.step p{color:var(--sub);font-size:15px}
+
+/* シーン別 */
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.scene{background:#fff;border-radius:32px;overflow:hidden;transition:transform .5s,box-shadow .5s}
+.scene:hover{transform:translateY(-6px);box-shadow:0 26px 44px -30px rgba(74,63,72,.5)}
+.scene .im{aspect-ratio:1;overflow:hidden;margin:12px 12px 0;border-radius:24px}
+.scene .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.scene:hover .im img{transform:scale(1.06)}
+.scene .tx{padding:18px 24px 26px}
+.scene .lb{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 12px;line-height:24px}
+.scene h3{font-size:18px;margin-top:8px}
+.scene p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.85}
+.scene .pr{margin-top:12px;font-family:var(--fz-en);font-weight:700;font-size:19px;color:var(--rose-d)}
+.scene .pr small{font-family:"Zen Kaku Gothic New";font-size:12px;color:var(--mute);font-weight:400;margin-left:4px}
+
+/* 定期便 */
+.sub-box{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:40px;overflow:hidden}
+.sub-box .im{position:relative;min-height:380px}
+.sub-box .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sub-box .tx{padding:clamp(32px,5vw,56px)}
+.sub-box h2{font-size:clamp(21px,2.5vw,28px)}
+.sub-box p{color:var(--sub);margin-top:12px;font-size:15px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.plans div{border-radius:20px;padding:16px 18px;text-align:center}
+.plans b{display:block;font-family:var(--fz-h);font-size:15px}
+.plans span{font-family:var(--fz-en);font-weight:700;font-size:22px}
+.plans small{font-size:12px;color:var(--sub)}
+
+/* レッスン */
+.lesson{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.lesson .ph img{border-radius:32px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.lesson ul{list-style:none;padding:0;margin:20px 0 28px}
+.lesson li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--pink-d);font-size:14.5px}
+.lesson li b{font-family:var(--fz-en)}
+
+/* access */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.access .ph img{border-radius:32px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.access dl{margin:0;display:grid;grid-template-columns:6.5em 1fr}
+.access dt,.access dd{margin:0;padding:12px 0;border-bottom:1px dashed var(--pink-d);font-size:14.5px}
+.access dt{color:var(--sub)}
+.map{margin-top:20px;aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:saturate(.7) hue-rotate(-10deg)}
+.order{text-align:center;background:linear-gradient(135deg,var(--pink) 0%,var(--lav) 55%,var(--sky) 100%);border-radius:40px;padding:clamp(40px,6vw,64px) 24px;position:relative;overflow:hidden}
+.order h2{font-size:clamp(22px,2.8vw,30px)}
+.order p{color:var(--sub);margin-top:10px}
+.order .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+footer{padding:48px 0 110px;font-size:13px;color:var(--sub);text-align:center}
+footer nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+footer nav a{text-decoration:none}
+footer .copy{font-size:12px;color:var(--mute)}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .gnav{display:none}.menu{display:block}
+  .hero{padding-top:100px}
+  .hero .in{grid-template-columns:1fr}
+  .hside{order:-1;width:min(460px,92%);margin:0 auto}
+  .about,.lesson,.access,.sub-box{grid-template-columns:1fr}
+  .about .ph{margin:0 8% 10% 0}
+  .scenes{grid-template-columns:1fr 1fr}
+  .story .g{grid-template-columns:1fr;gap:0}
+  .stick{top:84px;height:auto;z-index:1;padding:0 8%}
+  .pic{aspect-ratio:4/3;border-radius:28px}
+  .steps{position:relative;z-index:2}
+  .steps .head{padding-top:32px}
+  .step{min-height:58svh;align-items:flex-start;padding-top:30px}
+  .step .box{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:24px;padding:22px}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,247,.95);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:12px 6px;font-size:14px}
+}
+@media (max-width:600px){
+  .scenes{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .marquee img{width:160px;height:120px}
+  .hcopy h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blob,.frame,.marquee .track{animation:none}
+  .frame .sl img,.pic .bg img{transform:none!important;transition:none!important}
+  .hcopy *{animation:none!important;opacity:1!important;transform:none!important}
+  .rv,.step .box{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空の花屋のサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#f7d9de"/><g fill="#d9788c"><circle cx="24" cy="17" r="5"/><circle cx="17.5" cy="22" r="5"/><circle cx="30.5" cy="22" r="5"/><circle cx="20" cy="29" r="5"/><circle cx="28" cy="29" r="5"/></g><circle cx="24" cy="23.5" r="3.6" fill="#fcf0c8"/><path d="M24 33v8" stroke="#7fbf9f" stroke-width="2" stroke-linecap="round"/></svg><span><b>ことりフラワー</b><small>kotori flowers</small></span></a>
+  <nav class="gnav">
+   <a href="#story">花束ができるまで</a><a href="#scene">シーンで選ぶ</a><a href="#subscription">お花の定期便</a><a href="#lesson">レッスン</a><a href="#access">アクセス</a>
+   <a class="btn btn-r" href="#order">花束を注文する</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#story">花束ができるまで</a><a href="#scene">シーンで選ぶ</a><a href="#subscription">お花の定期便</a><a href="#lesson">フラワーレッスン</a><a href="#access">アクセス</a><a href="#order">ご注文</a>
+</div>
+
+<main id="top">
+ <!-- 丸い枠の中で写真が自動で切り替わる -->
+ <section class="hero" data-bg="#fffaf7">
+  <span class="blob" style="width:420px;height:420px;background:var(--pink);left:-140px;top:60px"></span>
+  <span class="blob" style="width:300px;height:300px;background:var(--lav);right:-80px;top:-60px;animation-delay:-4s"></span>
+  <span class="blob" style="width:220px;height:220px;background:var(--mint);left:42%;bottom:-80px;animation-delay:-8s"></span>
+  <div class="wrap in">
+   <div class="hcopy">
+    <span class="en">Flower &amp; Gift — Ginowan</span>
+    <h1><span>ちいさな<em>ありがとう</em>に、</span><br><span>やさしい色の花束を。</span></h1>
+    <p class="lead">宜野湾の住宅街にある、小さな花屋です。誕生日やお礼、なんでもない日の一輪まで。予算と好きな色を教えてもらえれば、その場でお作りします。</p>
+    <div class="cta"><a class="btn btn-r" href="#order">花束を注文する</a><a class="btn btn-w" href="#scene">シーンで選ぶ</a></div>
+   </div>
+   <div class="hside">
+    <div class="frame" id="frame">
+     <div class="sl on" data-cap="淡いピンクの花束"><img src="images/hero-1.jpg" data-u="1644248422980-8e0eb75a1557" data-w="1200" alt="ピンクの包装紙で包んだ花束"></div>
+     <div class="sl" data-cap="朝、店先に並ぶ花"><img src="images/hero-2.jpg" data-u="1589244159943-460088ed5c92" data-w="1200" alt="バケツに入ったピンクの花" loading="lazy"></div>
+     <div class="sl" data-cap="ばらとかすみ草"><img src="images/hero-3.jpg" data-u="1610599929746-e79dbd785f18" data-w="1200" alt="ピンクと白のばら" loading="lazy"></div>
+     <div class="sl" data-cap="春はチューリップも"><img src="images/hero-4.jpg" data-u="1491994336086-44f5d76dd8f2" data-w="1200" alt="色とりどりのチューリップ" loading="lazy"></div>
+     <div class="sl" data-cap="店内のようす"><img src="images/hero-5.jpg" data-u="1558861122-40aa75d3a841" data-w="1200" alt="花がたくさん並ぶ店内" loading="lazy"></div>
+    </div>
+    <div class="tag" id="tag"><i>✿</i><span id="cap">淡いピンクの花束</span></div>
+    <div class="dots" id="dots"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 写真が流れる帯 -->
+ <div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <img src="images/strip-1.jpg" data-u="1623406795110-99f1c4325084" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-2.jpg" data-u="1615363750824-e8c53205cde1" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-3.jpg" data-u="1435783459217-ee7fe5414abe" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-4.jpg" data-u="1644248423441-bc7c5dcebeb6" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-5.jpg" data-u="1621581314652-06a9fe9d4db6" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-6.jpg" data-u="1778330453223-e4d30934e0ab" data-w="440" alt="" loading="lazy">
+  <img src="images/strip-7.jpg" data-u="1652346107876-58d7354ce9b8" data-w="440" alt="" loading="lazy">
+ </div></div>
+
+ <!-- about -->
+ <section class="sec" data-bg="#fffaf7">
+  <div class="wrap about">
+   <div class="ph rv">
+    <img src="images/about.jpg" data-u="1531058240690-006c446962d8" data-w="900" alt="花に囲まれた店内で作業する店主" loading="lazy">
+    <img class="sub" src="images/about-sub.jpg" data-u="1615363750824-e8c53205cde1" data-w="500" alt="ばらの花束" loading="lazy">
+   </div>
+   <div>
+    <span class="en rv" style="color:var(--rose);font-size:14px">About us</span>
+    <h2 class="rv d1">「どんな人に渡しますか?」<br>から、いつも始めます。</h2>
+    <p class="rv d2">花の名前が分からなくても大丈夫です。渡す相手の好きな色や、ふだんの雰囲気を聞かせてください。そこから花を選んで、目の前で束ねていきます。</p>
+    <p class="rv d2">お店は小さいですが、パステルカラーの花はいつも多めに仕入れています。</p>
+    <p class="sign rv d3"><small>店主・フローリスト</small>宮城 ことみ</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- スクロールで写真と背景色が変わる -->
+ <section class="story" id="story" aria-label="花束ができるまで">
+  <div class="wrap g">
+   <div class="stick">
+    <div class="pic">
+     <div class="bg on"><img src="images/story-1.jpg" data-u="1491994336086-44f5d76dd8f2" data-w="1000" alt="" loading="lazy"></div>
+     <div class="bg"><img src="images/story-2.jpg" data-u="1775743093104-d8e53e5ed250" data-w="1000" alt="" loading="lazy"></div>
+     <div class="bg"><img src="images/story-3.jpg" data-u="1709294728779-6be509d45255" data-w="1000" alt="" loading="lazy"></div>
+     <div class="bg"><img src="images/story-4.jpg" data-u="1644248422971-e7e83cb0d3d9" data-w="1000" alt="" loading="lazy"></div>
+     <div class="clock"><span id="clk">6:00</span><small id="clkl">花の市場へ</small></div>
+    </div>
+   </div>
+   <div class="steps">
+    <div class="head rv"><span class="en" style="color:var(--rose);font-size:14px">Story</span><h2>花束ができるまで</h2></div>
+    <div class="step on" data-t="6:00" data-l="花の市場へ" data-bg="#fdeef0"><div class="box"><span class="no">01</span><h3>朝6時、市場で<br>その日の花を選びます。</h3><p>週に3回、浦添の花市場へ。色の淡いばらやチューリップ、季節の枝ものを中心に、少しずつ仕入れています。</p></div></div>
+    <div class="step" data-t="10:00" data-l="お店に並べる" data-bg="#f3effd"><div class="box"><span class="no">02</span><h3>水あげをして、<br>店先に並べます。</h3><p>茎を切って水を吸わせると、花が長持ちします。開店前の1時間は、この作業にかけています。</p></div></div>
+    <div class="step" data-t="15:00" data-l="束ねる" data-bg="#ebf7f1"><div class="box"><span class="no">03</span><h3>お話を聞きながら、<br>目の前で束ねます。</h3><p>予算と好きな色を聞いて、花を一本ずつ合わせていきます。3,000円の花束なら、10分ほどでできあがります。</p></div></div>
+    <div class="step" data-t="15:10" data-l="手渡し" data-bg="#fdf6e1"><div class="box"><span class="no">04</span><h3>やわらかい紙で包んで、<br>手渡しします。</h3><p>包装紙とリボンの色は、6色から選べます。持ち歩きの時間を教えてもらえれば、保水もしっかりしておきます。</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- シーンで選ぶ -->
+ <section class="sec" id="scene" data-bg="#fffaf7">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Scene</span><h2>シーンで選ぶ</h2><p>価格は目安です。ご予算に合わせてお作りします。</p></div>
+   <div class="scenes">
+    <article class="scene rv"><div class="im"><img src="images/scene-1.jpg" data-u="1644248423441-bc7c5dcebeb6" data-w="700" alt="ピンクの花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--pink)">誕生日</span><h3>お誕生日の花束</h3><p>相手の好きな色を中心に。メッセージカードは無料でお付けします。</p><div class="pr">¥3,300〜<small>税込</small></div></div></article>
+    <article class="scene rv d1"><div class="im"><img src="images/scene-2.jpg" data-u="1621581314652-06a9fe9d4db6" data-w="700" alt="白とピンクと黄色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--butter)">送別・お礼</span><h3>ありがとうの花束</h3><p>職場の送別会や発表会に。持ち帰りやすい大きさにまとめます。</p><div class="pr">¥5,500〜<small>税込</small></div></div></article>
+    <article class="scene rv d2"><div class="im"><img src="images/scene-3.jpg" data-u="1435783459217-ee7fe5414abe" data-w="700" alt="花瓶に生けたピンクの花" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--mint)">自分に</span><h3>小さなブーケ</h3><p>なんでもない日に、テーブルに飾る一束を。ワンコインからどうぞ。</p><div class="pr">¥550〜<small>税込</small></div></div></article>
+    <article class="scene rv"><div class="im"><img src="images/scene-4.jpg" data-u="1778330453223-e4d30934e0ab" data-w="700" alt="ばらとあじさいのアレンジメント" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--lav)">開店祝い</span><h3>アレンジメント</h3><p>そのまま飾れるかご入りのアレンジ。立て札も無料でお作りします。</p><div class="pr">¥8,800〜<small>税込</small></div></div></article>
+    <article class="scene rv d1"><div class="im"><img src="images/scene-5.jpg" data-u="1623406795110-99f1c4325084" data-w="700" alt="淡い色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--sky)">ウェディング</span><h3>ブーケ・会場装花</h3><p>ドレスの色や会場の雰囲気に合わせて。打ち合わせは2回からお受けします。</p><div class="pr">¥22,000〜<small>税込</small></div></div></article>
+    <article class="scene rv d2"><div class="im"><img src="images/scene-6.jpg" data-u="1652346107876-58d7354ce9b8" data-w="700" alt="グレーの紙で包んだ花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:#f1ece8">配達</span><h3>配達・発送</h3><p>宜野湾市内は1,100円で配達。県外へはクール便で発送します。</p><div class="pr">¥1,100〜<small>配達料</small></div></div></article>
+   </div>
+  </div>
+ </section>
+
+ <!-- 定期便 -->
+ <section class="sec" id="subscription" data-bg="#f3effd" style="padding-top:0">
+  <div class="wrap">
+   <div class="sub-box rv">
+    <div class="im"><img src="images/subscription.jpg" data-u="1704177094380-ab854ad5a93b" data-w="1000" alt="テーブルに飾った花" loading="lazy"></div>
+    <div class="tx">
+     <span class="en" style="color:var(--rose);font-size:14px">Subscription</span>
+     <h2>お花の定期便</h2>
+     <p>月に2回、季節の花をお届けします。お店で受け取ることもできます。お届け日は変更・お休みが自由です。</p>
+     <div class="plans">
+      <div style="background:var(--pink)"><b>ちいさめ</b><span>¥1,650</span><small>/回</small></div>
+      <div style="background:var(--mint)"><b>たっぷり</b><span>¥3,300</span><small>/回</small></div>
+     </div>
+     <a class="btn btn-r" href="#order">定期便を申し込む</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- レッスン -->
+ <section class="sec" id="lesson" data-bg="#ebf7f1">
+  <div class="wrap lesson">
+   <div class="ph rv"><img src="images/lesson.jpg" data-u="1642751652611-bb9a7cad58a3" data-w="1000" alt="花瓶に花を生ける女性" loading="lazy"></div>
+   <div>
+    <div class="ttl rv" style="text-align:left;margin-bottom:0"><span class="en">Lesson</span><h2>月に1回のフラワーレッスン</h2><p>定員4名の少人数。はじめての方も、手ぶらで参加できます。作った花はそのまま持ち帰れます。</p></div>
+    <ul class="rv d1">
+     <li><span>季節のスワッグ(壁飾り)</span><b>¥4,400</b></li>
+     <li><span>小さなブーケづくり</span><b>¥3,850</b></li>
+     <li><span>親子で作るミニアレンジ</span><b>¥3,300</b></li>
+    </ul>
+    <a class="btn btn-w rv d2" href="#order">次回の日程を見る</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- 注文 -->
+ <section class="sec" id="order" data-bg="#fffaf7">
+  <div class="wrap">
+   <div class="order rv">
+    <span class="blob" style="width:180px;height:180px;background:#fff;opacity:.35;right:-40px;top:-50px"></span>
+    <h2>花束のご注文・ご相談</h2>
+    <p>前日までのご予約で、ご希望の時間にお渡しできます。当日でも、お店にある花でお作りします。</p>
+    <div class="cta"><a class="btn btn-w" href="tel:0980000000">電話 098-000-0000</a><a class="btn btn-l" href="#">LINEで注文する</a></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- アクセス -->
+ <section class="sec" id="access" data-bg="#fffaf7" style="padding-top:0">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Access</span><h2>お店の場所</h2></div>
+   <div class="access">
+    <div class="rv"><div class="ph"><img src="images/exterior.jpg" data-u="1487070183336-b863922373d4" data-w="1000" alt="店先に並ぶ花" loading="lazy"></div><div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E5%AE%9C%E9%87%8E%E6%B9%BE%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div></div>
+    <dl class="rv d1">
+     <dt>店名</dt><dd>ことりフラワー</dd>
+     <dt>住所</dt><dd>沖縄県宜野湾市(架空)ことり通り 7-1</dd>
+     <dt>営業時間</dt><dd>10:00〜19:00</dd>
+     <dt>定休日</dt><dd>毎週水曜日(母の日の前の週は無休)</dd>
+     <dt>電話</dt><dd><a href="tel:0980000000">098-000-0000</a></dd>
+     <dt>駐車場</dt><dd>お店の横に2台</dd>
+     <dt>お支払い</dt><dd>現金・クレジットカード・QR決済</dd>
+    </dl>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <a class="logo" href="#top" style="justify-content:center"><span><b>ことりフラワー</b><small>kotori flowers</small></span></a>
+ <nav><a href="#story">花束ができるまで</a><a href="#scene">シーンで選ぶ</a><a href="#subscription">定期便</a><a href="#lesson">レッスン</a><a href="#access">アクセス</a></nav>
+ <p class="copy">© kotori flowers (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-w" href="tel:0980000000">電話する</a><a class="btn btn-r" href="#order">注文する</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ /* ヘッダーとスマホ下部ボタン */
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar');
+ const sh=document.querySelector('.sample').offsetHeight;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';hd.classList.toggle('on',y>20);mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. 丸い枠の写真を自動で切り替え */
+ const DUR=5000,sl=[...document.querySelectorAll('#frame .sl')],dots=document.getElementById('dots'),cap=document.getElementById('cap'),tag=document.getElementById('tag');
+ let cur=0,timer;
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=()=>go(i);dots.appendChild(b)});
+ const bs=[...dots.children];
+ function go(n){
+  sl[cur].classList.remove('on');bs[cur].classList.remove('on');
+  cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';
+  sl[cur].classList.add('on');bs[cur].classList.add('on');
+  tag.style.opacity=0;setTimeout(()=>{cap.textContent=sl[cur].dataset.cap;tag.style.opacity=1},400);
+  sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
+ }
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 写真の帯: 同じ写真を後ろにもう1周分つなげて、途切れずに流す */
+ const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+
+ /* 2. スクロールで写真・時刻・ページの色が切り替わる */
+ const steps=[...document.querySelectorAll('.step')],bgs=[...document.querySelectorAll('.pic .bg')];
+ const clk=document.getElementById('clk'),clkl=document.getElementById('clkl');
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ let act=-1;
+ const setStep=i=>{if(i===act)return;act=i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));
+  clk.textContent=steps[i].dataset.t;clkl.textContent=steps[i].dataset.l};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setStep(steps.indexOf(e.target));document.body.style.backgroundColor=e.target.dataset.bg}}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. セクションごとにページの色をゆっくり変える */
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.style.backgroundColor=e.target.dataset.bg}),{rootMargin:'-50% 0px -50% 0px'});
+ document.querySelectorAll('section[data-bg]').forEach(s=>bo.observe(s));
+
+ /* 4. 画面に入ったらふわっと表示 */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>

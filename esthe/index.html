@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>salon 凪 nagi｜北谷のプライベートエステサロン</title>
+<meta name="description" content="架空のエステサロンのサンプルサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
+</script>
+<style>
+:root{
+  --ink:#3b3530;--sub:#77706a;--mute:#a59d95;
+  --base:#f4f0ea;--paper:#faf8f4;--line:#e2dbd1;
+  --sand:#e9e1d5;--greige:#cfc4b5;--clay:#a88d72;--clay-d:#8c735b;
+  --dark:#2b2723;--dark2:#3a342e;
+  --max:1120px;
+  --fz-en:"Cormorant Garamond",serif;
+  --fz-m:"Shippori Mincho",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:15.5px;line-height:2.1;letter-spacing:.06em;font-feature-settings:"palt" 1;overflow-x:clip;transition:background-color 1.8s ease,color 1.8s ease}
+body.dk{color:#ece5dc}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fz-m);font-weight:500;line-height:1.75;margin:0;letter-spacing:.12em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+.en{font-family:var(--fz-en);font-weight:400;font-style:italic;letter-spacing:.12em}
+.sample{background:var(--dark);color:#d8cfc4;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.08em;position:relative;z-index:60}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .6s,color .6s,box-shadow .6s}
+header.on{background:rgba(244,240,234,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+body.dk header.on{background:rgba(43,39,35,.9);color:#ece5dc;box-shadow:none}
+.hd{display:flex;align-items:center;justify-content:space-between;height:78px;width:min(1260px,100% - 40px);margin-inline:auto}
+.logo{text-decoration:none;line-height:1.2}
+.logo b{display:block;font-family:var(--fz-en);font-size:26px;font-weight:500;letter-spacing:.24em}
+.logo small{display:block;font-family:var(--fz-m);font-size:11.5px;letter-spacing:.3em;opacity:.8}
+.gnav{display:flex;align-items:center;gap:30px;font-size:13.5px}
+.gnav a{text-decoration:none;opacity:.88;transition:opacity .3s}
+.gnav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 34px;font-size:14px;text-decoration:none;letter-spacing:.14em;transition:background .5s,color .5s,border-color .5s}
+.btn-c{background:var(--clay);color:#fff}
+.btn-c:hover{background:var(--clay-d)}
+.btn-o{border:1px solid currentColor}
+.btn-o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-l{background:#06c755;color:#fff}
+.gnav .btn{padding:10px 24px;border:1px solid currentColor;opacity:1}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu i{display:block;height:1px;background:currentColor;margin:7px 0;transition:transform .4s}
+.drawer{position:fixed;inset:0;z-index:49;background:var(--dark);color:#ece5dc;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:40px;font-family:var(--fz-m);font-size:19px;opacity:0;pointer-events:none;transition:opacity .6s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer a{text-decoration:none}
+body.dopen header{color:#ece5dc}
+body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
+body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* hero: 全面写真がゆっくり切り替わる */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:#fff;background:var(--dark)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 12s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(30,26,22,.62),rgba(30,26,22,.15) 65%),linear-gradient(0deg,rgba(30,26,22,.4),transparent 40%)}
+.hero .copy{position:absolute;z-index:3;left:max(24px,calc((100% - var(--max))/2));bottom:16svh;right:24px}
+.hero .en{font-size:18px;opacity:0;animation:fade 2s .3s forwards}
+.hero h1{font-size:clamp(28px,4vw,46px);margin-top:16px;opacity:0;animation:fade 2.4s .7s forwards;letter-spacing:.18em}
+.hero p{margin-top:18px;font-size:14.5px;max-width:30em;opacity:0;animation:fade 2.4s 1.3s forwards}
+@keyframes fade{to{opacity:1}}
+.hero .bar{position:absolute;z-index:3;right:max(24px,calc((100% - var(--max))/2));bottom:6svh;display:flex;align-items:center;gap:18px;font-family:var(--fz-en);font-size:15px}
+.hero .bar .ln{width:120px;height:1px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero .bar .ln i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hero .bar .ln i.run{animation:prog 7s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.hero .scroll{position:absolute;z-index:3;left:50%;bottom:0;width:1px;height:9svh;background:rgba(255,255,255,.25);overflow:hidden}
+.hero .scroll::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
+
+/* 共通 */
+.sec{padding:clamp(100px,12vw,160px) 0;position:relative}
+.ttl{margin-bottom:clamp(40px,6vw,72px)}
+.ttl.c{text-align:center}
+.ttl .en{display:block;font-size:17px;color:var(--clay)}
+.ttl h2{font-size:clamp(22px,2.6vw,29px);margin-top:6px}
+.ttl p{margin-top:16px;color:var(--sub);font-size:14.5px}
+body.dk .ttl p{color:#b9afa4}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1.6s ease,transform 1.6s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.2s}.rv.d2{transition-delay:.4s}.rv.d3{transition-delay:.6s}
+
+/* concept: 縦書きの見出し */
+.concept{display:grid;grid-template-columns:auto 1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.concept .vt{writing-mode:vertical-rl;font-family:var(--fz-m);font-size:clamp(22px,2.4vw,28px);letter-spacing:.3em;line-height:2.2;height:13em}
+.concept .tx p{color:var(--sub);margin-top:0}
+.concept .tx p+p{margin-top:1.4em}
+.concept .ph{position:relative}
+.concept .ph img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.concept .ph .s{position:absolute;width:52%;aspect-ratio:1;object-fit:cover;left:-30%;bottom:-14%;border:10px solid var(--base)}
+
+/* story: 施術の流れ。暗い背景で写真が切り替わる */
+.story{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage .bg{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.stage .bg.on{opacity:1}
+.stage .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 10s ease-out}
+.stage .bg.on img{transform:scale(1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,26,22,.1) 30%,rgba(30,26,22,.72))}
+.stage .tm{position:absolute;z-index:2;left:max(24px,calc((100% - var(--max))/2));bottom:8svh;color:#fff;font-family:var(--fz-en);line-height:1}
+.stage .tm b{font-size:clamp(56px,8vw,104px);font-weight:400;font-style:italic;display:block}
+.stage .tm span{font-family:var(--fz-m);font-size:15px;letter-spacing:.2em;display:block;margin-top:12px}
+.stage .prog{position:absolute;z-index:2;left:max(24px,calc((100% - var(--max))/2));top:16svh;display:flex;flex-direction:column;gap:10px}
+.stage .prog i{width:1px;height:28px;background:rgba(255,255,255,.3);transition:background .8s,height .8s}
+.stage .prog i.on{background:#fff;height:48px}
+.steps{margin-top:-100svh;position:relative;z-index:3}
+.steps .step{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;width:min(var(--max),100% - 48px);margin-inline:auto}
+.steps .box{width:min(400px,100%);color:#f1ebe3;opacity:.15;transition:opacity 1.2s}
+.steps .step.on .box{opacity:1}
+.steps .en{font-size:16px;color:var(--greige)}
+.steps h3{font-size:clamp(20px,2.3vw,25px);margin:10px 0 16px}
+.steps p{font-size:14.5px;color:#d7cec3}
+
+/* menu */
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
+.mi{display:grid;grid-template-columns:42% 1fr;gap:28px;align-items:start}
+.mi .im{aspect-ratio:4/5;overflow:hidden}
+.mi .im img{width:100%;height:100%;object-fit:cover;transition:transform 2.4s ease}
+.mi:hover .im img{transform:scale(1.05)}
+.mi .en{font-size:15px;color:var(--clay)}
+.mi h3{font-size:19px;margin:4px 0 10px}
+.mi p{font-size:13.5px;color:var(--sub);line-height:1.95}
+.mi dl{margin:16px 0 0;font-size:13.5px}
+.mi dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.mi dd{margin:0;font-family:var(--fz-en);font-size:17px}
+.first{margin-top:clamp(56px,7vw,88px);background:var(--paper);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(28px,4vw,44px) clamp(24px,5vw,56px);border:1px solid var(--line)}
+.first .en{color:var(--clay);font-size:16px}
+.first h3{font-size:clamp(18px,2vw,22px);margin-top:4px}
+.first h3 s{color:var(--mute);font-size:.8em;margin-right:10px}
+.first p{font-size:13.5px;color:var(--sub);margin-top:6px}
+
+/* salon */
+.salon{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.salon figure{margin:0;overflow:hidden}
+.salon img{width:100%;height:100%;object-fit:cover}
+.salon .a{grid-column:1/8;aspect-ratio:16/11}
+.salon .b{grid-column:8/13;aspect-ratio:4/5;align-self:end}
+.salon .c{grid-column:2/6;aspect-ratio:1}
+.salon .d{grid-column:6/12;aspect-ratio:16/10}
+.salon figcaption{font-size:12.5px;color:var(--sub);padding-top:8px}
+
+/* staff */
+.staff{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:center}
+.staff .ph img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.staff .name{font-family:var(--fz-m);font-size:22px;letter-spacing:.2em;margin-top:6px}
+.staff .name small{font-family:var(--fz-en);font-style:italic;font-size:15px;margin-left:12px;color:var(--clay);letter-spacing:.1em}
+.staff p{color:var(--sub);margin-top:18px}
+.staff ul{margin:22px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--sub)}
+.staff li{padding:6px 0;border-bottom:1px solid var(--line)}
+
+/* voice */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.voice{background:var(--paper);padding:32px 28px;border:1px solid var(--line)}
+.voice p{font-size:14px;color:var(--sub);line-height:2}
+.voice .who{margin-top:16px;font-size:12.5px;color:var(--mute)}
+
+/* reserve */
+.reserve{position:relative;color:#fff;text-align:center;overflow:hidden}
+.reserve .bgi{position:absolute;inset:0}
+.reserve .bgi img{width:100%;height:100%;object-fit:cover}
+.reserve::after{content:"";position:absolute;inset:0;background:rgba(36,31,27,.68)}
+.reserve .wrap{position:relative;z-index:2}
+.reserve .ttl .en{color:var(--greige)}
+.reserve .ttl p{color:#ddd3c8}
+.reserve .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.reserve .btn-o:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* access */
+.access{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.access dl{margin:0;display:grid;grid-template-columns:7em 1fr}
+.access dt,.access dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.access dt{color:var(--sub)}
+.access .note{margin-top:20px;font-size:13px;color:var(--sub)}
+.map{aspect-ratio:4/3;background:var(--line)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.8) sepia(.15)}
+
+footer{background:var(--dark);color:#b9afa4;padding:56px 0 110px;text-align:center;font-size:13px}
+footer .logo{color:#ece5dc;display:inline-block}
+footer nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+footer nav a{text-decoration:none}
+footer .copy{font-size:12px;color:#857b70}
+.mbar{display:none}
+
+@media (max-width:900px){
+  .gnav{display:none}.menu{display:block}
+  .concept{grid-template-columns:auto 1fr}
+  .concept .ph{grid-column:1/-1;margin:24px 0 0 28%}
+  .menus{grid-template-columns:1fr}
+  .staff,.access{grid-template-columns:1fr}
+  .voices{grid-template-columns:1fr}
+  .first{grid-template-columns:1fr}
+  .salon .a{grid-column:1/-1}.salon .b{grid-column:1/7}.salon .c{grid-column:7/13;align-self:end}.salon .d{grid-column:1/-1}
+  .steps .step{justify-content:center;align-items:flex-end;padding-bottom:22svh}
+  .steps .box{background:rgba(30,26,22,.55);backdrop-filter:blur(6px);padding:24px}
+  .stage::after{background:linear-gradient(0deg,rgba(30,26,22,.65),rgba(30,26,22,.1) 70%)}
+  .stage .tm{top:14svh;bottom:auto}
+  .stage .prog{left:auto;right:24px}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:40;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,240,234,.96);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .5s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;padding:12px 6px}
+  .mbar .btn-o{color:var(--ink)}
+}
+@media (max-width:600px){
+  .mi{grid-template-columns:1fr}
+  .mi .im{aspect-ratio:16/10}
+  .hero h1{font-size:25px;letter-spacing:.12em}
+  .concept .vt{height:12em;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero *{animation:none!important;opacity:1!important}
+  .hero .sl img,.stage .bg img{transform:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">架空のエステサロンのサンプルサイトです(写真は差し替え前の仮画像)</div>
+
+<header id="hd">
+ <div class="hd">
+  <a class="logo" href="#top"><b>NAGI</b><small>salon 凪</small></a>
+  <nav class="gnav">
+   <a href="#concept">コンセプト</a><a href="#flow">施術の流れ</a><a href="#menu">メニュー</a><a href="#salon">サロン</a><a href="#access">アクセス</a>
+   <a class="btn" href="#reserve">ご予約</a>
+  </nav>
+  <button class="menu" aria-label="メニュー" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<div class="drawer" id="drawer">
+ <a href="#concept">コンセプト</a><a href="#flow">施術の流れ</a><a href="#menu">メニュー・料金</a><a href="#salon">サロン</a><a href="#staff">セラピスト</a><a href="#access">アクセス</a><a href="#reserve">ご予約</a>
+</div>
+
+<main id="top">
+ <!-- 全面写真がゆっくり切り替わる -->
+ <section class="hero" id="hero">
+  <div class="sl on"><img src="images/hero-1.jpg" data-u="1620733723572-11c53f73a416" data-w="1920" alt="キャンドルとディフューザー"></div>
+  <div class="sl"><img src="images/hero-2.jpg" data-u="1630835425197-50feeba99ecd" data-w="1920" alt="施術室のベッド" loading="lazy"></div>
+  <div class="sl"><img src="images/hero-3.jpg" data-u="1600334089648-b0d9d3028eb2" data-w="1920" alt="ホットストーンの施術" loading="lazy"></div>
+  <div class="sl"><img src="images/hero-4.jpg" data-u="1761470575018-135c213340eb" data-w="1920" alt="キャンドルの灯る空間" loading="lazy"></div>
+  <div class="copy">
+   <span class="en">Private esthetic salon — Chatan</span>
+   <h1>何もしない時間を、<br>ていねいに。</h1>
+   <p>北谷の静かな住宅街にある、一日四名さままでの完全予約制サロンです。</p>
+  </div>
+  <div class="bar"><span id="no">01</span><span class="ln"><i id="pg"></i></span><span>04</span></div>
+  <span class="scroll" aria-hidden="true"></span>
+ </section>
+
+ <!-- concept -->
+ <section class="sec" id="concept" data-bg="#f4f0ea">
+  <div class="wrap concept">
+   <h2 class="vt rv">波の音が、<br>やむところ。</h2>
+   <div class="tx">
+    <span class="en rv" style="color:var(--clay);font-size:17px;display:block;margin-bottom:14px">Concept</span>
+    <p class="rv d1">「凪(なぎ)」は、風がやんで海がしずかになる時間のことです。</p>
+    <p class="rv d1">仕事や家のことで、気持ちが休まらない日が続く。そんなときに、九十分だけ、何も考えなくていい場所でありたいと思っています。</p>
+    <p class="rv d2">施術中の会話は、ご希望に合わせます。眠ってしまっても大丈夫です。</p>
+   </div>
+   <div class="ph rv d2">
+    <img src="images/concept.jpg" data-u="1759262151080-e05ba1c6294f" data-w="900" alt="白い待合スペース" loading="lazy">
+    <img class="s" src="images/concept-sub.jpg" data-u="1772915022472-ffc1df2d6051" data-w="500" alt="キャンドル" loading="lazy">
+   </div>
+  </div>
+ </section>
+
+ <!-- 施術の流れ: スクロールで写真と時刻が変わる -->
+ <section class="story" id="flow" data-bg="#2b2723" aria-label="施術の流れ">
+  <div class="stage">
+   <div class="bg on"><img src="images/flow-1.jpg" data-u="1630595271375-5073a6c0638b" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-2.jpg" data-u="1515377905703-c4788e51af15" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-3.jpg" data-u="1544161515-4ab6ce6db874" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-4.jpg" data-u="1761718210089-ba3bb5ccb54f" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-5.jpg" data-u="1696841212541-449ca29397cc" data-w="1920" alt="" loading="lazy"></div>
+   <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+   <div class="tm"><b id="tmb">0 min</b><span id="tml">ご来店・お着替え</span></div>
+  </div>
+  <div class="steps">
+   <div class="step on" data-t="0 min" data-l="ご来店・お着替え"><div class="box"><span class="en">01 — Arrival</span><h3>まずは温かいお茶と、<br>お着替えから。</h3><p>個室でガウンにお着替えいただきます。お荷物はそのままお部屋に置いておけます。</p></div></div>
+   <div class="step" data-t="10 min" data-l="カウンセリング"><div class="box"><span class="en">02 — Counseling</span><h3>今日のお疲れを、<br>うかがいます。</h3><p>肩や腰の張り、お肌の状態、香りの好みを聞きながら、オイルと施術の強さを決めます。</p></div></div>
+   <div class="step" data-t="20 min" data-l="ボディトリートメント"><div class="box"><span class="en">03 — Body</span><h3>手のひら全体で、<br>ゆっくりほぐします。</h3><p>強く押すのではなく、温めながら流していくやり方です。施術中に眠ってしまう方がほとんどです。</p></div></div>
+   <div class="step" data-t="60 min" data-l="フェイシャル"><div class="box"><span class="en">04 — Facial</span><h3>最後に、<br>お顔と頭を。</h3><p>クレンジングから保湿までを30分で。目のまわりと頭皮をほぐすと、帰り道の視界が少し明るくなります。</p></div></div>
+   <div class="step" data-t="90 min" data-l="アフターティー"><div class="box"><span class="en">05 — After</span><h3>急いで帰らなくて、<br>大丈夫です。</h3><p>施術のあとは、ハーブティーを飲みながら少し休んでください。次の予約の方と重ならない時間割にしています。</p></div></div>
+  </div>
+ </section>
+
+ <!-- menu -->
+ <section class="sec" id="menu" data-bg="#f4f0ea">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Menu &amp; Price</span><h2>メニュー・料金</h2><p>すべて税込・個室での施術です。</p></div>
+   <div class="menus">
+    <article class="mi rv"><div class="im"><img src="images/menu-1.jpg" data-u="1757689314932-bec6e9c39e51" data-w="700" alt="腕のトリートメント" loading="lazy"></div><div><span class="en">Body</span><h3>アロマボディトリートメント</h3><p>香りを選んで、背中から脚まで全身をほぐします。</p><dl><div><dt>60分</dt><dd>¥9,900</dd></div><div><dt>90分</dt><dd>¥13,200</dd></div></dl></div></article>
+    <article class="mi rv d1"><div class="im"><img src="images/menu-2.jpg" data-u="1782159981479-5e90597f284a" data-w="700" alt="頭のマッサージ" loading="lazy"></div><div><span class="en">Facial</span><h3>保湿フェイシャル</h3><p>乾燥しやすい季節に。毛穴の汚れを落として、たっぷり保湿します。</p><dl><div><dt>60分</dt><dd>¥8,800</dd></div><div><dt>デコルテ付き 75分</dt><dd>¥11,000</dd></div></dl></div></article>
+    <article class="mi rv"><div class="im"><img src="images/menu-3.jpg" data-u="1696841212541-449ca29397cc" data-w="700" alt="ホットストーン" loading="lazy"></div><div><span class="en">Hot stone</span><h3>ホットストーン</h3><p>温めた石で体の芯から。冷えやすい方、眠りが浅い方に。</p><dl><div><dt>75分</dt><dd>¥12,100</dd></div></dl></div></article>
+    <article class="mi rv d1"><div class="im"><img src="images/menu-4.jpg" data-u="1620733723572-11c53f73a416" data-w="700" alt="キャンドル" loading="lazy"></div><div><span class="en">Nagi course</span><h3>凪コース(ボディ+フェイシャル)</h3><p>いちばん人気のコースです。全身とお顔、頭までまとめて。</p><dl><div><dt>120分</dt><dd>¥17,600</dd></div></dl></div></article>
+   </div>
+   <div class="first rv">
+    <div><span class="en">For first visit</span><h3>はじめての方は、どのメニューも<s>通常価格</s>20%オフ</h3><p>カウンセリングで相談してから、メニューを決めていただいても大丈夫です。無理なおすすめはしません。</p></div>
+    <a class="btn btn-c" href="#reserve">はじめての予約</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- salon -->
+ <section class="sec" id="salon" data-bg="#e9e1d5" style="padding-top:0">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Salon</span><h2>サロンのようす</h2><p>施術室は一部屋だけ。ほかのお客さまと顔を合わせることはありません。</p></div>
+   <div class="salon">
+    <figure class="a rv"><img src="images/salon-1.jpg" data-u="1693578538512-fc66f318c833" data-w="1100" alt="ソファのある待合" loading="lazy"><figcaption>待合のソファ</figcaption></figure>
+    <figure class="b rv d1"><img src="images/salon-2.jpg" data-u="1630835425197-50feeba99ecd" data-w="800" alt="施術室" loading="lazy"><figcaption>施術室</figcaption></figure>
+    <figure class="c rv"><img src="images/salon-3.jpg" data-u="1540555700478-4be289fbecef" data-w="700" alt="タオルとオイル" loading="lazy"><figcaption>タオルは毎回洗いたてを</figcaption></figure>
+    <figure class="d rv d1"><img src="images/salon-4.jpg" data-u="1786359410255-f0144e1a38e0" data-w="1100" alt="使用しているコスメ" loading="lazy"><figcaption>使っているオイルとクリーム</figcaption></figure>
+   </div>
+  </div>
+ </section>
+
+ <!-- staff -->
+ <section class="sec" id="staff" data-bg="#f4f0ea">
+  <div class="wrap staff">
+   <div class="ph rv"><img src="images/staff.jpg" data-u="1515377905703-c4788e51af15" data-w="900" alt="オイルを手にとるセラピスト" loading="lazy"></div>
+   <div>
+    <span class="en rv" style="color:var(--clay);font-size:17px">Therapist</span>
+    <p class="name rv d1">比嘉 なぎさ<small>Nagisa Higa</small></p>
+    <p class="rv d2">那覇のホテルスパで10年働いたあと、地元の北谷でサロンを開きました。ホテルでは一日に何人も施術していましたが、いまは一日四名さままで。そのぶん、一人ひとりの時間を長くとっています。</p>
+    <ul class="rv d3">
+     <li>エステティシャン歴 14年</li>
+     <li>趣味は朝の海沿いの散歩</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- voice -->
+ <section class="sec" data-bg="#f4f0ea" style="padding-top:0">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Voice</span><h2>お客さまの声</h2></div>
+   <div class="voices">
+    <div class="voice rv"><p>仕事帰りに寄っています。気づいたら寝ていて、起きたら肩が軽くなっていました。会話が少なめなのがありがたいです。</p><p class="who">40代・会社員</p></div>
+    <div class="voice rv d1"><p>子どもが生まれてから、自分の時間がまったくなかったので、90分ひとりでいられるだけでうれしかったです。</p><p class="who">30代・子育て中</p></div>
+    <div class="voice rv d2"><p>ホットストーンを受けた日は、夜ぐっすり眠れました。月に1回のごほうびにしています。</p><p class="who">50代・自営業</p></div>
+   </div>
+   <p class="rv" style="text-align:center;font-size:12px;color:var(--mute);margin-top:20px">※サンプルのため架空の声です。感じ方には個人差があります。</p>
+  </div>
+ </section>
+
+ <!-- reserve -->
+ <section class="sec reserve" id="reserve" data-bg="#f4f0ea">
+  <div class="bgi"><img src="images/reserve.jpg" data-u="1772915022472-ffc1df2d6051" data-w="1920" alt="" loading="lazy"></div>
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Reservation</span><h2>ご予約</h2><p>完全予約制です。施術中は電話に出られないため、LINEかWeb予約が確実です。<br>前日までのキャンセルは無料です。</p></div>
+   <div class="cta rv d1"><a class="btn btn-l" href="#">LINEで予約する</a><a class="btn btn-c" href="#">Web予約(空き状況を見る)</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
+  </div>
+ </section>
+
+ <!-- access -->
+ <section class="sec" id="access" data-bg="#f4f0ea">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Access</span><h2>アクセス</h2></div>
+   <div class="access">
+    <div class="rv">
+     <dl>
+      <dt>サロン名</dt><dd>salon 凪 nagi</dd>
+      <dt>住所</dt><dd>沖縄県中頭郡北谷町(架空)美浜 3-2 2F<br><small style="color:var(--sub)">詳しい場所はご予約時にお伝えします</small></dd>
+      <dt>営業時間</dt><dd>10:00〜20:00(最終受付 18:00)</dd>
+      <dt>定休日</dt><dd>日曜日・不定休</dd>
+      <dt>駐車場</dt><dd>建物の前に1台(ご予約時にお知らせください)</dd>
+      <dt>お支払い</dt><dd>現金・クレジットカード・QR決済</dd>
+     </dl>
+     <p class="note">女性専用のサロンです。妊娠中の方、持病のある方は、ご予約時にお知らせください。</p>
+    </div>
+    <div class="map rv d1"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E5%8C%97%E8%B0%B7%E7%94%BA%E5%BD%B9%E5%A0%B4&z=15&output=embed"></iframe></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <a class="logo" href="#top"><b>NAGI</b><small>salon 凪</small></a>
+ <nav><a href="#concept">コンセプト</a><a href="#flow">施術の流れ</a><a href="#menu">メニュー</a><a href="#salon">サロン</a><a href="#access">アクセス</a></nav>
+ <p class="copy">© salon nagi (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話</a><a class="btn btn-c" href="#reserve">予約する</a></div>
+
+<script>
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const shot=location.search.includes('shot');
+
+ /* ヘッダーとスマホ下部ボタン */
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar');
+ const sh=document.querySelector('.sample').offsetHeight;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';hd.classList.toggle('on',y>innerHeight*.6);mb.classList.toggle('show',y>500)};
+ addEventListener('scroll',onS,{passive:true});onS();
+ const m=document.querySelector('.menu'),d=document.getElementById('drawer');
+ m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
+ d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
+
+ /* 1. 全面写真を7秒ごとにゆっくり切り替え */
+ const DUR=7000,sl=[...document.querySelectorAll('#hero .sl')],no=document.getElementById('no'),pg=document.getElementById('pg');
+ let cur=0,timer;
+ function go(n){
+  sl[cur].classList.remove('on');cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';sl[cur].classList.add('on');
+  sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  no.textContent=String(cur+1).padStart(2,'0');
+  pg.classList.remove('run');void pg.offsetWidth;
+  clearTimeout(timer);if(!reduce&&!shot){pg.classList.add('run');timer=setTimeout(()=>go(cur+1),DUR)}
+ }
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR)});
+
+ /* 2. 施術の流れ: スクロールで写真・経過時間が切り替わる */
+ const steps=[...document.querySelectorAll('.step')],bgs=[...document.querySelectorAll('.stage .bg')],pr=[...document.querySelectorAll('#prog i')];
+ const tmb=document.getElementById('tmb'),tml=document.getElementById('tml');
+ bgs.forEach(b=>b.querySelector('img').loading='eager');
+ let act=-1;
+ const setStep=i=>{if(i===act)return;act=i;
+  steps.forEach((s,k)=>s.classList.toggle('on',k===i));bgs.forEach((b,k)=>b.classList.toggle('on',k===i));pr.forEach((p,k)=>p.classList.toggle('on',k<=i));
+  tmb.textContent=steps[i].dataset.t;tml.textContent=steps[i].dataset.l};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+ steps.forEach(s=>so.observe(s));
+
+ /* 3. セクションごとにページの色をゆっくり変える(施術の流れは暗く) */
+ const bo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.body.style.backgroundColor=e.target.dataset.bg;document.body.classList.toggle('dk',e.target.id==='flow')}}),{rootMargin:'-50% 0px -50% 0px'});
+ document.querySelectorAll('section[data-bg]').forEach(s=>bo.observe(s));
+
+ /* 4. 画面に入ったらゆっくり表示 */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+ if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+})();
+</script>
+</body>
+</html>
