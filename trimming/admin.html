@@ -521,7 +521,8 @@
     }
     .admin-cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
     .admin-cal-legend .lg { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
-    .admin-cal-legend .legend-note { margin-left: auto; color: var(--text-light); }
+    .admin-cal-legend .legend-note { margin-left: auto; color: var(--text-secondary); }
+    .admin-cal-noslot { font-size: 0.7rem; color: #aab3bb; margin-top: 4px; }
     .lg.empty-slot { background: #fff; border: 1px solid #cfd6dc; }
     .lg.has-booking { background: #d6f0df; border: 1px solid #8fd0a8; }
     .lg.is-full { background: var(--success); }
@@ -570,6 +571,7 @@
         /* スマホでは文字を省き、時刻と色だけで状態がわかるようにする */
         .admin-cal-slot { font-size: 0.66rem; padding: 2px 0; justify-content: center; }
         .admin-cal-slot .slot-label { display: none; }
+        .admin-cal-noslot { text-align: center; font-size: 0.6rem; }
     }
 </style>
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
@@ -849,6 +851,10 @@
                 let slotsHtml = '';
                 let pendingBadge = '';
 
+                if (!dayData && !isPast) {
+                    slotsHtml = '<div class="admin-cal-noslot">枠なし</div>';
+                }
+
                 if (dayData) {
                     for (const slot of dayData.slots) {
                         // 枠の状態を「空き・予約あり・満・承認待ち・非公開」の言葉で表示する
@@ -876,6 +882,10 @@
         </div>
       `;
             }
+
+            // 月末のあとの空きマスを埋めて、表の形をそろえる
+            const totalCells = firstDow + daysInMonth;
+            for (let i = totalCells % 7; i > 0 && i < 7; i++) html += '<div class="admin-cal-cell empty"></div>';
 
             container.innerHTML = html;
         },
