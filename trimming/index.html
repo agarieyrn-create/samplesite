@@ -106,7 +106,7 @@
        HEADER
     ===================================================== */
     .app-header {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        background: var(--primary);
         padding: 18px 20px;
         text-align: center;
         position: sticky;
@@ -122,7 +122,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, var(--accent), var(--primary-light), var(--accent))
+        background: var(--accent)
     }
 
     .app-header h1 {
@@ -185,7 +185,7 @@
        LOGIN HERO
     ===================================================== */
     .login-hero {
-        background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 55%, #7A4520 100%);
+        background: var(--primary);
         padding: 52px 24px 44px;
         text-align: center;
         position: relative;
@@ -193,7 +193,7 @@
     }
 
     .login-hero::before {
-        content: '🐕';
+        content: none;
         position: absolute;
         left: 14px;
         bottom: 6px;
@@ -203,7 +203,7 @@
     }
 
     .login-hero::after {
-        content: '🐈';
+        content: none;
         position: absolute;
         right: 14px;
         top: 16px;
@@ -251,14 +251,14 @@
         align-items: center;
         gap: 14px;
         padding: 16px 20px;
-        background: linear-gradient(95deg, rgba(191,138,91,.12) 0%, rgba(240,150,90,.08) 100%);
+        background: rgba(191,138,91,.12);
         border-bottom: 1.5px solid var(--border-light)
     }
 
     .form-screen-banner-icon {
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+        background: var(--accent);
         border-radius: 14px;
         display: flex;
         align-items: center;
@@ -359,7 +359,7 @@
     .btn-block { width: 100% }
 
     .btn-primary {
-        background: linear-gradient(135deg, #F0965A 0%, #BF8A5B 100%);
+        background: #F0965A;
         color: #ffffff !important;
         box-shadow: 0 5px 18px rgba(200, 100, 50, .32)
     }
@@ -382,7 +382,7 @@
     }
 
     .btn-accent {
-        background: linear-gradient(135deg, #F0965A, #D87838);
+        background: #F0965A;
         color: #ffffff !important;
         box-shadow: 0 5px 18px rgba(240, 150, 90, .32)
     }
@@ -621,7 +621,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 16px 20px;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)
+        background: var(--primary)
     }
 
     .calendar-nav-btn {
@@ -1009,7 +1009,7 @@
     }
 
     .confirm-summary-header {
-        background: linear-gradient(95deg, rgba(191,138,91,.12) 0%, rgba(240,150,90,.08) 100%);
+        background: rgba(191,138,91,.12);
         padding: 12px 18px;
         font-size: .8rem;
         font-weight: 700;
@@ -1086,7 +1086,7 @@
     }
 
     .tab-btn.active {
-        background: linear-gradient(135deg, var(--accent), var(--primary));
+        background: var(--accent);
         color: #fff;
         box-shadow: 0 4px 12px rgba(191, 138, 91, .3)
     }
@@ -1190,7 +1190,7 @@
        MYPAGE
     ===================================================== */
     .profile-hero {
-        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        background: var(--primary);
         padding: 36px 20px 30px;
         text-align: center;
         margin-bottom: 0;
@@ -1200,7 +1200,7 @@
     }
 
     .profile-hero::before {
-        content: '🐾';
+        content: none;
         position: absolute;
         right: -8px;
         top: -8px;
@@ -1211,7 +1211,7 @@
     }
 
     .profile-hero::after {
-        content: '🐾';
+        content: none;
         position: absolute;
         left: -6px;
         bottom: -14px;
@@ -1336,7 +1336,7 @@
 
     /* グリーティングバナー */
     .home-greeting {
-        background: linear-gradient(145deg, #C8905E 0%, var(--primary-dark) 50%, #6D3A18 100%);
+        background: #C8905E;
         padding: 28px 20px 56px;
         display: flex;
         align-items: flex-start;
@@ -1401,7 +1401,7 @@
 
     /* 次の予約ヒーローカード */
     .next-appt-card {
-        background: linear-gradient(145deg, #5C3318 0%, #3A2212 100%);
+        background: #5C3318;
         border-radius: var(--radius-lg);
         padding: 22px 20px;
         margin-bottom: 20px;
@@ -1412,7 +1412,7 @@
     }
 
     .next-appt-card::before {
-        content: '📅';
+        content: none;
         position: absolute;
         right: 14px;
         top: 14px;
@@ -1477,7 +1477,7 @@
 
     /* 予約なし CTA */
     .no-appt-cta {
-        background: linear-gradient(135deg, rgba(191,138,91,.06) 0%, rgba(240,150,90,.04) 100%);
+        background: rgba(191,138,91,.06);
         border: 1.5px dashed var(--primary-light);
         border-radius: var(--radius-lg);
         padding: 32px 20px;
@@ -1542,7 +1542,7 @@
     .pet-book-card:active { transform: translateY(0) }
 
     .pet-book-badge {
-        background: linear-gradient(135deg, var(--accent), var(--primary));
+        background: var(--accent);
         color: #fff;
         font-size: .72rem;
         font-weight: 700;
@@ -1685,54 +1685,81 @@
     .toggle-switch input:checked + .toggle-slider { background: var(--primary); }
     .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
 
-    /* ===== カレンダーの見やすさ改善 ===== */
-    .calendar-grid { gap: 4px; }
-    .calendar-dow { font-size: .74rem; }
-    .calendar-day {
-        aspect-ratio: auto; min-height: 52px; gap: 2px; cursor: default;
-        border: 1px solid transparent; font-size: .92rem;
+    /* ===== 予約カレンダー（見やすさ重視の作り直し） ===== */
+    .cal2 { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 16px 12px 14px; margin-bottom: 16px; overflow: visible; }
+    .cal2-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+    .cal2-head .cal2-nav:first-child { justify-self: start; }
+    .cal2-head .cal2-nav:last-child { justify-self: end; }
+    .cal2-title { text-align: center; line-height: 1.05; color: var(--text); }
+    .cal2-year { display: block; font-size: .82rem; font-weight: 700; color: var(--text-secondary); letter-spacing: .05em; }
+    .cal2-month { font-size: 2.1rem; font-weight: 800; letter-spacing: .02em; }
+    .cal2-month small { font-size: 1.1rem; margin-left: 2px; }
+    .cal2-nav { min-width: 76px; height: 44px; padding: 0 12px; border-radius: 22px; border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark); font-family: var(--font); font-size: .92rem; font-weight: 700; cursor: pointer; }
+    .cal2-nav:hover { background: var(--bg-input); }
+    .cal2-nav:disabled { opacity: .3; cursor: default; background: #fff; }
+    .cal2-hint { margin: 12px 0 10px; padding: 9px 12px; border-radius: 12px; background: #EAF5EB; color: #2D6A36; font-size: .9rem; text-align: center; }
+    .cal2-hint b { font-size: 1rem; }
+    .cal2-hint.none { background: #F6F1EC; color: var(--text-secondary); }
+    .cal2-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .cal2-dow { text-align: center; font-size: .82rem; font-weight: 700; color: var(--text-secondary); padding: 6px 0 8px; }
+    .cal2-dow.sun { color: #D4513A; }
+    .cal2-dow.sat { color: #2F6FC4; }
+    .cal2-day { position: relative; min-height: 58px; padding: 6px 0 5px; border-radius: 12px; border: 2px solid transparent; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: var(--font); color: #C4B4A2; }
+    .cal2-day .n { font-size: 1.08rem; font-weight: 700; line-height: 1; }
+    .cal2-day .mk { font-size: .95rem; font-weight: 800; line-height: 1; min-height: .95rem; }
+    .cal2-day.blank { min-height: 0; }
+    .cal2-day.off .n { font-weight: 500; }
+    .cal2-day.open { cursor: pointer; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .cal2-day.ok { background: #E6F4E7; border-color: #B9DEBD; }
+    .cal2-day.ok .mk { color: #23843A; }
+    .cal2-day.few { background: #FFF0D9; border-color: #F0CB92; }
+    .cal2-day.few .mk { color: #C26A0A; }
+    .cal2-day.open.sun .n { color: #C8452E; }
+    .cal2-day.open.sat .n { color: #2763B5; }
+    .cal2-day.open:hover { border-color: var(--primary-dark); }
+    .cal2-day.open:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .cal2-day.full { background: #F1ECE7; color: #A89A8B; }
+    .cal2-day.full .mk { color: #B9503B; }
+    .cal2-day.today { border-color: var(--accent); border-style: solid; }
+    .cal2-day.today.off { border-style: dashed; }
+    .cal2-day .td { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 8px; white-space: nowrap; }
+    .cal2-day.sel, .cal2-day.sel:hover { background: var(--primary-dark); border-color: var(--primary-dark); box-shadow: 0 4px 12px rgba(154,101,53,.35); }
+    .cal2-day.sel .n, .cal2-day.sel .mk { color: #fff !important; }
+    .cal2-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin-top: 14px; font-size: .82rem; color: var(--text-secondary); }
+    .cal2-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .cal2-legend .lg { width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: .78rem; border: 1.5px solid transparent; }
+    .cal2-legend .lg.ok { background: #E6F4E7; border-color: #B9DEBD; color: #23843A; }
+    .cal2-legend .lg.few { background: #FFF0D9; border-color: #F0CB92; color: #C26A0A; }
+    .cal2-legend .lg.full { background: #F1ECE7; color: #B9503B; }
+    .cal2-legend .lg.off { border: 1.5px dashed #D9CCBD; }
+    @media (min-width: 600px) {
+        .cal2 { padding: 22px 22px 18px; }
+        .cal2-grid { gap: 8px; }
+        .cal2-day { min-height: 66px; }
+        .cal2-day .n { font-size: 1.2rem; }
     }
-    .calendar-day:hover { background: transparent; }
-    .calendar-day .cal-num { line-height: 1.2; }
-    .calendar-day .cal-mark { font-size: .78rem; line-height: 1; min-height: .78rem; font-weight: 700; }
-    .calendar-day.has-slots::after, .calendar-day.full::after { display: none; }
 
-    .calendar-day.past, .calendar-day.past.sun, .calendar-day.past.sat { color: var(--text-light); background: transparent; }
-    .calendar-day.no-slots { color: var(--text-light); }
-    .calendar-day.no-slots .cal-mark::before { content: '－'; font-weight: 400; }
-
-    .calendar-day.has-slots {
-        cursor: pointer; background: #fff; border-color: rgba(191,138,91,.35);
-        box-shadow: 0 1px 3px rgba(120,80,40,.08); font-weight: 700;
+    /* ===== 落ち着いた見た目（絵文字・グラデーション・強い影をやめる） ===== */
+    :root {
+        --shadow-sm: 0 1px 2px rgba(58, 34, 18, 0.06);
+        --shadow-md: 0 1px 3px rgba(58, 34, 18, 0.08);
+        --shadow-lg: 0 2px 6px rgba(58, 34, 18, 0.10);
+        --shadow-xl: 0 4px 12px rgba(58, 34, 18, 0.12);
+        --radius-sm: 6px;
+        --radius-md: 8px;
+        --radius-lg: 10px;
+        --radius-xl: 12px;
     }
-    .calendar-day.has-slots .cal-mark { color: var(--success); }
-    .calendar-day.has-slots.limited .cal-mark { color: #E0A030; }
-    .calendar-day.has-slots:hover { background: rgba(191,138,91,.12); border-color: var(--primary); }
-    .calendar-day.has-slots:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-    .calendar-day.full { color: var(--text-light); background: #f6f1ec; }
-    .calendar-day.full .cal-mark { color: var(--danger); }
-
-    .calendar-day.today::before { inset: -1px; border-radius: 10px; opacity: .55; }
-    .calendar-day.selected, .calendar-day.selected.sun, .calendar-day.selected.sat,
-    .calendar-day.has-slots.selected, .calendar-day.has-slots.selected:hover {
-        background: var(--primary); border-color: var(--primary); color: #fff;
-        box-shadow: 0 4px 14px rgba(191, 138, 91, .42);
-    }
-    .calendar-day.has-slots.selected .cal-mark, .calendar-day.has-slots.limited.selected .cal-mark { color: #fff; }
-    .calendar-dow.sat, .calendar-day.sat { color: #3B7DD8; }
-    .calendar-day.no-slots.sat, .calendar-day.full.sat { color: var(--text-light); }
-    .calendar-day.today .cal-num { text-decoration: underline; text-underline-offset: 3px; }
-
-    .calendar-legend {
-        display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
-        padding: 0 12px 14px; font-size: .74rem; color: var(--text-secondary);
-    }
-    .calendar-legend span { display: inline-flex; align-items: center; gap: 4px; }
-    .calendar-legend .m { font-size: .8rem; }
-    .calendar-legend .ok { color: var(--success); }
-    .calendar-legend .few { color: #E0A030; }
-    .calendar-legend .ng { color: var(--danger); }
-    .calendar-legend .none { color: var(--text-light); font-weight: 400; }
+    .login-hero-icon, .form-screen-banner-icon, .home-greeting-deco, .profile-avatar-lg,
+    .settings-item-icon:empty, .empty-state-icon, .no-appt-cta-icon { display: none !important; }
+    .app-header::after { display: none; }
+    .btn, .btn-primary, .next-appt-btn, .pet-book-badge { box-shadow: none !important; }
+    .btn-primary { background: var(--primary-dark); }
+    .btn-primary:hover { background: #7f5127; }
+    .nav-icon svg, .mypage-quick-icon svg, .header-right svg { display: block; margin: 0 auto; }
+    .nav-item.active .nav-icon { transform: none; }
+    .pet-avatar { font-size: .95rem; font-weight: 700; color: var(--primary-dark); }
+    .success-icon { font-size: 2.2rem; color: var(--success); }
 </style>
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
 </head>
@@ -1752,9 +1779,9 @@
         <div id="login-screen" class="screen">
             <!-- ヒーロー -->
             <div class="login-hero">
-                <div class="login-hero-icon">🐾</div>
+                <div class="login-hero-icon"></div>
                 <h1 class="login-hero-title">トリミング予約</h1>
-                <p class="login-hero-sub">大切なペットのトリミングをかんたん予約</p>
+                <p class="login-hero-sub">ご予約と予約の確認ができます</p>
             </div>
 
             <div class="login-body">
@@ -1802,13 +1829,13 @@
                         <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
                     </div>
                     <button id="verify-otp-btn" class="btn btn-primary btn-block" onclick="App.verifyOTP()">
-                        認証する ✓
+                        認証する
                     </button>
                     <button id="send-otp-btn" class="btn btn-ghost btn-block mt-8" style="font-size:0.85rem;" onclick="App.sendOTP()">
                         認証コードを再送信
                     </button>
                     <p style="text-align:center; margin-top:14px;">
-                        <a href="#" onclick="App.backToEmail(); return false;" style="color:var(--text-secondary); font-size:0.83rem;">✏️ メールアドレスを修正する</a>
+                        <a href="#" onclick="App.backToEmail(); return false;" style="color:var(--text-secondary); font-size:0.83rem;">メールアドレスを修正する</a>
                     </p>
                 </div>
             </div>
@@ -1817,7 +1844,7 @@
         <!-- ===== パスワードリセット画面 ===== -->
         <div id="password-reset-screen" class="screen">
             <div class="login-hero" style="padding-bottom:20px;">
-                <div class="login-hero-icon">🔑</div>
+                <div class="login-hero-icon"></div>
                 <h1 class="login-hero-title">パスワードリセット</h1>
                 <p class="login-hero-sub">メールに届く認証コードで再設定できます</p>
             </div>
@@ -1863,7 +1890,7 @@
                 <p class="subtitle">初回のお客様情報をご入力ください</p>
             </div>
             <div class="form-screen-banner">
-                <div class="form-screen-banner-icon">📝</div>
+                <div class="form-screen-banner-icon"></div>
                 <div>
                     <div class="form-screen-banner-title">プロフィール設定</div>
                     <div class="form-screen-banner-sub">入力した情報は予約時に使用されます</div>
@@ -1916,10 +1943,10 @@
             <!-- グリーティングバナー -->
             <div class="home-greeting">
                 <div>
-                    <div id="home-greeting-name" class="home-greeting-text">こんにちは！</div>
-                    <div class="home-greeting-sub">大切なペットのトリミングを予約しましょう</div>
+                    <div id="home-greeting-name" class="home-greeting-text">こんにちは</div>
+                    <div class="home-greeting-sub">ご予約の確認・新しいご予約はこちらから</div>
                 </div>
-                <div class="home-greeting-deco">🐾</div>
+                <div class="home-greeting-deco"></div>
             </div>
 
             <div class="home-content">
@@ -1946,7 +1973,7 @@
                 <h1>ペット登録</h1>
             </div>
             <div class="form-screen-banner">
-                <div class="form-screen-banner-icon">🐾</div>
+                <div class="form-screen-banner-icon"></div>
                 <div>
                     <div class="form-screen-banner-title">ペット情報を登録</div>
                     <div class="form-screen-banner-sub">ペットごとに予約が管理できます</div>
@@ -1999,7 +2026,7 @@
                     <div class="step-dot"></div>
                 </div>
 
-                <div class="section-title">✂️ メニューを選択</div>
+                <div class="section-title">メニューを選択</div>
                 <div id="menu-list"></div>
 
                 <div class="mt-24">
@@ -2016,7 +2043,7 @@
                 <button class="header-back"
                     onclick="App.showScreen('menu-screen'); App.currentStep=1; App.updateSteps();">←</button>
                 <h1>確認事項</h1>
-                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
             </div>
             <div style="padding:20px;">
                 <div class="steps">
@@ -2026,7 +2053,7 @@
                     <div class="step-dot"></div>
                 </div>
 
-                <div class="section-title">💉 予防接種・駆除</div>
+                <div class="section-title">予防接種・駆除</div>
                 <p class="text-sm text-secondary mb-16">トリミングにはワクチン接種とノミダニ予防が必要です</p>
 
                 <div id="check-vaccine" class="checkbox-group mb-16" onclick="App.toggleChecklist('vaccine')">
@@ -2058,7 +2085,7 @@
                 <button class="header-back"
                     onclick="App.showScreen('checklist-screen'); App.currentStep=2; App.updateSteps();">←</button>
                 <h1>日時選択</h1>
-                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
             </div>
             <div style="padding:20px;">
                 <div class="steps">
@@ -2068,7 +2095,7 @@
                     <div class="step-dot"></div>
                 </div>
 
-                <div class="section-title">📅 ご希望の日時を選択</div>
+                <div class="section-title">ご希望の日時を選択</div>
                 <div id="calendar-area">
                     <div class="loading-spinner"></div>
                 </div>
@@ -2090,7 +2117,7 @@
                 <button class="header-back"
                     onclick="App.showScreen('calendar-screen'); App.currentStep=3; App.updateSteps();">←</button>
                 <h1>予約内容の確認</h1>
-                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
             </div>
             <div style="padding:20px;">
                 <div class="steps">
@@ -2100,12 +2127,12 @@
                     <div class="step-dot active"></div>
                 </div>
 
-                <div class="section-title">📋 予約内容</div>
+                <div class="section-title">予約内容</div>
                 <div id="confirm-details"></div>
 
                 <div class="card" style="background:rgba(255,140,66,0.05); border-color:var(--accent);">
                     <p class="text-sm" style="color:var(--accent-dark);">
-                        ⚠️ ご注意<br>
+                        ご注意<br>
                         ・料金は目安です。コースやペットの大きさにより変動します。<br>
                         ・キャンセルは前日18時までWebから可能です。
                     </p>
@@ -2113,7 +2140,7 @@
 
                 <button id="submit-reservation-btn" class="btn btn-accent btn-block btn-lg"
                     onclick="App.submitReservation()">
-                    🐾 予約を確定する
+                    予約を確定する
                 </button>
             </div>
         </div>
@@ -2122,8 +2149,8 @@
         <div id="complete-screen" class="screen">
             <div style="padding:20px;">
                 <div class="success-screen">
-                    <div id="complete-icon" class="success-icon">🎉</div>
-                    <h2 id="complete-title" class="success-title">予約が確定しました！</h2>
+                    <div id="complete-icon" class="success-icon">✓</div>
+                    <h2 id="complete-title" class="success-title">予約が確定しました</h2>
                     <p id="complete-message" class="success-message"></p>
                     <button class="btn btn-primary btn-block" onclick="App.loadHome()">
                         ホームに戻る
@@ -2153,7 +2180,7 @@
 
             <!-- プロフィールヒーロー -->
             <div class="profile-hero">
-                <div class="profile-avatar-lg">🐾</div>
+                <div class="profile-avatar-lg"></div>
                 <div class="profile-hero-name" id="mypage-name">---</div>
                 <div class="profile-hero-email" id="mypage-email">---</div>
             </div>
@@ -2161,19 +2188,19 @@
             <!-- クイックアクション -->
             <div class="mypage-quick-actions">
                 <button class="mypage-quick-btn" onclick="App.showHistory()">
-                    <span class="mypage-quick-icon">📋</span>
+                    <span class="mypage-quick-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
                     <span>予約履歴</span>
                 </button>
                 <button class="mypage-quick-btn" onclick="App.showEditProfile()">
-                    <span class="mypage-quick-icon">✏️</span>
+                    <span class="mypage-quick-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
                     <span>情報編集</span>
                 </button>
                 <button class="mypage-quick-btn" onclick="App.showAddPet('mypage')">
-                    <span class="mypage-quick-icon">🐾</span>
+                    <span class="mypage-quick-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
                     <span>ペット追加</span>
                 </button>
                 <button class="mypage-quick-btn" onclick="App.showSettings()">
-                    <span class="mypage-quick-icon">⚙️</span>
+                    <span class="mypage-quick-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
                     <span>設定</span>
                 </button>
             </div>
@@ -2183,7 +2210,7 @@
                 <!-- 基本情報 -->
                 <div class="card">
                     <div class="flex-between" style="margin-bottom:14px;">
-                        <div class="card-title">📋 基本情報</div>
+                        <div class="card-title">基本情報</div>
                         <button class="btn btn-outline btn-sm" onclick="App.showEditProfile()">編集</button>
                     </div>
                     <div id="mypage-info-rows">
@@ -2212,7 +2239,7 @@
 
                 <!-- 登録ペット -->
                 <div class="flex-between mb-16">
-                    <div class="section-title" style="margin-bottom:0;">🐾 登録ペット</div>
+                    <div class="section-title" style="margin-bottom:0;">登録ペット</div>
                     <button class="btn btn-outline btn-sm" onclick="App.showAddPet('mypage')">+ 追加</button>
                 </div>
                 <div id="mypage-pet-list"></div>
@@ -2230,10 +2257,10 @@
 
                 <!-- セキュリティ -->
                 <div class="card">
-                    <div class="card-title" style="margin-bottom:16px;">🔒 セキュリティ</div>
+                    <div class="card-title" style="margin-bottom:16px;">セキュリティ</div>
                     <div class="settings-item" onclick="App.showChangePassword()">
                         <div class="settings-item-left">
-                            <span class="settings-item-icon">🔑</span>
+                            <span class="settings-item-icon"></span>
                             <span class="settings-item-label">パスワード変更</span>
                         </div>
                         <span class="settings-item-arrow">›</span>
@@ -2242,7 +2269,7 @@
 
                 <!-- 通知設定 -->
                 <div class="card">
-                    <div class="card-title" style="margin-bottom:16px;">🔔 通知設定</div>
+                    <div class="card-title" style="margin-bottom:16px;">通知設定</div>
                     <div class="settings-toggle-row">
                         <div>
                             <div class="settings-item-label">予約リマインド</div>
@@ -2267,17 +2294,17 @@
 
                 <!-- アプリ情報 -->
                 <div class="card">
-                    <div class="card-title" style="margin-bottom:16px;">ℹ️ その他</div>
+                    <div class="card-title" style="margin-bottom:16px;">その他</div>
                     <div class="settings-item" onclick="App.showTerms()">
                         <div class="settings-item-left">
-                            <span class="settings-item-icon">📄</span>
+                            <span class="settings-item-icon"></span>
                             <span class="settings-item-label">利用規約</span>
                         </div>
                         <span class="settings-item-arrow">›</span>
                     </div>
                     <div class="settings-item" onclick="App.showPrivacy()">
                         <div class="settings-item-left">
-                            <span class="settings-item-icon">🛡️</span>
+                            <span class="settings-item-icon"></span>
                             <span class="settings-item-label">プライバシーポリシー</span>
                         </div>
                         <span class="settings-item-arrow">›</span>
@@ -2290,7 +2317,7 @@
 
                 <!-- ログアウト・アカウント -->
                 <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="App.logout()">
-                    🚪 ログアウト
+                    ログアウト
                 </button>
                 <button class="btn btn-ghost btn-block" style="margin-top:8px; color:var(--danger); font-size:.82rem;" onclick="App.requestAccountDeletion()">
                     アカウント削除を依頼
@@ -2328,7 +2355,7 @@
                 <h1>プロフィール編集</h1>
             </div>
             <div class="form-screen-banner">
-                <div class="form-screen-banner-icon">✏️</div>
+                <div class="form-screen-banner-icon"></div>
                 <div>
                     <div class="form-screen-banner-title">お客様情報の編集</div>
                     <div class="form-screen-banner-sub">変更後に「保存する」を押してください</div>
@@ -2369,7 +2396,7 @@
         <div id="change-reservation-screen" class="screen">
             <div class="app-header">
                 <button class="header-back" onclick="App.showHistory()">←</button>
-                <h1>📅 予約日時の変更</h1>
+                <h1>予約日時の変更</h1>
             </div>
             <div style="padding:20px;">
                 <!-- 現在の予約情報 -->
@@ -2429,19 +2456,19 @@
         <!-- ===== ボトムナビゲーション ===== -->
         <nav id="bottom-nav" class="bottom-nav" style="display:none;">
             <button class="nav-item" id="nav-home" onclick="App.loadHome()">
-                <span class="nav-icon">🏠</span>
+                <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
                 <span class="nav-label">ホーム</span>
             </button>
             <button class="nav-item" id="nav-history" onclick="App.showHistory()">
-                <span class="nav-icon">📋</span>
+                <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
                 <span class="nav-label">履歴</span>
             </button>
             <button class="nav-item" id="nav-mypage" onclick="App.showMyPage()">
-                <span class="nav-icon">👤</span>
+                <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
                 <span class="nav-label">マイページ</span>
             </button>
             <button class="nav-item" id="nav-settings" onclick="App.showSettings()">
-                <span class="nav-icon">⚙️</span>
+                <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
                 <span class="nav-label">設定</span>
             </button>
         </nav>
@@ -2491,29 +2518,43 @@
                 slotMap[dateKey].capacity += (slot.capacity || 0);
             }
 
+            // いちばん早く予約できる日
+            const dowNames = ['日', '月', '火', '水', '木', '金', '土'];
+            let firstOpen = null;
+            Object.keys(slotMap).sort().forEach(k => {
+                if (firstOpen) return;
+                const d = new Date(k.replace(/-/g, '/'));
+                if (d >= today && slotMap[k].available > 0) firstOpen = d;
+            });
+
+            const now = new Date();
+            const isThisMonth = this.year === now.getFullYear() && this.month === now.getMonth() + 1;
+            const prevM = this.month === 1 ? 12 : this.month - 1;
+            const nextM = this.month === 12 ? 1 : this.month + 1;
+
             let html = `
-      <div class="calendar-container">
-        <div class="calendar-nav">
-          <button class="calendar-nav-btn" onclick="Calendar.prevMonth()" id="cal-prev">‹</button>
-          <span class="calendar-month">${this.year}年${this.month}月</span>
-          <button class="calendar-nav-btn" onclick="Calendar.nextMonth()" id="cal-next">›</button>
+      <div class="calendar-container cal2">
+        <div class="cal2-head">
+          <button class="cal2-nav" onclick="Calendar.prevMonth()" id="cal-prev" ${isThisMonth ? 'disabled' : ''} aria-label="前の月">‹ ${prevM}月</button>
+          <div class="cal2-title"><span class="cal2-year">${this.year}年</span><span class="cal2-month">${this.month}<small>月</small></span></div>
+          <button class="cal2-nav" onclick="Calendar.nextMonth()" id="cal-next" aria-label="次の月">${nextM}月 ›</button>
         </div>
-        <div class="calendar-grid">
-          <div class="calendar-dow sun">日</div>
-          <div class="calendar-dow">月</div>
-          <div class="calendar-dow">火</div>
-          <div class="calendar-dow">水</div>
-          <div class="calendar-dow">木</div>
-          <div class="calendar-dow">金</div>
-          <div class="calendar-dow sat">土</div>
+        ${firstOpen
+            ? `<div class="cal2-hint">いちばん早い空き <b>${firstOpen.getMonth() + 1}月${firstOpen.getDate()}日(${dowNames[firstOpen.getDay()]})</b></div>`
+            : `<div class="cal2-hint none">この月は空きがありません。<b>${nextM}月</b>をご覧ください</div>`}
+        <div class="cal2-grid">
+          <div class="cal2-dow sun">日</div>
+          <div class="cal2-dow">月</div>
+          <div class="cal2-dow">火</div>
+          <div class="cal2-dow">水</div>
+          <div class="cal2-dow">木</div>
+          <div class="cal2-dow">金</div>
+          <div class="cal2-dow sat">土</div>
     `;
 
-            // 空白セル
-            for (let i = 0; i < firstDow; i++) {
-                html += '<div class="calendar-day empty"></div>';
-            }
+            for (let i = 0; i < firstDow; i++) html += '<div class="cal2-day blank"></div>';
 
-            // 日付セル（◎ 空きあり / △ 残りわずか / × 満席 を日付の下に表示）
+            // 予約できる日だけをボタンの形にする（◎ 空きあり / △ 残りわずか / × 満席）
             for (let day = 1; day <= daysInMonth; day++) {
                 const date = new Date(this.year, this.month - 1, day);
                 date.setHours(0, 0, 0, 0);
@@ -2524,41 +2565,45 @@
                 const isSelected = this.selectedDate === dateKey;
                 const slotInfo = slotMap[dateKey];
 
-                let classes = 'calendar-day';
-                if (isPast) classes += ' past';
-                if (isToday) classes += ' today';
-                if (isSelected) classes += ' selected';
+                let classes = 'cal2-day';
                 if (dow === 0) classes += ' sun';
                 if (dow === 6) classes += ' sat';
+                if (isToday) classes += ' today';
 
                 let mark = '';
-                let label = '';
-                if (!isPast && slotInfo) {
-                    if (slotInfo.available <= 0) {
-                        classes += ' full'; mark = '×'; label = '満席';
-                    } else if (slotInfo.available < slotInfo.capacity) {
-                        classes += ' has-slots limited'; mark = '△'; label = '残りわずか';
-                    } else {
-                        classes += ' has-slots'; mark = '◎'; label = '空きあり';
-                    }
-                } else if (!isPast) {
-                    classes += ' no-slots'; label = '受付なし';
+                let label = '受付なし';
+                if (isPast) {
+                    classes += ' off'; label = '受付終了';
+                } else if (!slotInfo) {
+                    classes += ' off';
+                } else if (slotInfo.available <= 0) {
+                    classes += ' full'; mark = '×'; label = '満席';
+                } else if (slotInfo.available < slotInfo.capacity) {
+                    classes += ' open few'; mark = '△'; label = '残りわずか';
+                } else {
+                    classes += ' open ok'; mark = '◎'; label = '空きあり';
                 }
+                if (isSelected) classes += ' sel';
 
                 const clickable = !isPast && slotInfo && slotInfo.available > 0;
-                const onclick = clickable ? `Calendar.selectDate('${dateKey}')` : '';
-                const aria = `${this.month}月${day}日${label ? ' ' + label : ''}`;
+                const aria = `${this.month}月${day}日 ${label}${isToday ? '（今日）' : ''}`;
+                const todayTag = isToday ? '<span class="td">今日</span>' : '';
+                const inner = `${todayTag}<span class="n">${day}</span><span class="mk">${mark}</span>`;
 
-                html += `<div class="${classes}" ${onclick ? 'onclick="' + onclick + '" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();' + onclick + '}" role="button" tabindex="0"' : ''} aria-label="${aria}"><span class="cal-num">${day}</span><span class="cal-mark">${mark}</span></div>`;
+                if (clickable) {
+                    html += `<button type="button" class="${classes}" onclick="Calendar.selectDate('${dateKey}')" aria-label="${aria}" ${isSelected ? 'aria-pressed="true"' : ''}>${inner}</button>`;
+                } else {
+                    html += `<div class="${classes}" aria-label="${aria}">${inner}</div>`;
+                }
             }
 
             html += '</div>';
             html += `
-        <div class="calendar-legend">
-          <span><b class="m ok">◎</b>空きあり</span>
-          <span><b class="m few">△</b>残りわずか</span>
-          <span><b class="m ng">×</b>満席</span>
-          <span><b class="m none">－</b>受付なし</span>
+        <div class="cal2-legend">
+          <span><i class="lg ok">◎</i>空きあり</span>
+          <span><i class="lg few">△</i>残りわずか</span>
+          <span><i class="lg full">×</i>満席</span>
+          <span><i class="lg off"></i>受付なし</span>
         </div>
       `;
             html += '</div>';
@@ -2846,11 +2891,11 @@
             if (code.length !== 6) { this.showToast('6桁のコードを入力してください', 'error'); return; }
 
             const btn = document.getElementById('verify-otp-btn');
-            this.setBtnLoading(btn, true, '認証する ✓');
+            this.setBtnLoading(btn, true, '認証する');
 
             google.script.run
                 .withSuccessHandler(result => {
-                    this.setBtnLoading(btn, false, '認証する ✓');
+                    this.setBtnLoading(btn, false, '認証する');
                     if (result.success) {
                         this.token = result.token;
                         this.user = { id: result.userId };
@@ -2865,7 +2910,7 @@
                     }
                 })
                 .withFailureHandler(err => {
-                    this.setBtnLoading(btn, false, '認証する ✓');
+                    this.setBtnLoading(btn, false, '認証する');
                     this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
                 })
                 .verifyOTP(email, code);
@@ -3044,7 +3089,7 @@
             const nameEl = document.getElementById('home-greeting-name');
             if (nameEl) {
                 const name = (this.user && this.user.name) ? this.user.name + ' さん' : 'お客様';
-                nameEl.textContent = greeting + '、' + name + '！';
+                nameEl.textContent = greeting + '、' + name;
             }
 
             this.loadPets();
@@ -3061,11 +3106,11 @@
                         this.pets = result.pets;
                         this.renderPetList('home-pet-list');
                     } else {
-                        if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">' + this.escapeHtml(result.message || 'ペット情報の読み込みに失敗しました') + '</div></div>';
+                        if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">' + this.escapeHtml(result.message || 'ペット情報の読み込みに失敗しました') + '</div></div>';
                     }
                 })
                 .withFailureHandler(err => {
-                    if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">ペット情報の読み込みに失敗しました</div></div>';
+                    if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">ペット情報の読み込みに失敗しました</div></div>';
                 })
                 .getPetsByUser(this.token);
         },
@@ -3085,16 +3130,16 @@
             if (!container) return;
 
             if (this.pets.length === 0) {
-                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🐾</div><div class="empty-state-text">ペットが登録されていません</div></div>';
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">ペットが登録されていません</div></div>';
                 return;
             }
 
             let html = '';
             for (const pet of this.pets) {
-                const icon = pet.species === 'dog' ? '🐕' : '🐈';
+                const icon = pet.species === 'dog' ? '犬' : '猫';
                 const speciesLabel = pet.species === 'dog' ? '犬' : '猫';
                 if (mode === 'mypage') {
-                    html += '<div class="pet-card"><div class="pet-avatar ' + pet.species + '">' + icon + '</div><div class="pet-info"><div class="pet-name">' + this.escapeHtml(pet.name) + '</div><div class="pet-detail">' + speciesLabel + (pet.breedOrSize ? ' / ' + this.escapeHtml(pet.breedOrSize) : '') + '</div>' + (pet.notes ? '<div class="pet-detail" style="margin-top:2px;">📝 ' + this.escapeHtml(pet.notes) + '</div>' : '') + '</div></div>';
+                    html += '<div class="pet-card"><div class="pet-avatar ' + pet.species + '">' + icon + '</div><div class="pet-info"><div class="pet-name">' + this.escapeHtml(pet.name) + '</div><div class="pet-detail">' + speciesLabel + (pet.breedOrSize ? ' / ' + this.escapeHtml(pet.breedOrSize) : '') + '</div>' + (pet.notes ? '<div class="pet-detail" style="margin-top:2px;">' + this.escapeHtml(pet.notes) + '</div>' : '') + '</div></div>';
                 } else {
                     html += '<div class="pet-book-card" onclick="App.startBooking(\'' + pet.id + '\')"><div class="pet-avatar ' + pet.species + '">' + icon + '</div><div class="pet-info"><div class="pet-name">' + this.escapeHtml(pet.name) + '</div><div class="pet-detail">' + speciesLabel + (pet.breedOrSize ? ' · ' + this.escapeHtml(pet.breedOrSize) : '') + '</div></div><span class="pet-book-badge">予約する</span></div>';
                 }
@@ -3113,7 +3158,7 @@
             ).sort((a, b) => (a.dateISO + ' ' + (a.time || '')).localeCompare(b.dateISO + ' ' + (b.time || ''))).slice(0, 4);
 
             if (upcoming.length === 0) {
-                container.innerHTML = '<div class="no-appt-cta"><span class="no-appt-cta-icon">✂️</span><div class="no-appt-cta-text">現在ご予約はありません<br>ペットをタップして新しい予約をとりましょう</div></div>';
+                container.innerHTML = '<div class="no-appt-cta"><span class="no-appt-cta-icon"></span><div class="no-appt-cta-text">現在ご予約はありません<br>ペットをタップして新しい予約をとりましょう</div></div>';
                 return;
             }
 
@@ -3121,7 +3166,7 @@
             const canChange = next.status === 'CONFIRMED' || next.status === 'REQUESTED';
             let html = '<div class="next-appt-card"><div class="next-appt-label">次のご予約</div><div class="next-appt-date">' + this.escapeHtml(next.date) + '</div><div class="next-appt-meta">' + this.escapeHtml(next.time) + ' ／ ' + this.escapeHtml(next.petName) + ' ／ ' + this.escapeHtml(next.menuName) + '</div><span class="badge" style="background:rgba(255,255,255,.15); color:rgba(255,255,255,.9); margin-bottom:16px; display:inline-flex;">' + this.escapeHtml(next.statusLabel) + '</span>';
             if (canChange) {
-                html += '<div class="next-appt-actions"><button class="next-appt-btn light" onclick="App.showChangeReservation(\'' + next.id + '\')">📅 日時変更</button><button class="next-appt-btn" onclick="App.cancelReservation(\'' + next.id + '\')">キャンセル</button></div>';
+                html += '<div class="next-appt-actions"><button class="next-appt-btn light" onclick="App.showChangeReservation(\'' + next.id + '\')">日時変更</button><button class="next-appt-btn" onclick="App.cancelReservation(\'' + next.id + '\')">キャンセル</button></div>';
             }
             html += '</div>';
 
@@ -3225,7 +3270,7 @@
                 ];
             let html = '<div class="selection-grid">';
             for (const menu of menus) {
-                html += '<div class="selection-card" onclick="App.selectMenu(\'' + menu.id + '\', this)" data-menu-id="' + menu.id + '"><input type="radio" name="menu"><div class="selection-card-title">' + menu.name + '</div><div class="selection-card-desc">' + menu.description + '</div><div class="selection-card-price">💰 ' + menu.priceRange + '</div></div>';
+                html += '<div class="selection-card" onclick="App.selectMenu(\'' + menu.id + '\', this)" data-menu-id="' + menu.id + '"><input type="radio" name="menu"><div class="selection-card-title">' + menu.name + '</div><div class="selection-card-desc">' + menu.description + '</div><div class="selection-card-price">' + menu.priceRange + '</div></div>';
             }
             html += '</div>';
             container.innerHTML = html;
@@ -3313,15 +3358,15 @@
             const container = document.getElementById('confirm-details');
             if (!container) return;
             const pet = this.selectedPet;
-            const speciesLabel = pet.species === 'dog' ? '🐕 犬' : '🐈 猫';
+            const speciesLabel = pet.species === 'dog' ? '犬' : '猫';
             const menuName = this.getMenuName(this.selectedMenu);
             const priceRange = this.getMenuPrice(this.selectedMenu);
-            container.innerHTML = '<div class="confirm-summary"><div class="confirm-summary-header">📋 予約内容の確認</div><div class="confirm-row"><span class="confirm-label">ペット</span><span class="confirm-value">' + speciesLabel + ' ' + this.escapeHtml(pet.name) + '</span></div><div class="confirm-row"><span class="confirm-label">メニュー</span><span class="confirm-value">' + this.escapeHtml(menuName) + '</span></div><div class="confirm-row"><span class="confirm-label">料金目安</span><span class="confirm-value" style="color:var(--accent)">' + priceRange + '</span></div><div class="confirm-row"><span class="confirm-label">日時</span><span class="confirm-value">' + this.escapeHtml(this.selectedSlotDate) + ' ' + this.selectedSlotTime + '</span></div><div class="confirm-row"><span class="confirm-label">ワクチン接種</span><span class="confirm-value">' + (this.checklistVaccine ? '✅ 接種済み' : '❌ 未接種') + '</span></div><div class="confirm-row"><span class="confirm-label">ノミ・ダニ予防</span><span class="confirm-value">' + (this.checklistFleatick ? '✅ 予防済み' : '❌ 未予防') + '</span></div></div>';
+            container.innerHTML = '<div class="confirm-summary"><div class="confirm-summary-header">予約内容の確認</div><div class="confirm-row"><span class="confirm-label">ペット</span><span class="confirm-value">' + speciesLabel + ' ' + this.escapeHtml(pet.name) + '</span></div><div class="confirm-row"><span class="confirm-label">メニュー</span><span class="confirm-value">' + this.escapeHtml(menuName) + '</span></div><div class="confirm-row"><span class="confirm-label">料金目安</span><span class="confirm-value" style="color:var(--accent)">' + priceRange + '</span></div><div class="confirm-row"><span class="confirm-label">日時</span><span class="confirm-value">' + this.escapeHtml(this.selectedSlotDate) + ' ' + this.selectedSlotTime + '</span></div><div class="confirm-row"><span class="confirm-label">ワクチン接種</span><span class="confirm-value">' + (this.checklistVaccine ? '接種済み' : '未接種') + '</span></div><div class="confirm-row"><span class="confirm-label">ノミ・ダニ予防</span><span class="confirm-value">' + (this.checklistFleatick ? '予防済み' : '未予防') + '</span></div></div>';
         },
 
         submitReservation() {
             const btn = document.getElementById('submit-reservation-btn');
-            this.setBtnLoading(btn, true, '🐾 予約を確定する');
+            this.setBtnLoading(btn, true, '予約を確定する');
 
             google.script.run
                 .withSuccessHandler(result => {
@@ -3330,12 +3375,12 @@
                         this.renderComplete(result.reservation);
                     } else {
                         this.showToast(result.message, 'error');
-                        this.setBtnLoading(btn, false, '🐾 予約を確定する');
+                        this.setBtnLoading(btn, false, '予約を確定する');
                     }
                 })
                 .withFailureHandler(err => {
                     this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
-                    this.setBtnLoading(btn, false, '🐾 予約を確定する');
+                    this.setBtnLoading(btn, false, '予約を確定する');
                 })
                 .createReservation(this.token, {
                     petId: this.selectedPet.id, slotId: this.selectedSlot, menuId: this.selectedMenu,
@@ -3345,8 +3390,8 @@
 
         renderComplete(reservation) {
             const isConfirmed = reservation.status === 'CONFIRMED';
-            document.getElementById('complete-icon').textContent = isConfirmed ? '🎉' : '📩';
-            document.getElementById('complete-title').textContent = isConfirmed ? '予約が確定しました！' : 'リクエストを送信しました';
+            document.getElementById('complete-icon').textContent = isConfirmed ? '✓' : '受付';
+            document.getElementById('complete-title').textContent = isConfirmed ? '予約が確定しました' : 'リクエストを送信しました';
             document.getElementById('complete-message').innerHTML = isConfirmed
                 ? '<strong>' + this.escapeHtml(reservation.date) + ' ' + this.escapeHtml(reservation.time) + '</strong><br>' + this.escapeHtml(reservation.petName) + 'の' + this.escapeHtml(reservation.menuName) + '<br>ご来院をお待ちしています。'
                 : '<strong>' + this.escapeHtml(reservation.date) + ' ' + this.escapeHtml(reservation.time) + '</strong><br>' + this.escapeHtml(reservation.petName) + 'の' + this.escapeHtml(reservation.menuName) + '<br>スタッフの承認をお待ちください。<br>メールにて結果をお知らせします。';
@@ -3396,7 +3441,7 @@
                     if (result.success) {
                         this._historyReservations = result.reservations;
                         if (result.reservations.length === 0) {
-                            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">予約履歴はありません</div></div>';
+                            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">予約履歴はありません</div></div>';
                             return;
                         }
                         const today = new Date().toISOString().slice(0, 10);
@@ -3404,14 +3449,14 @@
                         for (const r of result.reservations) {
                             const canAct = (r.status === 'CONFIRMED' || r.status === 'REQUESTED');
                             const isFuture = r.dateISO && r.dateISO >= today;
-                            const actionBtns = (canAct && isFuture) ? '<div style="display:flex; gap:8px; margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="App.showChangeReservation(\'' + r.id + '\')">📅 日時変更</button><button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="App.cancelReservation(\'' + r.id + '\')">キャンセル</button></div>' : '';
+                            const actionBtns = (canAct && isFuture) ? '<div style="display:flex; gap:8px; margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="App.showChangeReservation(\'' + r.id + '\')">日時変更</button><button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="App.cancelReservation(\'' + r.id + '\')">キャンセル</button></div>' : '';
                             html += '<div class="reservation-card ' + this.getStatusClass(r.status) + '"><div class="flex-between mb-8"><span style="font-weight:600;">' + this.escapeHtml(r.petName) + '</span><span class="badge ' + getBadgeClass(r.status) + '">' + this.escapeHtml(r.statusLabel) + '</span></div><div class="reservation-info"><dt>日時</dt><dd>' + this.escapeHtml(r.date) + ' ' + this.escapeHtml(r.time) + '</dd><dt>メニュー</dt><dd>' + this.escapeHtml(r.menuName) + '</dd></div>' + actionBtns + '</div>';
                         }
                         container.innerHTML = html;
                     }
                 })
                 .withFailureHandler(err => {
-                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">読み込みに失敗しました</div></div>';
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">読み込みに失敗しました</div></div>';
                 })
                 .getReservationsByUser(this.token);
         },

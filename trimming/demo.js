@@ -122,7 +122,7 @@
     if (title) title.textContent = SHOP_NAME;
     if (sub) sub.textContent = 'トリミングのWeb予約｜' + server.shop.area + '（架空のお店）';
     var adminTitle = document.querySelector('.admin-header h1');
-    if (adminTitle) adminTitle.textContent = '🐾 ' + SHOP_NAME + '　予約管理';
+    if (adminTitle) adminTitle.textContent = SHOP_NAME + '　予約管理';
   }
 
   // ---------- メールの代わりの表示 ----------
