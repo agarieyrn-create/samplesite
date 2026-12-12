@@ -505,6 +505,72 @@
             grid-template-columns: 1fr;
         }
     }
+
+    /* ===== カレンダーの見やすさ改善 ===== */
+    .admin-header { flex-wrap: wrap; gap: 10px; }
+    .admin-header-actions { flex-wrap: wrap; }
+    .admin-header-actions .admin-btn { white-space: nowrap; }
+
+    .admin-cal-dow.sun { color: var(--danger); }
+    .admin-cal-dow.sat { color: var(--primary); }
+
+    .admin-cal-legend {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
+        padding: 10px 16px; font-size: 0.75rem; color: var(--text-secondary);
+        border-bottom: 1px solid var(--border); background: #fcfcfd;
+    }
+    .admin-cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .admin-cal-legend .lg { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+    .admin-cal-legend .legend-note { margin-left: auto; color: var(--text-light); }
+    .lg.empty-slot { background: #fff; border: 1px solid #cfd6dc; }
+    .lg.has-booking { background: #d6f0df; border: 1px solid #8fd0a8; }
+    .lg.is-full { background: var(--success); }
+    .lg.has-pending { background: #fde7c4; border: 1px solid var(--warning); }
+    .lg.closed-slot { background: repeating-linear-gradient(45deg,#eee,#eee 3px,#f8f8f8 3px,#f8f8f8 6px); border: 1px dashed #c3c9ce; }
+
+    .admin-cal-cell { min-height: 92px; }
+    .admin-cal-cell.no-slots { background: #fbfbfc; }
+    .admin-cal-cell.past { background: #f6f7f8; }
+    .admin-cal-cell.past .admin-cal-day, .admin-cal-cell.past .admin-cal-slot { opacity: .5; }
+    .admin-cal-cell.sun .admin-cal-day { color: var(--danger); }
+    .admin-cal-cell.sat .admin-cal-day { color: var(--primary); }
+    .admin-cal-cell.today { box-shadow: inset 0 0 0 2px var(--primary); background: #f3f8fe; }
+    .admin-cal-cell.today .admin-cal-day span {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px;
+        background: var(--primary); color: #fff;
+    }
+
+    .admin-cal-slot {
+        font-size: 0.74rem; line-height: 1.5; padding: 2px 6px; margin-bottom: 3px;
+        border: 1px solid transparent; gap: 4px;
+    }
+    .admin-cal-slot .slot-label { font-weight: 600; white-space: nowrap; }
+    .admin-cal-slot.empty-slot { background: #fff; border-color: #dfe4e8; color: var(--text-secondary); }
+    .admin-cal-slot.has-booking { background: #e3f5ea; border-color: #b6e2c6; color: #1e8449; }
+    .admin-cal-slot.is-full { background: var(--success); color: #fff; }
+    .admin-cal-slot.has-pending { background: #fff1db; border-color: var(--warning); color: #b9770e; }
+    .admin-cal-slot.closed-slot {
+        background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 4px,#fafafa 4px,#fafafa 8px);
+        border: 1px dashed #c9cfd4; color: #9aa3ab;
+    }
+
+    @media (max-width: 768px) {
+        .admin-header { padding: 12px 16px; }
+        .admin-header h1 { font-size: 1rem; }
+        .admin-header-actions .admin-btn { padding: 6px 10px; font-size: 0.8rem; }
+        .dashboard-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 16px; }
+        .dash-card { padding: 10px 12px; }
+        .dash-card-title { font-size: 0.7rem; }
+        .dash-card-value { font-size: 1.4rem; }
+        .admin-cal-legend .legend-note { margin-left: 0; width: 100%; }
+        .admin-cal-cell { min-height: 72px; padding: 4px 3px; }
+        .admin-cal-day { font-size: 0.8rem; text-align: center; }
+        .admin-cal-badge { top: 2px; right: 2px; width: 16px; height: 16px; font-size: 0.6rem; }
+        /* スマホでは文字を省き、時刻と色だけで状態がわかるようにする */
+        .admin-cal-slot { font-size: 0.66rem; padding: 2px 0; justify-content: center; }
+        .admin-cal-slot .slot-label { display: none; }
+    }
 </style>
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
 </head>
@@ -557,6 +623,14 @@
                     <button class="admin-cal-nav" onclick="Admin.prevMonth()">‹</button>
                     <span id="admin-cal-title" class="admin-cal-title"></span>
                     <button class="admin-cal-nav" onclick="Admin.nextMonth()">›</button>
+                </div>
+                <div class="admin-cal-legend">
+                    <span><i class="lg empty-slot"></i>空き</span>
+                    <span><i class="lg has-booking"></i>予約あり</span>
+                    <span><i class="lg is-full"></i>満</span>
+                    <span><i class="lg has-pending"></i>承認待ち</span>
+                    <span><i class="lg closed-slot"></i>非公開</span>
+                    <span class="legend-note">日付を押すとその日の予約が見られます</span>
                 </div>
                 <div id="admin-calendar-body" class="admin-cal-grid"></div>
             </div>
@@ -735,6 +809,7 @@
             const daysInMonth = new Date(this.calYear, this.calMonth, 0).getDate();
             const firstDow = new Date(this.calYear, this.calMonth - 1, 1).getDay();
             const today = new Date();
+            today.setHours(0, 0, 0, 0);
 
             // 日別データをマップ化
             const dataMap = {};
@@ -745,11 +820,12 @@
             }
 
             let html = '';
-            // DOW headers
+            // 曜日の見出し（日曜は赤、土曜は青）
             const dows = ['日', '月', '火', '水', '木', '金', '土'];
-            for (const d of dows) {
-                html += `<div class="admin-cal-dow">${d}</div>`;
-            }
+            dows.forEach((d, i) => {
+                const dowClass = i === 0 ? ' sun' : (i === 6 ? ' sat' : '');
+                html += `<div class="admin-cal-dow${dowClass}">${d}</div>`;
+            });
 
             // Empty cells
             for (let i = 0; i < firstDow; i++) html += '<div class="admin-cal-cell empty"></div>';
@@ -758,33 +834,43 @@
             for (let day = 1; day <= daysInMonth; day++) {
                 const date = new Date(this.calYear, this.calMonth - 1, day);
                 const dateKey = this.formatDate(date);
-                const isToday = date.toDateString() === today.toDateString();
+                const isToday = date.getTime() === today.getTime();
+                const isPast = date < today;
+                const dow = date.getDay();
                 const dayData = dataMap[dateKey];
 
                 let cellClass = 'admin-cal-cell';
                 if (isToday) cellClass += ' today';
+                if (isPast) cellClass += ' past';
+                if (dow === 0) cellClass += ' sun';
+                if (dow === 6) cellClass += ' sat';
+                if (!dayData || dayData.slots.length === 0) cellClass += ' no-slots';
 
                 let slotsHtml = '';
                 let pendingBadge = '';
 
                 if (dayData) {
                     for (const slot of dayData.slots) {
+                        // 枠の状態を「空き・予約あり・満・承認待ち・非公開」の言葉で表示する
                         let slotClass = 'admin-cal-slot';
-                        if (slot.pending > 0) slotClass += ' has-pending';
-                        else if (slot.booked > 0) slotClass += ' has-booking';
-                        else slotClass += ' empty-slot';
+                        let label = '';
+                        if (!slot.isOpen) { slotClass += ' closed-slot'; label = '非公開'; }
+                        else if (slot.pending > 0) { slotClass += ' has-pending'; label = '承認待ち'; }
+                        else if (slot.booked >= slot.capacityPublic) { slotClass += ' is-full'; label = '満'; }
+                        else if (slot.booked > 0) { slotClass += ' has-booking'; label = '予約' + slot.booked + '/' + slot.capacityPublic; }
+                        else { slotClass += ' empty-slot'; label = '空き'; }
 
-                        slotsHtml += `<div class="${slotClass}"><span>${slot.time}</span><span>${slot.booked}/${slot.capacityPublic}</span></div>`;
+                        slotsHtml += `<div class="${slotClass}" title="${slot.time} ${label}（予約${slot.booked}件／定員${slot.capacityPublic}）"><span class="slot-time">${slot.time}</span><span class="slot-label">${label}</span></div>`;
                     }
 
                     if (dayData.pendingCount > 0) {
-                        pendingBadge = `<div class="admin-cal-badge">${dayData.pendingCount}</div>`;
+                        pendingBadge = `<div class="admin-cal-badge" title="承認待ち${dayData.pendingCount}件">${dayData.pendingCount}</div>`;
                     }
                 }
 
                 html += `
         <div class="${cellClass}" onclick="Admin.selectDay('${dateKey}')">
-          <div class="admin-cal-day">${day}</div>
+          <div class="admin-cal-day"><span>${day}</span></div>
           ${slotsHtml}
           ${pendingBadge}
         </div>

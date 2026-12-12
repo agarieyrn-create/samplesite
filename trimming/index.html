@@ -1684,6 +1684,49 @@
     }
     .toggle-switch input:checked + .toggle-slider { background: var(--primary); }
     .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+    /* ===== カレンダーの見やすさ改善 ===== */
+    .calendar-grid { gap: 4px; }
+    .calendar-dow { font-size: .74rem; }
+    .calendar-day {
+        aspect-ratio: auto; min-height: 52px; gap: 2px; cursor: default;
+        border: 1px solid transparent; font-size: .92rem;
+    }
+    .calendar-day:hover { background: transparent; }
+    .calendar-day .cal-num { line-height: 1.2; }
+    .calendar-day .cal-mark { font-size: .78rem; line-height: 1; min-height: .78rem; font-weight: 700; }
+    .calendar-day.has-slots::after, .calendar-day.full::after { display: none; }
+
+    .calendar-day.sat { color: var(--primary); }
+    .calendar-day.past, .calendar-day.past.sun, .calendar-day.past.sat { color: var(--text-light); background: transparent; }
+    .calendar-day.no-slots { color: var(--text-light); }
+    .calendar-day.no-slots .cal-mark::before { content: '－'; font-weight: 400; }
+
+    .calendar-day.has-slots {
+        cursor: pointer; background: #fff; border-color: rgba(191,138,91,.35);
+        box-shadow: 0 1px 3px rgba(120,80,40,.08); font-weight: 700;
+    }
+    .calendar-day.has-slots .cal-mark { color: var(--success); }
+    .calendar-day.has-slots.limited .cal-mark { color: #E0A030; }
+    .calendar-day.has-slots:hover { background: rgba(191,138,91,.12); border-color: var(--primary); }
+    .calendar-day.has-slots:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .calendar-day.full { color: var(--text-light); background: #f6f1ec; }
+    .calendar-day.full .cal-mark { color: var(--danger); }
+
+    .calendar-day.today::before { inset: -1px; border-radius: 10px; opacity: .55; }
+    .calendar-day.selected, .calendar-day.selected.sun, .calendar-day.selected.sat { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .calendar-day.selected .cal-mark { color: #fff; }
+
+    .calendar-legend {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+        padding: 0 12px 14px; font-size: .74rem; color: var(--text-secondary);
+    }
+    .calendar-legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .calendar-legend .m { font-size: .8rem; }
+    .calendar-legend .ok { color: var(--success); }
+    .calendar-legend .few { color: #E0A030; }
+    .calendar-legend .ng { color: var(--danger); }
+    .calendar-legend .none { color: var(--text-light); font-weight: 400; }
 </style>
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
 </head>
@@ -2436,9 +2479,10 @@
             const slotMap = {};
             for (const slot of this.slots) {
                 const dateKey = slot.date;
-                if (!slotMap[dateKey]) slotMap[dateKey] = { total: 0, available: 0 };
+                if (!slotMap[dateKey]) slotMap[dateKey] = { total: 0, available: 0, capacity: 0 };
                 slotMap[dateKey].total++;
-                slotMap[dateKey].available += slot.available;
+                slotMap[dateKey].available += Math.max(0, slot.available);
+                slotMap[dateKey].capacity += (slot.capacity || 0);
             }
 
             let html = `
@@ -2463,7 +2507,7 @@
                 html += '<div class="calendar-day empty"></div>';
             }
 
-            // 日付セル
+            // 日付セル（◎ 空きあり / △ 残りわずか / × 満席 を日付の下に表示）
             for (let day = 1; day <= daysInMonth; day++) {
                 const date = new Date(this.year, this.month - 1, day);
                 date.setHours(0, 0, 0, 0);
@@ -2472,30 +2516,46 @@
                 const isPast = date < today;
                 const isToday = date.getTime() === today.getTime();
                 const isSelected = this.selectedDate === dateKey;
-                const isSunday = dow === 0;
                 const slotInfo = slotMap[dateKey];
 
                 let classes = 'calendar-day';
                 if (isPast) classes += ' past';
                 if (isToday) classes += ' today';
                 if (isSelected) classes += ' selected';
-                if (isSunday) classes += ' sun';
+                if (dow === 0) classes += ' sun';
+                if (dow === 6) classes += ' sat';
 
+                let mark = '';
+                let label = '';
                 if (!isPast && slotInfo) {
-                    if (slotInfo.available > 0) {
-                        classes += ' has-slots';
+                    if (slotInfo.available <= 0) {
+                        classes += ' full'; mark = '×'; label = '満席';
+                    } else if (slotInfo.available < slotInfo.capacity) {
+                        classes += ' has-slots limited'; mark = '△'; label = '残りわずか';
                     } else {
-                        classes += ' full';
+                        classes += ' has-slots'; mark = '◎'; label = '空きあり';
                     }
+                } else if (!isPast) {
+                    classes += ' no-slots'; label = '受付なし';
                 }
 
                 const clickable = !isPast && slotInfo && slotInfo.available > 0;
                 const onclick = clickable ? `Calendar.selectDate('${dateKey}')` : '';
+                const aria = `${this.month}月${day}日${label ? ' ' + label : ''}`;
 
-                html += `<div class="${classes}" ${onclick ? 'onclick="' + onclick + '"' : ''}>${day}</div>`;
+                html += `<div class="${classes}" ${onclick ? 'onclick="' + onclick + '" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();' + onclick + '}" role="button" tabindex="0"' : ''} aria-label="${aria}"><span class="cal-num">${day}</span><span class="cal-mark">${mark}</span></div>`;
             }
 
-            html += '</div></div>';
+            html += '</div>';
+            html += `
+        <div class="calendar-legend">
+          <span><b class="m ok">◎</b>空きあり</span>
+          <span><b class="m few">△</b>残りわずか</span>
+          <span><b class="m ng">×</b>満席</span>
+          <span><b class="m none">－</b>受付なし</span>
+        </div>
+      `;
+            html += '</div>';
 
             container.innerHTML = html;
         },
