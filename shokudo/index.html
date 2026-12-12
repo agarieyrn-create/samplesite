@@ -326,14 +326,14 @@ footer .copy{font-size:12px;color:#9c8b72}
    <div class="ttl rv"><span class="en">TAKEOUT</span><h2>持ち帰り・予約</h2></div>
    <div class="info">
     <div class="card rv"><h3>お弁当の持ち帰り</h3><p>電話で予約しておくと、待たずに受け取れます。10個以上は前日までにお願いします。</p><ul><li><span>ちゃんぷるー弁当</span><span>¥650</span></li><li><span>まんぷく弁当</span><span>¥850</span></li><li><span>そば(スープ別)</span><span>¥650</span></li></ul><a class="btn btn-r" href="tel:0980000000">電話で予約する</a></div>
-    <div class="card rv d1"><h3>団体・お祝いのオードブル</h3><p>模合(もあい)や法事、職場の集まりに。人数とご予算を教えてください。</p><ul><li><span>5〜6人前</span><span>¥5,500〜</span></li><li><span>10人前</span><span>¥10,000〜</span></li><li><span>配達(市内)</span><span>無料</span></li></ul><a class="btn btn-y" href="#">LINEで相談する</a></div>
+    <div class="card rv d1"><h3>団体・お祝いのオードブル</h3><p>模合(もあい)や法事、職場の集まりに。人数とご予算を教えてください。</p><ul><li><span>5〜6人前</span><span>¥5,500〜</span></li><li><span>10人前</span><span>¥10,000〜</span></li><li><span>配達(市内)</span><span>無料</span></li></ul><a class="btn btn-y" href="#" data-demo-link>LINEで相談する</a></div>
    </div>
 
    <div class="access" id="access">
     <div class="rv"><div class="ph"><img src="images/exterior.jpg" data-u="1780535029077-5e2c12d66550" data-w="1000" alt="お店の外観" loading="lazy"></div><div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E7%B3%B8%E6%BA%80%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div></div>
     <dl class="rv d1">
      <dt>店名</dt><dd>まんぷく食堂</dd>
-     <dt>住所</dt><dd>沖縄県糸満市(架空)西崎 1-23</dd>
+     <dt>住所</dt><dd>沖縄県糸満市西崎 1-23（架空）</dd>
      <dt>営業時間</dt><dd>10:30〜20:00(ラストオーダー 19:30)</dd>
      <dt>定休日</dt><dd>毎週木曜日</dd>
      <dt>電話</dt><dd><a href="tel:0980000000">098-000-0000</a></dd>
@@ -349,7 +349,7 @@ footer .copy{font-size:12px;color:#9c8b72}
 <footer>
  <a class="logo" href="#top"><span class="mk">福</span><span><b>まんぷく食堂</b></span></a>
  <nav><a href="#today">日替わり</a><a href="#menu">メニュー</a><a href="#day">食堂の一日</a><a href="#takeout">持ち帰り</a><a href="#access">アクセス</a></nav>
- <p class="copy">© manpuku shokudo (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+ <p class="copy">© manpuku shokudo (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-y" href="tel:0980000000">電話する</a><a class="btn btn-r" href="#menu">メニュー</a></div>
@@ -432,5 +432,8 @@ footer .copy{font-size:12px;color:#9c8b72}
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>

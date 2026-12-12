@@ -363,7 +363,7 @@ footer .copy{font-size:12px;color:#857b70}
   <div class="bgi"><img src="images/reserve.jpg" data-u="1772915022472-ffc1df2d6051" data-w="1920" alt="" loading="lazy"></div>
   <div class="wrap">
    <div class="ttl c rv"><span class="en">Reservation</span><h2>ご予約</h2><p>完全予約制です。施術中は電話に出られないため、LINEかWeb予約が確実です。<br>前日までのキャンセルは無料です。</p></div>
-   <div class="cta rv d1"><a class="btn btn-l" href="#">LINEで予約する</a><a class="btn btn-c" href="#">Web予約(空き状況を見る)</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
+   <div class="cta rv d1"><a class="btn btn-l" href="#" data-demo-link>LINEで予約する</a><a class="btn btn-c" href="#" data-demo-link>Web予約(空き状況を見る)</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
   </div>
  </section>
 
@@ -375,7 +375,7 @@ footer .copy{font-size:12px;color:#857b70}
     <div class="rv">
      <dl>
       <dt>サロン名</dt><dd>salon 凪 nagi</dd>
-      <dt>住所</dt><dd>沖縄県中頭郡北谷町(架空)美浜 3-2 2F<br><small style="color:var(--sub)">詳しい場所はご予約時にお伝えします</small></dd>
+      <dt>住所</dt><dd>沖縄県中頭郡北谷町美浜 3-2 2F（架空）<br><small style="color:var(--sub)">詳しい場所はご予約時にお伝えします</small></dd>
       <dt>営業時間</dt><dd>10:00〜20:00(最終受付 18:00)</dd>
       <dt>定休日</dt><dd>日曜日・不定休</dd>
       <dt>駐車場</dt><dd>建物の前に1台(ご予約時にお知らせください)</dd>
@@ -392,7 +392,7 @@ footer .copy{font-size:12px;color:#857b70}
 <footer>
  <a class="logo" href="#top"><b>NAGI</b><small>salon 凪</small></a>
  <nav><a href="#concept">コンセプト</a><a href="#flow">施術の流れ</a><a href="#menu">メニュー</a><a href="#salon">サロン</a><a href="#access">アクセス</a></nav>
- <p class="copy">© salon nagi (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+ <p class="copy">© salon nagi (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話</a><a class="btn btn-c" href="#reserve">予約する</a></div>
@@ -446,5 +446,8 @@ footer .copy{font-size:12px;color:#857b70}
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>

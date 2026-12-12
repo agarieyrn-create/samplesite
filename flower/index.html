@@ -374,7 +374,7 @@ footer .copy{font-size:12px;color:var(--mute)}
     <span class="blob" style="width:180px;height:180px;background:#fff;opacity:.35;right:-40px;top:-50px"></span>
     <h2>花束のご注文・ご相談</h2>
     <p>前日までのご予約で、ご希望の時間にお渡しできます。当日でも、お店にある花でお作りします。</p>
-    <div class="cta"><a class="btn btn-w" href="tel:0980000000">電話 098-000-0000</a><a class="btn btn-l" href="#">LINEで注文する</a></div>
+    <div class="cta"><a class="btn btn-w" href="tel:0980000000">電話 098-000-0000</a><a class="btn btn-l" href="#" data-demo-link>LINEで注文する</a></div>
    </div>
   </div>
  </section>
@@ -387,7 +387,7 @@ footer .copy{font-size:12px;color:var(--mute)}
     <div class="rv"><div class="ph"><img src="images/exterior.jpg" data-u="1487070183336-b863922373d4" data-w="1000" alt="店先に並ぶ花" loading="lazy"></div><div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E5%AE%9C%E9%87%8E%E6%B9%BE%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div></div>
     <dl class="rv d1">
      <dt>店名</dt><dd>ことりフラワー</dd>
-     <dt>住所</dt><dd>沖縄県宜野湾市(架空)ことり通り 7-1</dd>
+     <dt>住所</dt><dd>沖縄県宜野湾市ことり通り 7-1（架空）</dd>
      <dt>営業時間</dt><dd>10:00〜19:00</dd>
      <dt>定休日</dt><dd>毎週水曜日(母の日の前の週は無休)</dd>
      <dt>電話</dt><dd><a href="tel:0980000000">098-000-0000</a></dd>
@@ -402,7 +402,7 @@ footer .copy{font-size:12px;color:var(--mute)}
 <footer>
  <a class="logo" href="#top" style="justify-content:center"><span><b>ことりフラワー</b><small>kotori flowers</small></span></a>
  <nav><a href="#story">花束ができるまで</a><a href="#scene">シーンで選ぶ</a><a href="#subscription">定期便</a><a href="#lesson">レッスン</a><a href="#access">アクセス</a></nav>
- <p class="copy">© kotori flowers (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+ <p class="copy">© kotori flowers (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-w" href="tel:0980000000">電話する</a><a class="btn btn-r" href="#order">注文する</a></div>
@@ -462,5 +462,8 @@ footer .copy{font-size:12px;color:var(--mute)}
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>

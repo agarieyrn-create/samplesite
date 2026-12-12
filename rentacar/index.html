@@ -377,7 +377,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
     <p>旅行の日程と人数を教えてください。合う車をこちらからご提案します。</p>
     <a class="tel" href="tel:0980000000">098-000-0000</a>
     <small>受付 8:00〜20:00(年中無休)</small>
-    <div class="cta"><a class="btn btn-l" href="#">LINEで予約・相談</a><a class="btn btn-c" href="#">予約フォーム</a></div>
+    <div class="cta"><a class="btn btn-l" href="#" data-demo-link>LINEで予約・相談</a><a class="btn btn-c" href="#" data-demo-link>予約フォーム</a></div>
    </div>
   </div>
  </section>
@@ -391,7 +391,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
     <div class="rv d1">
      <dl>
       <dt>店名</dt><dd>ゆいまーるレンタカー</dd>
-      <dt>住所</dt><dd>沖縄県豊見城市(架空)ゆいまーる 3-4-5</dd>
+      <dt>住所</dt><dd>沖縄県豊見城市ゆいまーる 3-4-5（架空）</dd>
       <dt>営業時間</dt><dd>8:00〜20:00(年中無休)</dd>
       <dt>送迎</dt><dd>那覇空港 到着ロビーから送迎車で約10分</dd>
       <dt>台数</dt><dd>18台(軽自動車〜大型ワゴン)</dd>
@@ -411,7 +411,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
    <a class="logo" href="#top" style="color:#fff"><span><b>ゆいまーるレンタカー</b><small>YUIMAARU RENT-A-CAR</small></span></a>
    <nav><a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">ドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
   </div>
-  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。仮の写真はUnsplashより。</span></div>
+  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</span></div>
  </div>
 </footer>
 
@@ -476,5 +476,8 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>

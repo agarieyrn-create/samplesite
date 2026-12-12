@@ -349,7 +349,7 @@ footer .copy{font-size:12px;color:#7f8275}
  <section class="sec contact" id="contact" data-bg="#46613f">
   <div class="wrap">
    <div class="ttl c rv"><span class="en">Contact</span><h2>まずは、話を聞かせてください。</h2><p>相談・お見積りは無料です。しつこい営業の電話はしません。</p></div>
-   <div class="cta rv d1"><a class="btn btn-w" href="#">見学会を予約する</a><a class="btn btn-l" href="#">LINEで相談</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
+   <div class="cta rv d1"><a class="btn btn-w" href="#" data-demo-link>見学会を予約する</a><a class="btn btn-l" href="#" data-demo-link>LINEで相談</a><a class="btn btn-o" href="tel:0980000000">電話 098-000-0000</a></div>
    <div class="ev rv d2"><b>EVENT</b><span>1月の完成見学会:南城市佐敷の平屋(1組ずつのご案内・要予約)</span><b>OFFICE</b><span>事務所には、木の模型と床材のサンプルを置いています。ふらっと見に来ても大丈夫です。</span></div>
   </div>
  </section>
@@ -361,7 +361,7 @@ footer .copy{font-size:12px;color:#7f8275}
    <div class="company">
     <dl class="rv">
      <dt>会社名</dt><dd>有限会社なんじょう工務店</dd>
-     <dt>所在地</dt><dd>沖縄県南城市(架空)佐敷 5-8</dd>
+     <dt>所在地</dt><dd>沖縄県南城市佐敷 5-8（架空）</dd>
      <dt>創業</dt><dd>1985年</dd>
      <dt>代表</dt><dd>大城 ただし</dd>
      <dt>営業時間</dt><dd>8:30〜17:30(日曜・祝日休み)</dd>
@@ -377,7 +377,7 @@ footer .copy{font-size:12px;color:#7f8275}
 <footer>
  <a class="logo" href="#top"><span><b>なんじょう工務店</b><small>Nanjo Komuten</small></span></a>
  <nav><a href="#values">考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#company">会社案内</a></nav>
- <p class="copy">© Nanjo Komuten (sample)　このサイトは制作サンプルです。会社名・人物・住所・価格・許可番号は架空です。仮の写真はUnsplashより。</p>
+ <p class="copy">© Nanjo Komuten (sample)　このサイトは制作サンプルです。会社名・人物・住所・価格・許可番号は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話</a><a class="btn btn-g" href="#contact">相談する</a></div>
@@ -455,5 +455,8 @@ footer .copy{font-size:12px;color:#7f8275}
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>

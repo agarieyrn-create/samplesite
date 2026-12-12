@@ -300,10 +300,10 @@ footer .copy{font-size:12px;color:#7d949a}
   <div class="wrap">
    <div class="ttl rv"><span class="en">Around</span><h2>宿のまわりの楽しみ</h2></div>
    <div class="around">
-    <a class="spot rv" href="#"><img src="images/spot-1.jpg" data-u="1664888883235-dd2b4055ae26" data-w="600" alt="" loading="lazy"><div><b>目の前の浜</b><small>徒歩5分</small></div></a>
-    <a class="spot rv d1" href="#"><img src="images/spot-2.jpg" data-u="1754228781615-cc3d79670b0e" data-w="600" alt="" loading="lazy"><div><b>SUP体験</b><small>車で5分・宿で予約できます</small></div></a>
-    <a class="spot rv d2" href="#"><img src="images/spot-3.jpg" data-u="1610971250019-f677bc1300be" data-w="600" alt="" loading="lazy"><div><b>森の散歩道</b><small>車で20分</small></div></a>
-    <a class="spot rv d3" href="#"><img src="images/spot-4.jpg" data-u="1722534644255-aed1836da990" data-w="600" alt="" loading="lazy"><div><b>星空観察</b><small>宿の庭で</small></div></a>
+    <div class="spot rv"><img src="images/spot-1.jpg" data-u="1664888883235-dd2b4055ae26" data-w="600" alt="" loading="lazy"><div><b>目の前の浜</b><small>徒歩5分</small></div></div>
+    <div class="spot rv d1"><img src="images/spot-2.jpg" data-u="1754228781615-cc3d79670b0e" data-w="600" alt="" loading="lazy"><div><b>SUP体験</b><small>車で5分・宿で予約できます</small></div></div>
+    <div class="spot rv d2"><img src="images/spot-3.jpg" data-u="1610971250019-f677bc1300be" data-w="600" alt="" loading="lazy"><div><b>森の散歩道</b><small>車で20分</small></div></div>
+    <div class="spot rv d3"><img src="images/spot-4.jpg" data-u="1722534644255-aed1836da990" data-w="600" alt="" loading="lazy"><div><b>星空観察</b><small>宿の庭で</small></div></div>
    </div>
   </div>
  </section>
@@ -311,7 +311,7 @@ footer .copy{font-size:12px;color:#7d949a}
  <section class="sec book" id="book" data-bg="#f2f7f6">
   <div class="wrap">
    <div class="ttl c rv"><span class="en">Reservation</span><h2>ご予約・空室確認</h2><p>予約サイトよりも、こちらからのご予約がいちばんお得です。</p></div>
-   <div class="cta rv d1"><a class="btn btn-c" href="#">空室カレンダーを見る</a><a class="btn btn-l" href="#">LINEで問い合わせ</a><a class="btn btn-w" href="tel:0980000000">電話 0980-00-0000</a></div>
+   <div class="cta rv d1"><a class="btn btn-c" href="#" data-demo-link>空室カレンダーを見る</a><a class="btn btn-l" href="#" data-demo-link>LINEで問い合わせ</a><a class="btn btn-w" href="tel:0980000000">電話 0980-00-0000</a></div>
    <p class="note rv d2">チェックイン 15:00〜20:00 / チェックアウト 10:00　キャンセルは3日前まで無料です。</p>
   </div>
  </section>
@@ -322,7 +322,7 @@ footer .copy{font-size:12px;color:#7d949a}
    <div class="access">
     <dl class="rv">
      <dt>宿名</dt><dd>海辺の宿 ゆくい</dd>
-     <dt>住所</dt><dd>沖縄県国頭郡本部町(架空)備瀬 2-14</dd>
+     <dt>住所</dt><dd>沖縄県国頭郡本部町備瀬 2-14（架空）</dd>
      <dt>車で</dt><dd>那覇空港から約1時間40分(高速道路利用)</dd>
      <dt>バスで</dt><dd>やんばる急行バス「記念公園前」から徒歩15分(送迎あり)</dd>
      <dt>駐車場</dt><dd>3台・無料</dd>
@@ -337,7 +337,7 @@ footer .copy{font-size:12px;color:#7d949a}
 <footer>
  <a class="logo" href="#top"><span><b>海辺の宿 ゆくい</b><small>Guesthouse Yukui</small></span></a>
  <nav><a href="#about">宿について</a><a href="#day">島での一日</a><a href="#rooms">お部屋</a><a href="#food">朝ごはん</a><a href="#access">アクセス</a></nav>
- <p class="copy">© Guesthouse Yukui (sample)　このサイトは制作サンプルです。宿名・人物・住所・価格は架空です。仮の写真はUnsplashより。</p>
+ <p class="copy">© Guesthouse Yukui (sample)　このサイトは制作サンプルです。宿名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-w" href="tel:0980000000" style="border:1px solid var(--line)">電話</a><a class="btn btn-c" href="#book">空室を見る</a></div>
@@ -399,5 +399,8 @@ footer .copy{font-size:12px;color:#7d949a}
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
+<style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
+<script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
+document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
 </body>
 </html>
