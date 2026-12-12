@@ -2678,6 +2678,7 @@
         _changeSelectedTime: '',
         _changeSelectedDate: '',
         _historyReservations: [],
+        _homeReservations: [],
 
         // --- Init ---
         init() {
@@ -3106,9 +3107,10 @@
             if (!container) return;
 
             const today = new Date().toISOString().slice(0, 10);
+            this._homeReservations = reservations || [];
             const upcoming = reservations.filter(r =>
                 (r.status === 'CONFIRMED' || r.status === 'REQUESTED') && r.dateISO && r.dateISO >= today
-            ).slice(0, 4);
+            ).sort((a, b) => (a.dateISO + ' ' + (a.time || '')).localeCompare(b.dateISO + ' ' + (b.time || ''))).slice(0, 4);
 
             if (upcoming.length === 0) {
                 container.innerHTML = '<div class="no-appt-cta"><span class="no-appt-cta-icon">✂️</span><div class="no-appt-cta-text">現在ご予約はありません<br>ペットをタップして新しい予約をとりましょう</div></div>';
@@ -3419,7 +3421,8 @@
         // =====================================================
 
         showChangeReservation(reservationId) {
-            const r = this._historyReservations.find(x => x.id === reservationId);
+            const r = this._historyReservations.find(x => x.id === reservationId)
+                || (this._homeReservations || []).find(x => x.id === reservationId);
             this._changeReservationId = reservationId;
             this._changeSelectedSlot = null;
             this._changeSelectedTime = '';
