@@ -1697,7 +1697,6 @@
     .calendar-day .cal-mark { font-size: .78rem; line-height: 1; min-height: .78rem; font-weight: 700; }
     .calendar-day.has-slots::after, .calendar-day.full::after { display: none; }
 
-    .calendar-day.sat { color: var(--primary); }
     .calendar-day.past, .calendar-day.past.sun, .calendar-day.past.sat { color: var(--text-light); background: transparent; }
     .calendar-day.no-slots { color: var(--text-light); }
     .calendar-day.no-slots .cal-mark::before { content: '－'; font-weight: 400; }
@@ -1714,8 +1713,15 @@
     .calendar-day.full .cal-mark { color: var(--danger); }
 
     .calendar-day.today::before { inset: -1px; border-radius: 10px; opacity: .55; }
-    .calendar-day.selected, .calendar-day.selected.sun, .calendar-day.selected.sat { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .calendar-day.selected .cal-mark { color: #fff; }
+    .calendar-day.selected, .calendar-day.selected.sun, .calendar-day.selected.sat,
+    .calendar-day.has-slots.selected, .calendar-day.has-slots.selected:hover {
+        background: var(--primary); border-color: var(--primary); color: #fff;
+        box-shadow: 0 4px 14px rgba(191, 138, 91, .42);
+    }
+    .calendar-day.has-slots.selected .cal-mark, .calendar-day.has-slots.limited.selected .cal-mark { color: #fff; }
+    .calendar-dow.sat, .calendar-day.sat { color: #3B7DD8; }
+    .calendar-day.no-slots.sat, .calendar-day.full.sat { color: var(--text-light); }
+    .calendar-day.today .cal-num { text-decoration: underline; text-underline-offset: 3px; }
 
     .calendar-legend {
         display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
