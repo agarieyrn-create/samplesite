@@ -552,7 +552,8 @@
         .admin-cal-legend .legend-note { margin-left: 0; width: 100%; }
         .admin-cal-cell { min-height: 66px; padding: 4px 2px 6px; text-align: center; }
         .admin-cal-day { justify-content: center; font-size: .95rem; margin-bottom: 4px; }
-        .admin-cal-todaytag { position: absolute; top: 2px; right: 2px; font-size: .56rem; padding: 1px 4px; }
+        .admin-cal-day { flex-direction: column; align-items: center; gap: 1px; }
+        .admin-cal-todaytag { position: static; font-size: .56rem; padding: 0 4px; line-height: 1.5; }
         .admin-cal-slots { display: none; }
         .admin-cal-noslot { font-size: .62rem; }
         .admin-cal-sum { display: block; margin: 0 auto; font-size: .7rem; font-weight: 700; border-radius: 6px; padding: 3px 0; width: 92%; border: 1.5px solid transparent; }
@@ -566,6 +567,8 @@
     /* ===== 落ち着いた見た目 ===== */
     :root { --radius: 8px; }
     .dash-card, .admin-calendar, .pending-card { box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    .admin-tab.active { background: #2C3E50; }
+    .admin-tabs { box-shadow: none; border: 1px solid #e3e6ea; }
     /* ===== スマホでヘッダーと集計を詰める ===== */
     .admin-btn { white-space: nowrap; }
     @media (max-width: 640px) {
