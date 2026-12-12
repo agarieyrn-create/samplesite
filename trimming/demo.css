@@ -43,6 +43,8 @@
 .demo-bar-link[aria-current="page"] { background: #fff; color: #1f2937; border-color: #fff; font-weight: 700; }
 .demo-bar-reset { border-style: dashed; }
 body.has-demo-bar { padding-top: var(--demo-bar-h, 40px); }
+/* 横はみ出しを隠す設定が「固定ヘッダー」の基準をずらして、上に空白ができていたので直す */
+body.has-demo-bar .app-container { overflow-x: clip; }
 body.has-demo-bar .app-header,
 body.has-demo-bar .admin-header { top: var(--demo-bar-h, 40px); }
 body.has-demo-bar .admin-toast { top: calc(var(--demo-bar-h, 40px) + 72px); }
