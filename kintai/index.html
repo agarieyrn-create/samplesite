@@ -1337,6 +1337,18 @@ a {
   border-radius: 8px;
   user-select: all;
 }
+
+/* スマホ幅では表を1行ずつ横にスクロールさせ、日付や時刻が1文字ずつ折り返されないようにする */
+@media (max-width: 768px) {
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table td {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+}
 </style>
 
   <link rel="stylesheet" href="demo.css?v=cb3af9e148">
