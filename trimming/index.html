@@ -1694,7 +1694,7 @@
     .cal2-year { display: block; font-size: .82rem; font-weight: 700; color: var(--text-secondary); letter-spacing: .05em; }
     .cal2-month { font-size: 2.1rem; font-weight: 800; letter-spacing: .02em; }
     .cal2-month small { font-size: 1.1rem; margin-left: 2px; }
-    .cal2-nav { min-width: 76px; height: 44px; padding: 0 12px; border-radius: 22px; border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark); font-family: var(--font); font-size: .92rem; font-weight: 700; cursor: pointer; }
+    .cal2-nav { min-width: 76px; height: 44px; padding: 0 12px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; color: var(--primary-dark); font-family: var(--font); font-size: .92rem; font-weight: 700; cursor: pointer; }
     .cal2-nav:hover { background: var(--bg-input); }
     .cal2-nav:disabled { opacity: .3; cursor: default; background: #fff; }
     .cal2-hint { margin: 12px 0 10px; padding: 9px 12px; border-radius: 12px; background: #EAF5EB; color: #2D6A36; font-size: .9rem; text-align: center; }
@@ -1760,6 +1760,8 @@
     .nav-item.active .nav-icon { transform: none; }
     .pet-avatar { font-size: .95rem; font-weight: 700; color: var(--primary-dark); }
     .success-icon { font-size: 2.2rem; color: var(--success); }
+    .home-greeting::before, .home-greeting::after, .login-hero::before, .login-hero::after { display: none !important; }
+    .home-greeting { padding-bottom: 36px; }
 </style>
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
 </head>
@@ -2477,7 +2479,7 @@
 
     <script src="gas-shim.js?v=b10f9bba6b"></script>
     <script src="server.js?v=7ca23bf3cf"></script>
-    <script src="demo.js?v=41fcb1039c"></script>
+    <script src="demo.js?v=f5ca5fe343"></script>
     <script>
     // =====================================================
     // トリミング予約システム - 顧客画面 カレンダーコンポーネント
@@ -3084,12 +3086,9 @@
             this.setNavActive('nav-home');
             this.showScreen('home-screen');
 
-            const hour = new Date().getHours();
-            const greeting = hour < 11 ? 'おはようございます' : hour < 17 ? 'こんにちは' : 'こんばんは';
             const nameEl = document.getElementById('home-greeting-name');
             if (nameEl) {
-                const name = (this.user && this.user.name) ? this.user.name + ' さん' : 'お客様';
-                nameEl.textContent = greeting + '、' + name;
+                nameEl.textContent = (this.user && this.user.name) ? this.user.name + ' 様' : 'ようこそ';
             }
 
             this.loadPets();

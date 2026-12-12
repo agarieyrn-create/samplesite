@@ -510,7 +510,7 @@
     .admin-cal-header { background: #fff; color: var(--text); padding: 14px 16px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
     .admin-cal-header .admin-cal-nav:first-child { justify-self: start; }
     .admin-cal-header .admin-cal-nav:last-child { justify-self: end; }
-    .admin-cal-nav { width: auto; min-width: 78px; height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid #c9d6e6; background: #fff; color: var(--primary-dark); font-family: var(--font); font-size: .92rem; font-weight: 700; cursor: pointer; }
+    .admin-cal-nav { width: auto; min-width: 78px; height: 44px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #c9d6e6; background: #fff; color: var(--primary-dark); font-family: var(--font); font-size: .92rem; font-weight: 700; cursor: pointer; }
     .admin-cal-nav:hover { background: #eef4fb; }
     .admin-cal-titlebox { text-align: center; line-height: 1.05; }
     .admin-cal-year { display: block; font-size: .82rem; font-weight: 700; color: var(--text-secondary); }
@@ -566,7 +566,20 @@
     /* ===== 落ち着いた見た目 ===== */
     :root { --radius: 8px; }
     .dash-card, .admin-calendar, .pending-card { box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+    /* ===== スマホでヘッダーと集計を詰める ===== */
+    .admin-btn { white-space: nowrap; }
+    @media (max-width: 640px) {
+        .admin-header { flex-wrap: wrap; gap: 8px; padding: 12px 16px; position: static; }
+        .admin-header h1 { font-size: 1rem; width: 100%; }
+        .admin-header-actions { width: 100%; }
+        .admin-header-actions .admin-btn { flex: 1; min-height: 40px; padding: 8px 6px; }
+        .dashboard-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 16px; }
+        .dash-card { padding: 10px 8px; text-align: center; }
+        .dash-card-title { font-size: .72rem; margin-bottom: 2px; }
+        .dash-card-value { font-size: 1.5rem; }
+    }
 </style>
+
     <link rel="stylesheet" href="demo.css?v=66b485a2f8">
 </head>
 
@@ -734,7 +747,7 @@
 
     <script src="gas-shim.js?v=b10f9bba6b"></script>
     <script src="server.js?v=7ca23bf3cf"></script>
-    <script src="demo.js?v=41fcb1039c"></script>
+    <script src="demo.js?v=f5ca5fe343"></script>
     <script>
     // =====================================================
     // トリミング予約システム - 管理画面ロジック
