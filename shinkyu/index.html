@@ -30,6 +30,22 @@
     .intro { margin:0 0 20px; padding:16px; border:1px solid #e2dbc9; border-radius:12px; background:#faf7ef; font-size:13px; line-height:1.8; }
     .intro p { margin:0 0 10px; }
     .intro ul { margin:8px 0 10px; padding-left:20px; }
+    .intro a { color:var(--sage); font-weight:700; }
+    .date-strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-top:8px; }
+    .ds-month { grid-column:1/-1; font-weight:800; font-size:15px; margin:6px 0 2px; }
+    .ds-day { display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 0 6px; border:1px solid #d9d2bf; border-radius:8px; background:#fff; color:var(--ink); font:inherit; line-height:1.25; cursor:pointer; }
+    .ds-day .ds-wd { font-size:11px; color:var(--muted); }
+    .ds-day b { font-size:17px; }
+    .ds-day .ds-mark { font-size:12px; color:var(--sage); min-height:15px; }
+    .ds-day.sun .ds-wd { color:#c0392b; } .ds-day.sat .ds-wd { color:#2c6fb7; }
+    .ds-day:disabled { background:#eee8dc; color:#9b9b9b; cursor:not-allowed; }
+    .ds-day:disabled .ds-mark { color:#9b9b9b; }
+    .ds-day.selected { background:var(--line); border-color:var(--line); color:#fff; }
+    .ds-day.selected .ds-wd, .ds-day.selected .ds-mark { color:#fff; }
+    .ds-legend { grid-column:1/-1; font-size:12px; color:var(--muted); margin-top:4px; }
+    .date-other { margin-top:10px; font-size:13px; }
+    .date-other summary { cursor:pointer; color:var(--sage); font-weight:700; }
+    .date-other input { margin-top:8px; }
     .intro li { margin:3px 0; }
     .signature { margin-top:10px; font-weight:800; }
     .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 24px; padding:0; list-style:none; text-align:center; font-size:11px; color:#87918a; }
@@ -144,7 +160,9 @@
       <section class="step" data-step="2">
         <h2 data-i18n="dateTitle">希望日時を選択</h2>
         <label class="label" data-i18n="dateLabel">日付</label>
-        <input type="date" id="date" onchange="loadSlots()">
+        <div class="date-strip" id="dateStrip" aria-label="日付を選ぶ"></div>
+        <details class="date-other"><summary id="dateOtherLabel">2週間より先の日付を選ぶ</summary>
+        <input type="date" id="date" onchange="clearStripSelection(); loadSlots()"></details>
         <label class="label" data-i18n="timeLabel">時間</label>
         <div class="slots" id="slots"></div>
         <div class="row">
@@ -368,12 +386,13 @@
       document.getElementById('slots').textContent = state.date ? document.getElementById('slots').textContent : t('slotEmpty');
       document.getElementById('lineStatus').textContent = t('status');
       renderMenus();
+      if (document.querySelector('.step[data-step="2"].active')) renderDateStrip();
     }
     function renderMenus() {
       menuList.innerHTML = state.app.menus.map((m, i) => `
         <label class="menu">
           <input type="radio" name="menu" value="${m.id}" ${i === 0 ? 'checked' : ''}>
-          <span class="menu-body"><span><strong>${menuName(m)}</strong><span class="meta">${m.duration} min</span></span><span class="price">¥${m.price.toLocaleString()}</span></span>
+          <span class="menu-body"><span><strong>${menuName(m)}</strong><span class="meta">${state.lang === 'en' ? m.duration + ' min' : m.duration + '分'}</span></span><span class="price">¥${m.price.toLocaleString()}</span></span>
         </label>`).join('');
     }
     function menuName(menu) {
@@ -387,9 +406,51 @@
       if (step === 2 && !selectedMenu()) return alert(t('selectMenuAlert'));
       if (step === 3 && (!state.date || !state.time)) return alert(t('selectDateAlert'));
       document.querySelectorAll('.step').forEach((el) => el.classList.toggle('active', Number(el.dataset.step) === step));
+      if (step === 2) renderDateStrip();
       document.querySelectorAll('#steps li').forEach((el, i) => el.classList.toggle('active', i < step));
       document.getElementById('app').scrollIntoView({ block: 'start' });
       scrollTo(0, 0);
+    }
+    function isoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function renderDateStrip() {
+      const box = document.getElementById('dateStrip');
+      const menu = selectedMenu();
+      if (!box || !menu) return;
+      const en = state.lang === 'en';
+      document.getElementById('dateOtherLabel').textContent = en ? 'Pick a date further ahead' : '2週間より先の日付を選ぶ';
+      const wd = en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['日', '月', '火', '水', '木', '金', '土'];
+      const base = new Date(); base.setHours(0, 0, 0, 0);
+      let html = ''; let month = -1;
+      for (let i = 1; i <= 14; i += 1) {
+        const d = new Date(base); d.setDate(base.getDate() + i);
+        if (d.getMonth() !== month) {
+          month = d.getMonth();
+          html += `<div class="ds-month">${en ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : `${d.getFullYear()}年${d.getMonth() + 1}月`}</div>`;
+          if (i === 1) for (let k = 0; k < d.getDay(); k += 1) html += '<span></span>';
+        }
+        if (i > 1 && d.getDate() === 1) for (let k = 0; k < d.getDay(); k += 1) html += '<span></span>';
+        const id = isoDate(d);
+        html += `<button type="button" class="ds-day${d.getDay() === 0 ? ' sun' : ''}${d.getDay() === 6 ? ' sat' : ''}${state.date === id ? ' selected' : ''}" data-date="${id}" onclick="pickStripDate(this)" aria-label="${en ? d.toDateString() : `${d.getMonth() + 1}月${d.getDate()}日(${wd[d.getDay()]})`}"><span class="ds-wd">${wd[d.getDay()]}</span><b>${d.getDate()}</b><span class="ds-mark">…</span></button>`;
+      }
+      html += `<div class="ds-legend">${en ? '○ available / × full or closed' : '○ 空きあり / × 満席・休み'}</div>`;
+      box.innerHTML = html;
+      box.querySelectorAll('.ds-day').forEach((btn) => {
+        reservationApi('getSlots', { menuId: menu.id, date: btn.dataset.date, storeId: state.app.storeId }, (res) => {
+          const open = res && res.ok && res.slots.some((x) => x.available);
+          btn.querySelector('.ds-mark').textContent = open ? '○' : '×';
+          if (!open) btn.disabled = true;
+        });
+      });
+    }
+    function pickStripDate(btn) {
+      document.querySelectorAll('.ds-day').forEach((el) => el.classList.toggle('selected', el === btn));
+      document.getElementById('date').value = btn.dataset.date;
+      loadSlots();
+    }
+    function clearStripSelection() {
+      document.querySelectorAll('.ds-day').forEach((el) => el.classList.remove('selected'));
     }
     function loadSlots() {
       state.date = document.getElementById('date').value;
