@@ -824,11 +824,11 @@
                         this.renderCalendar();
                         if (typeof callback === 'function') callback();
                     } else {
-                        container.innerHTML = '<div style="padding:40px; text-align:center; color:#c0392b;">カレンダーを読み込めませんでした。ページを開き直してください。</div>';
+                        container.innerHTML = '<div style="grid-column:1/-1; padding:40px; text-align:center; color:#c0392b;">カレンダーを読み込めませんでした。ページを開き直してください。</div>';
                     }
                 })
                 .withFailureHandler(() => {
-                    container.innerHTML = '<div style="padding:40px; text-align:center; color:#c0392b;">カレンダーを読み込めませんでした。ページを開き直してください。</div>';
+                    container.innerHTML = '<div style="grid-column:1/-1; padding:40px; text-align:center; color:#c0392b;">カレンダーを読み込めませんでした。ページを開き直してください。</div>';
                 })
                 .getAdminCalendarData(this.calYear, this.calMonth);
         },
