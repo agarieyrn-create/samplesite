@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="ja" data-demo-page="admin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>はり・きゅう整体 ことのは | 管理画面（デモ）</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="予約システムのデモの管理画面です。予約の承認、手動予約、予約ブロック、受付設定を試せます。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css?v=42d2f69f65">
+  <base target="_top">
+  <style>
+    :root { --sage:#476841; --line:#06c755; --ink:#24302a; --muted:#66736b; --sand:#eee4d2; --bg:#f7f4ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Segoe UI",sans-serif; }
+    header { background:var(--sage); color:#fff; padding:24px 32px; display:flex; justify-content:space-between; align-items:center; }
+    h1 { margin:0; font-size:24px; }
+    main { max-width:1180px; margin:0 auto; padding:28px; }
+    .login { max-width:420px; margin:80px auto; background:#fff; border:1px solid #e4dccb; border-radius:12px; padding:28px; }
+    .grid { display:grid; grid-template-columns:360px 1fr; gap:24px; align-items:start; }
+    .card { background:#fff; border:1px solid #e4dccb; border-radius:12px; padding:22px; box-shadow:0 8px 24px rgba(40,35,25,.05); }
+    h2 { margin:0 0 16px; font-size:22px; }
+    label { display:block; margin:13px 0 7px; font-size:13px; font-weight:800; }
+    input, textarea { width:100%; padding:12px 13px; border:1px solid #d9d2bf; border-radius:9px; font:inherit; }
+    input[type="checkbox"] { width:auto; padding:0; }
+    .settings-group { margin-top:18px; padding:12px 14px; border:1px solid #e4dccb; border-radius:8px; }
+    .settings-group label { margin:10px 0; font-weight:700; }
+    textarea { min-height:76px; resize:vertical; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button, a.button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:10px 15px; border:0; border-radius:9px; background:var(--sage); color:#fff; font-weight:900; text-decoration:none; cursor:pointer; }
+    .secondary { background:#fff; color:var(--sage); border:1px solid #bac8b6; }
+    .danger { background:#b42318; }
+    .hidden { display:none; }
+    .tabs { display:flex; gap:8px; margin:0 0 18px; }
+    .tab { background:#fff; color:#59645d; border:1px solid #e4dccb; }
+    .tab.active { background:var(--sage); color:#fff; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:11px 10px; border-bottom:1px solid #eee7da; text-align:left; vertical-align:top; }
+    th { background:#f2f7ef; font-weight:900; }
+    .muted { color:var(--muted); font-size:12px; }
+    .badge { display:inline-flex; padding:4px 8px; border-radius:999px; background:#eee4d2; font-weight:800; font-size:12px; }
+    .message { margin:14px 0; padding:12px; border-radius:9px; background:#f1fff6; color:#11843f; }
+    .err { background:#fff1f1; color:#b42318; }
+    .dashboard-summary { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin:0 0 18px; }
+    .summary-card { padding:16px; border-radius:12px; background:#fff; border:1px solid #e4dccb; }
+    .summary-card strong { display:block; margin-top:6px; font-size:26px; }
+    .summary-card small { color:var(--muted); font-weight:800; }
+    .priority { margin:0 0 18px; padding:14px 16px; border:1px solid #f0b8a9; border-radius:10px; background:#fff1e8; color:#9b2c1f; font-weight:900; cursor:pointer; }
+    .attention { margin-top:5px; color:#b42318; font-weight:900; line-height:1.45; }
+    .attention small { color:#8b4a40; font-weight:700; }
+    .today-panel { margin:0 0 20px; border:2px solid #476841; border-radius:14px; background:#fff; overflow:hidden; }
+    .today-panel-header { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:16px 18px; background:#eef7eb; border-bottom:1px solid #d5e6ce; }
+    .today-panel-header h2 { margin:0; font-size:20px; }
+    .today-panel-header strong { color:#476841; font-size:18px; }
+    .today-list { display:grid; gap:10px; padding:14px 18px 18px; }
+    .today-booking { display:grid; grid-template-columns:minmax(150px, 1fr) 1.5fr auto; gap:14px; align-items:center; padding:14px; border:1px solid #e4dccb; border-radius:10px; background:#fff; }
+    .today-booking.last-minute { border:2px solid #e08a63; background:#fff7f1; }
+    .today-time { font-size:18px; font-weight:900; }
+    .today-name { font-weight:900; }
+    .today-actions { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+    .today-actions button { min-height:36px; padding:7px 11px; font-size:12px; }
+    .reservation-view-switch { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+    .view-switch { background:#fff; color:var(--sage); border:1px solid #bac8b6; }
+    .view-switch.active { background:var(--sage); color:#fff; }
+    .status-legend { display:flex; flex-wrap:wrap; gap:8px 14px; margin:0 0 16px; padding:10px 12px; border-radius:8px; background:#f7f4ed; color:var(--muted); font-size:12px; }
+    .legend-item { display:inline-flex; align-items:center; gap:5px; }
+    .legend-dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+    .legend-dot.pending { background:#e7b85c; }
+    .legend-dot.confirmed { background:#41a85f; }
+    .legend-dot.cancelled { background:#9aa39d; }
+    .legend-dot.last-minute { background:#d85c37; }
+    .reservation-table-wrap { overflow-x:auto; }
+    .reservation-table tr.last-minute-row { background:#fff6ef; box-shadow:inset 4px 0 #d85c37; }
+    .reservation-table tr.cancelled-row { background:#f5f5f3; color:#69736c; }
+    .reservation-table td:first-child { font-weight:800; }
+    .status-badge { display:inline-flex; align-items:center; gap:5px; padding:5px 9px; border-radius:999px; font-weight:900; font-size:12px; white-space:nowrap; }
+    .status-badge.pending { background:#fff0c9; color:#805c13; }
+    .status-badge.confirmed { background:#dff5e4; color:#16713a; }
+    .status-badge.done { background:#e4edf7; color:#315d84; }
+    .status-badge.cancelled { background:#e4e6e4; color:#69736c; }
+    .status-badge.last-minute { background:#d85c37; color:#fff; }
+    .sort-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:-4px 0 16px; }
+    .sort-row label { margin:0; }
+    .sort-row select { min-height:38px; padding:7px 10px; border:1px solid #d9d2bf; border-radius:8px; font:inherit; }
+    .calendar-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+    .calendar-toolbar h3 { margin:0; font-size:20px; }
+    .calendar-toolbar button { min-width:42px; padding:8px 12px; }
+    .calendar-weekdays, .calendar-grid { display:grid; grid-template-columns:repeat(7, 1fr); gap:5px; }
+    .calendar-weekdays { margin-bottom:5px; color:var(--muted); font-size:12px; font-weight:900; text-align:center; }
+    .calendar-day { min-height:70px; padding:8px 6px; background:#fff; color:var(--ink); border:1px solid #e4dccb; border-radius:8px; align-items:flex-start; justify-content:space-between; flex-direction:column; text-align:left; }
+    .calendar-day.empty { background:transparent; border-color:transparent; cursor:default; }
+    .calendar-day.today { border:2px solid var(--sage); }
+    .calendar-day.selected { background:#eef7eb; border-color:var(--sage); }
+    .calendar-day.has-bookings { background:#fff8e8; }
+    .calendar-day .day-number { font-weight:900; }
+    .calendar-day .day-count { color:#9b2c1f; font-size:11px; font-weight:900; }
+    .calendar-selection { margin-top:18px; padding-top:16px; border-top:1px solid #e4dccb; }
+    .calendar-selection h3 { margin:0 0 12px; font-size:18px; }
+    .filter-row { display:flex; align-items:center; gap:10px; margin:-4px 0 16px; }
+    .filter-row label { margin:0; }
+    .filter-row select { min-height:38px; padding:7px 10px; border:1px solid #d9d2bf; border-radius:8px; font:inherit; }
+    .detail { margin-top:18px; background:#f7f4ed; border:1px solid #e4dccb; }
+    .detail h3 { margin:0 0 12px; }
+    .detail-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .section { display:none; }
+    .section.active { display:block; }
+    @media (max-width: 860px) { header { display:block; } .grid { grid-template-columns:1fr; } main { padding:18px; } }
+    @media (max-width: 700px) { .dashboard-summary { grid-template-columns:repeat(2, 1fr); } .filter-row { align-items:flex-start; flex-direction:column; } .today-booking { grid-template-columns:1fr; gap:8px; } .today-actions { justify-content:flex-start; } .calendar-day { min-height:58px; padding:6px 4px; } }
+  </style>
+  <!-- デモ版: LINE の SDK は読み込まない -->
+  <style>
+  :focus-visible { outline: 3px solid #1d6fdc; outline-offset: 2px; }
+  .is-loading { cursor: wait; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+
+  <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
+  <script src="gas-shim.js?v=787e20d9fa"></script>
+  <script src="server.js?v=5ed9688a2b"></script>
+  <script src="demo.js?v=e46a45a3d6"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="muted" style="color:#d8e8d4">管理画面</div>
+      <h1>はり・きゅう整体 ことのは 予約管理</h1>
+    </div>
+    <a class="button secondary" href="index.html?page=booking&amp;store=default" target="_blank">予約画面を開く</a>
+  </header>
+
+  <main>
+    <section class="login" id="login">
+      <h2>ログイン</h2>
+      <label>管理PIN</label>
+      <input type="password" id="pin" placeholder="管理PIN">
+      <button style="width:100%; margin-top:16px" onclick="login()">管理画面を開く</button>
+      <button class="secondary" style="width:100%; margin-top:10px" onclick="setupPin()">初回だけ管理PINを設定</button>
+      <p class="muted">初回公開後、最初に6文字以上の管理PINを設定してください。</p>
+      <div id="loginMsg"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div id="priorityBanner"></div>
+      <div id="dashboardSummary" class="dashboard-summary"></div>
+      <section class="today-panel" aria-labelledby="todayTitle">
+        <div class="today-panel-header"><h2 id="todayTitle">本日の予約</h2><strong id="todayPanelCount">0件</strong></div>
+        <div id="todayReservations" class="today-list"></div>
+      </section>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('reservations', this)">予約一覧</button>
+        <button class="tab" onclick="showTab('manualBooking', this)">手動予約</button>
+        <button class="tab" onclick="showTab('customers', this)">顧客移行</button>
+        <button class="tab" onclick="showTab('policy', this)">予約設定</button>
+        <button class="tab" onclick="showTab('blocks', this)">予約ブロック</button>
+        <button class="tab" onclick="showTab('lineSettings', this)">LINE設定</button>
+        <button class="tab" onclick="showTab('events', this)">カレンダー予定</button>
+      </div>
+
+      <section class="section active" id="reservations">
+        <div class="card">
+          <h2>予約一覧</h2>
+          <div class="reservation-view-switch" role="group" aria-label="予約表示切替">
+            <button type="button" class="view-switch active" id="viewTodayButton" onclick="setReservationView('today', this)">今日</button>
+            <button type="button" class="view-switch" id="viewListButton" onclick="setReservationView('list', this)">一覧</button>
+            <button type="button" class="view-switch" id="viewCalendarButton" onclick="setReservationView('calendar', this)">カレンダー</button>
+          </div>
+          <div id="reservationTodayView"></div>
+          <div id="reservationListView" class="hidden">
+            <div class="filter-row"><label for="reservationFilter">表示:</label><select id="reservationFilter" onchange="renderReservations()"><option value="all">すべて</option><option value="today">本日の予約</option><option value="lastMinute">直前変更あり</option><option value="cancelled">キャンセル</option></select></div>
+            <div class="sort-row"><label for="reservationSort">並び替え:</label><select id="reservationSort" onchange="renderReservations()"><option value="dateAsc">日時が早い順</option><option value="dateDesc">日時が遅い順</option><option value="nameAsc">氏名順</option><option value="status">状態順</option><option value="lastMinute">直前変更を上位</option></select></div>
+            <div class="status-legend"><span style="font-weight:900">色分け:</span><span class="legend-item"><i class="legend-dot last-minute"></i>直前変更</span><span class="legend-item"><i class="legend-dot pending"></i>未確認</span><span class="legend-item"><i class="legend-dot confirmed"></i>確定</span><span class="legend-item"><i class="legend-dot cancelled"></i>キャンセル</span></div>
+            <div id="reservationTable"></div>
+          </div>
+          <div id="reservationCalendarView" class="hidden">
+            <div class="calendar-toolbar"><button type="button" class="secondary" onclick="moveCalendarMonth(-1)">‹</button><h3 id="calendarMonthTitle"></h3><button type="button" class="secondary" onclick="moveCalendarMonth(1)">›</button></div>
+            <div class="calendar-weekdays"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+            <div id="calendarSelection" class="calendar-selection"></div>
+          </div>
+          <div id="bookingDetail" class="card detail hidden"></div>
+        </div>
+      </section>
+
+      <section class="section" id="manualBooking">
+        <div class="grid">
+          <form class="card" onsubmit="createManualBooking(event)">
+            <h2>管理者による手動予約</h2>
+            <label>メニュー</label>
+            <select id="manualMenu" required></select>
+            <div class="row">
+              <div><label>日付</label><input type="date" id="manualDate" required></div>
+              <div><label>開始時刻</label><input type="time" id="manualStart" step="1800" required></div>
+            </div>
+            <label>お名前</label>
+            <input id="manualName" required>
+            <label>電話番号</label>
+            <input id="manualPhone" required>
+            <label>メールアドレス</label>
+            <input id="manualEmail" type="email" required>
+            <label>メモ</label>
+            <textarea id="manualNotes"></textarea>
+            <button style="width:100%; margin-top:16px">手動予約を登録</button>
+            <div id="manualMsg"></div>
+          </form>
+          <div class="card">
+            <h2>登録時の扱い</h2>
+            <p class="muted">手動予約も通常の空き枠確認、重複防止、顧客登録、履歴記録を通ります。管理者登録として確定し、受付経路はADMINで保存します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="customers">
+        <div class="grid">
+          <form class="card" onsubmit="migrateCustomers(event)">
+            <h2>顧客データ移行</h2>
+            <p class="muted">既存の顧客リストを表計算ソフトからコピーし、下の欄へ貼り付けてください。</p>
+            <label>顧客データ（タブ区切り）</label>
+            <textarea id="customerImport" style="min-height:260px" placeholder="名前\t電話番号\tメール\tLINE userId\t来院回数\t初回来院日\t最終来院日\tメモ"></textarea>
+            <button style="width:100%; margin-top:16px">顧客データを移行する</button>
+            <div id="customerMsg"></div>
+          </form>
+          <div class="card">
+            <h2>貼り付け形式</h2>
+            <p class="muted">1行目は見出しとして省略可能です。電話番号は文字列として保存され、先頭の0も保持されます。</p>
+            <pre style="white-space:pre-wrap; background:#f7f4ed; padding:12px; border-radius:8px; font-size:12px">名前    電話番号    メール    LINE userId    来院回数    初回来院日    最終来院日    メモ</pre>
+            <p class="muted">電話番号またはメールが一致する顧客は重複登録せず、情報を更新します。既存予約も一致する顧客へ紐付けます。</p>
+            <div id="customerSummary"></div>
+            <div id="customerTable" style="margin-top:18px"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="policy">
+        <div class="grid">
+          <form class="card" onsubmit="savePolicy(event)">
+            <h2>予約変更・キャンセル期限</h2>
+            <p class="muted">お客様がマイページから操作できる期限を、予約開始時刻からの時間で設定します。</p>
+            <label>変更受付期限（時間前まで）</label>
+            <input type="number" id="changeHours" min="0" max="168" step="1" required>
+            <label>キャンセル受付期限（時間前まで）</label>
+            <input type="number" id="cancelHours" min="0" max="168" step="1" required>
+            <label>Google OAuth Client ID（任意）</label>
+            <input id="googleClientId" placeholder="Googleログインを使う場合のみ設定">
+            <fieldset class="settings-group">
+              <legend>予約受付・運用</legend>
+              <label><input type="checkbox" id="approvalRequired"> 管理者の承認後に予約を確定する</label>
+              <label><input type="checkbox" id="webBookingEnabled"> Web予約を受け付ける</label>
+              <label><input type="checkbox" id="lineBookingEnabled"> LINE経由の予約を受け付ける</label>
+              <label><input type="checkbox" id="manualBookingEnabled"> 管理者による手動予約を有効にする</label>
+              <label><input type="checkbox" id="allowChange"> お客様の日時変更を許可する</label>
+              <label><input type="checkbox" id="allowCancel"> お客様のキャンセルを許可する</label>
+              <label><input type="checkbox" id="allowSameDayChange"> 当日の日時変更を許可する</label>
+              <label><input type="checkbox" id="reminderEnabled"> 前日リマインドを有効にする</label>
+            </fieldset>
+            <button style="width:100%; margin-top:16px">予約設定を保存</button>
+            <div id="policyMsg"></div>
+          </form>
+          <div class="card">
+            <h2>現在の設定</h2>
+            <p class="muted">初期値は、変更12時間前・キャンセル24時間前です。0時間にすると開始時刻まで操作できます。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="blocks">
+        <div class="grid">
+          <form class="card" onsubmit="createBlock(event)">
+            <h2>予約ブロック登録</h2>
+            <label>日付</label>
+            <input type="date" id="blockDate" required>
+            <div class="row">
+              <div><label>開始</label><input type="time" id="blockStart" value="13:00" step="1800" required></div>
+              <div><label>終了</label><input type="time" id="blockEnd" value="15:00" step="1800" required></div>
+            </div>
+            <label>表示名</label>
+            <input id="blockTitle" value="予約不可" required>
+            <label>管理メモ</label>
+            <textarea id="blockReason" placeholder="外出、往診、院内作業など"></textarea>
+            <button style="width:100%; margin-top:16px">ブロックを追加</button>
+            <div id="blockMsg"></div>
+          </form>
+          <div class="card">
+            <h2>予約ブロック一覧</h2>
+            <p class="muted">登録した時間帯は、LINE予約画面でクリック不可になります。</p>
+            <div id="blockTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="card">
+          <h2>Googleカレンダー予定</h2>
+          <p class="muted">予約・ブロックを含む今後の予定です。</p>
+          <div id="eventTable"></div>
+        </div>
+      </section>
+
+      <section class="section" id="lineSettings">
+        <div class="grid">
+          <form class="card" onsubmit="saveLineSettings(event)">
+            <h2>LINE連携設定</h2>
+            <p class="muted">LIFF IDとChannel access tokenは、LINE Developersで取得して設定します。</p>
+            <label>予約用 LIFF ID</label>
+            <input id="liffId" placeholder="例: 2000000000-AbCdEfGh">
+            <label>Channel access token</label>
+            <input id="channelAccessToken" placeholder="長期Channel access tokenを貼り付け">
+            <label>院側通知先 LINE userId</label>
+            <input id="adminLineUserId" placeholder="通常は公式LINEへの「管理登録」で自動設定">
+            <button style="width:100%; margin-top:16px">LINE設定を保存</button>
+            <div id="lineMsg"></div>
+          </form>
+          <div class="card">
+            <h2>現在の設定状態</h2>
+            <div id="lineStatusBox"></div>
+            <div class="message" style="margin-top:16px">
+              院側通知先を登録するには、通知を受けたいLINEから公式LINEへ「管理登録」と送信してください。
+            </div>
+            <p class="muted">解除したい場合は、同じLINEから公式LINEへ「管理解除」と送信してください。</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+  window.reservationApi = function reservationApi(method, payload, onSuccess, onFailure) {
+    const runner = google.script.run
+      .withSuccessHandler(onSuccess)
+      .withFailureHandler(onFailure || function () {});
+    if (!runner[method]) throw new Error(`未対応の処理です: ${method}`);
+    return runner[method](payload);
+  };
+</script>
+
+  <script>
+    const publicApp = {
+      liffId: '',
+      storeId: 'default'
+    };
+    let adminPin = '';
+    let adminData = null;
+    let adminLineProfile = null;
+    let initializedAdminLiffId = '';
+    let adminLineDebug = {};
+    let reservationView = 'today';
+    let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let calendarSelectedDate = localDate(new Date());
+    function login() {
+      adminPin = document.getElementById('pin').value;
+      setLoginMsg('読み込み中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setLoginMsg(res.error, 'err');
+        adminData = res;
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('dashboard').classList.remove('hidden');
+        renderAll();
+      }).withFailureHandler((err) => setLoginMsg(err.message || String(err), 'err')).getAdminData({ pin: adminPin, storeId: publicApp.storeId });
+    }
+    function setupPin() {
+      const pin = document.getElementById('pin').value;
+      setLoginMsg('設定中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setLoginMsg(res.error, 'err');
+        setLoginMsg('管理PINを設定しました。そのままログインしてください。', '');
+      }).withFailureHandler((err) => setLoginMsg(err.message || String(err), 'err')).setupAdminPin(pin);
+    }
+    function reloadAdmin() {
+      google.script.run.withSuccessHandler((res) => {
+        adminData = res;
+        renderAll();
+      }).getAdminData({ pin: adminPin, storeId: publicApp.storeId });
+    }
+    function showTab(id, button) {
+      document.querySelectorAll('.section').forEach((el) => el.classList.toggle('active', el.id === id));
+      document.querySelectorAll('.tab').forEach((el) => el.classList.remove('active'));
+      button.classList.add('active');
+    }
+    function renderAll() {
+      renderDashboard();
+      renderReservations();
+      renderManualMenu();
+      renderCustomers();
+      renderPolicy();
+      renderBlocks();
+      renderEvents();
+      renderLineSettings();
+    }
+    function renderDashboard() {
+      const dashboard = adminData.dashboard || { todayCount: 0, lastMinuteTodayCount: 0, unacknowledgedTodayCount: 0, cancelledTodayCount: 0 };
+      document.getElementById('dashboardSummary').innerHTML = `
+        <div class="summary-card"><small>今日の予約</small><strong>${dashboard.todayCount}件</strong></div>
+        <div class="summary-card"><small>⚠ 直前変更</small><strong>${dashboard.lastMinuteTodayCount}件</strong></div>
+        <div class="summary-card"><small>未確認</small><strong>${dashboard.unacknowledgedTodayCount}件</strong></div>
+        <div class="summary-card"><small>今日のキャンセル</small><strong>${dashboard.cancelledTodayCount}件</strong></div>`;
+      const banner = document.getElementById('priorityBanner');
+      banner.innerHTML = dashboard.unacknowledgedTodayCount
+        ? `<div class="priority" onclick="focusReservationFilter('lastMinute')">⚠ 直前変更・未確認 ${dashboard.unacknowledgedTodayCount}件</div>`
+        : dashboard.lastMinuteTodayCount
+          ? `<div class="priority" onclick="focusReservationFilter('lastMinute')">⚠ 本日の直前変更 ${dashboard.lastMinuteTodayCount}件</div>`
+          : '';
+      renderTodayReservations();
+    }
+    function renderCustomers() {
+      const count = adminData?.customerSummary?.count || 0;
+      document.getElementById('customerSummary').innerHTML = `<p><strong>現在の顧客登録数:</strong> ${count}件</p>`;
+      const rows = adminData.customers || [];
+      document.getElementById('customerTable').innerHTML = table(
+        ['顧客ID','お名前','電話番号','メール','来院回数','最終来院日','メール確認'],
+        rows.map((r) => [escapeHtml(r.id), escapeHtml(r.name), escapeHtml(r.phone || '-'), escapeHtml(r.email || '-'), r.visitCount, escapeHtml(r.lastVisitDate || '-'), r.emailVerified ? '確認済み' : '未確認'])
+      );
+    }
+    function renderManualMenu() {
+      const select = document.getElementById('manualMenu');
+      if (!select) return;
+      select.innerHTML = (adminData?.app?.menus || []).map((menu) => `<option value="${escapeHtml(menu.id)}">${escapeHtml(menu.name)}（${menu.duration}分）</option>`).join('');
+    }
+    function renderPolicy() {
+      const policy = adminData?.policy || { changeHours: 12, cancelHours: 24 };
+      const features = adminData?.features || {};
+      document.getElementById('changeHours').value = policy.changeHours;
+      document.getElementById('cancelHours').value = policy.cancelHours;
+      document.getElementById('googleClientId').value = adminData?.app?.googleClientId || '';
+      ['approvalRequired','webBookingEnabled','lineBookingEnabled','manualBookingEnabled','allowChange','allowCancel','allowSameDayChange','reminderEnabled'].forEach((key) => {
+        const input = document.getElementById(key);
+        if (input) input.checked = Boolean(features[key]);
+      });
+    }
+    function renderReservations() {
+      const allRows = adminData.reservations || [];
+      const filterElement = document.getElementById('reservationFilter');
+      const sortElement = document.getElementById('reservationSort');
+      const filter = filterElement ? filterElement.value : 'all';
+      const sort = sortElement ? sortElement.value : 'dateAsc';
+      const today = localDate(new Date());
+      const rows = sortReservations_(allRows.filter((r) => filter === 'today' ? r.date === today : filter === 'lastMinute' ? r.isLastMinuteChange : filter === 'cancelled' ? r.status === 'キャンセル' : true), sort);
+      const tableTarget = document.getElementById('reservationTable');
+      if (tableTarget) tableTarget.innerHTML = reservationTableHtml_(rows);
+      renderCalendar();
+      renderReservationView();
+    }
+    function renderTodayReservations() {
+      const today = localDate(new Date());
+      const rows = sortReservations_((adminData.reservations || []).filter((r) => r.date === today), 'dateAsc');
+      document.getElementById('todayPanelCount').textContent = `${rows.length}件`;
+      document.getElementById('todayReservations').innerHTML = rows.length
+        ? rows.map((r) => `<article class="today-booking ${r.isLastMinuteChange ? 'last-minute' : ''}">
+            <div><div class="today-time">${escapeHtml(r.startTime)}〜${escapeHtml(r.endTime)}</div><span class="muted">${escapeHtml(r.code)}</span></div>
+            <div><div class="today-name">${escapeHtml(r.name || '-')}</div><div class="muted">${escapeHtml(r.menuName || '-')} / ${escapeHtml(r.phone || '-')}</div>${lastMinuteLabel(r)}</div>
+            <div class="today-actions">${statusBadgeHtml_(r)}${approvalActions_(r)}<button type="button" class="secondary" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${r.status !== 'キャンセル' ? `<button type="button" class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>` : ''}${r.isLastMinuteChange && !r.adminAcknowledged ? `<button type="button" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済み</button>` : ''}</div>
+          </article>`).join('')
+        : '<p class="muted" style="margin:0">本日の予約はありません。</p>';
+    }
+    function reservationTableHtml_(rows) {
+      if (!rows.length) return '<p class="muted">該当する予約はありません。</p>';
+      return `<div class="reservation-table-wrap"><table class="reservation-table"><thead><tr><th>予約番号</th><th>日時</th><th>メニュー</th><th>お客様</th><th>受付経路</th><th>LINE</th><th>連絡先</th><th>状態</th><th>操作</th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.isLastMinuteChange ? 'last-minute-row' : ''} ${r.status === 'キャンセル' ? 'cancelled-row' : ''}">
+        <td>${escapeHtml(r.code)}</td>
+        <td>${escapeHtml(r.date)}<br><span class="muted">${escapeHtml(r.startTime)}〜${escapeHtml(r.endTime)}</span>${lastMinuteLabel(r)}</td>
+        <td>${escapeHtml(r.menuName || '-')}</td>
+        <td>${escapeHtml(r.name || '-')}<br><span class="muted">${escapeHtml(r.visit || '')}</span></td>
+        <td>${escapeHtml(r.source || '-')}</td>
+        <td>${escapeHtml(r.lineDisplayName || '-')}</td>
+        <td>${escapeHtml(r.phone || '-')}<br><span class="muted">${escapeHtml(r.email || '')}</span></td>
+        <td>${statusBadgeHtml_(r)}</td>
+        <td>${approvalActions_(r)}${r.status === 'キャンセル' ? '-' : `<button class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>`}<br><button class="secondary" style="margin-top:6px" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${r.isLastMinuteChange && !r.adminAcknowledged ? `<br><button style="margin-top:6px" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済みにする</button>` : ''}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+    }
+    function statusBadgeHtml_(row) {
+      const statusClass = row.status === 'キャンセル' ? 'cancelled' : row.status === '確定' ? 'confirmed' : row.status === '施術済み' ? 'done' : 'pending';
+      const statusText = row.status || '未確認';
+      return `<span class="status-badge ${statusClass}">${escapeHtml(statusText)}</span>${row.isLastMinuteChange ? '<br><span class="status-badge last-minute" style="margin-top:5px">⚠ 直前変更</span>' : ''}${row.isLastMinuteChange && !row.adminAcknowledged ? '<br><span class="attention" style="font-size:11px">● 未確認</span>' : ''}`;
+    }
+    function approvalActions_(row) {
+      if (row.statusCode !== 'pending' && row.status !== '未確認') return '';
+      return `<button type="button" onclick="updateStatus('${escapeJs(row.code)}', 'confirmed')">承認</button><button type="button" class="danger" onclick="updateStatus('${escapeJs(row.code)}', 'rejected')">却下</button>`;
+    }
+    function sortReservations_(rows, sort) {
+      const statusOrder = { '未確認': 1, '確定': 2, '施術済み': 3, 'キャンセル': 4 };
+      return rows.slice().sort((a, b) => {
+        if (sort === 'nameAsc') return String(a.name || '').localeCompare(String(b.name || ''), 'ja');
+        if (sort === 'status') return (statusOrder[a.status] || 9) - (statusOrder[b.status] || 9) || bookingTime_(a) - bookingTime_(b);
+        if (sort === 'lastMinute') return Number(Boolean(b.isLastMinuteChange)) - Number(Boolean(a.isLastMinuteChange)) || bookingTime_(a) - bookingTime_(b);
+        return sort === 'dateDesc' ? bookingTime_(b) - bookingTime_(a) : bookingTime_(a) - bookingTime_(b);
+      });
+    }
+    function bookingTime_(row) {
+      const time = String(row.startTime || '00:00').split(':').map(Number);
+      return new Date(`${row.date}T${String(time[0]).padStart(2, '0')}:${String(time[1]).padStart(2, '0')}:00`).getTime();
+    }
+    function setReservationView(view, button) {
+      reservationView = view;
+      document.querySelectorAll('.view-switch').forEach((el) => el.classList.remove('active'));
+      if (button) button.classList.add('active');
+      renderReservationView();
+    }
+    function renderReservationView() {
+      document.getElementById('reservationTodayView').classList.toggle('hidden', reservationView !== 'today');
+      document.getElementById('reservationListView').classList.toggle('hidden', reservationView !== 'list');
+      document.getElementById('reservationCalendarView').classList.toggle('hidden', reservationView !== 'calendar');
+      if (reservationView === 'today') document.getElementById('reservationTodayView').innerHTML = document.getElementById('todayReservations').innerHTML;
+    }
+    function renderCalendar() {
+      const year = calendarCursor.getFullYear();
+      const month = calendarCursor.getMonth();
+      document.getElementById('calendarMonthTitle').textContent = `${year}年${month + 1}月`;
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const counts = {};
+      (adminData.reservations || []).forEach((row) => { counts[row.date] = (counts[row.date] || 0) + 1; });
+      const cells = [];
+      for (let i = 0; i < firstDay; i += 1) cells.push('<div class="calendar-day empty"></div>');
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const classes = ['calendar-day', date === localDate(new Date()) ? 'today' : '', date === calendarSelectedDate ? 'selected' : '', counts[date] ? 'has-bookings' : ''].filter(Boolean).join(' ');
+        cells.push(`<button type="button" class="${classes}" onclick="selectCalendarDate('${date}')"><span class="day-number">${day}</span>${counts[date] ? `<span class="day-count">${counts[date]}件</span>` : '<span class="muted">-</span>'}</button>`);
+      }
+      document.getElementById('calendarGrid').innerHTML = cells.join('');
+      renderCalendarSelection();
+    }
+    function moveCalendarMonth(offset) {
+      calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + offset, 1);
+      renderCalendar();
+    }
+    function selectCalendarDate(date) {
+      calendarSelectedDate = date;
+      renderCalendar();
+    }
+    function renderCalendarSelection() {
+      const rows = sortReservations_((adminData.reservations || []).filter((r) => r.date === calendarSelectedDate), 'dateAsc');
+      document.getElementById('calendarSelection').innerHTML = `<h3>${escapeHtml(calendarSelectedDate)} の予約 <span class="muted">${rows.length}件</span></h3>${reservationTableHtml_(rows)}`;
+    }
+    function lastMinuteLabel(row) {
+      if (!row.isLastMinuteChange) return '';
+      const history = latestChange(row.code);
+      const before = history?.oldStartAt || '';
+      const after = history?.newStartAt || `${row.date} ${row.startTime}`;
+      return `<div class="attention">⚠ 直前変更${before ? `<br><small>${escapeHtml(before)} → ${escapeHtml(after)}</small>` : ''}${row.lastMinuteChangedAt ? `<br><small>変更時刻: ${escapeHtml(row.lastMinuteChangedAt)}</small>` : ''}${!row.adminAcknowledged ? '<br><small>● 未確認</small>' : ''}</div>`;
+    }
+    function latestChange(code) {
+      return (adminData.history || []).find((item) => item.code === code && item.action === 'updated' && item.isLastMinuteChange) || null;
+    }
+    function focusReservationFilter(value) {
+      document.getElementById('reservationFilter').value = value;
+      setReservationView('list', document.getElementById('viewListButton'));
+      showTab('reservations', document.querySelector('.tab'));
+      renderReservations();
+    }
+    function renderBlocks() {
+      const rows = adminData.blocks || [];
+      document.getElementById('blockTable').innerHTML = table(
+        ['日時','表示名','メモ','操作'],
+        rows.map((b) => [
+          `${b.date}<br><span class="muted">${b.startTime}〜${b.endTime}</span>`,
+          escapeHtml(b.title),
+          escapeHtml(b.reason || '-'),
+          `<button class="danger" onclick="deleteBlock('${b.blockId}')">削除</button>`
+        ])
+      );
+    }
+    function renderLineSettings() {
+      const settings = adminData?.lineSettings || {
+        liffId: publicApp.liffId,
+        hasChannelAccessToken: false,
+        adminLineUserId: '',
+        adminLineDisplayName: ''
+      };
+      document.getElementById('liffId').value = settings.liffId || '';
+      document.getElementById('adminLineUserId').value = settings.adminLineUserId || '';
+      document.getElementById('lineStatusBox').innerHTML = `
+        <p><strong>予約用 LIFF ID:</strong> ${settings.liffId ? escapeHtml(settings.liffId) : '未設定'}</p>
+        <p><strong>Channel access token:</strong> ${settings.hasChannelAccessToken ? '設定済み' : '未設定'}</p>
+        <p><strong>院側通知先:</strong> ${settings.adminLineUserId ? escapeHtml(settings.adminLineDisplayName || '設定済み') : '未設定'}</p>`;
+    }
+    function renderEvents() {
+      const rows = adminData.upcomingEvents || [];
+      document.getElementById('eventTable').innerHTML = table(
+        ['日付','時間','予定名'],
+        rows.map((e) => [e.date, `${e.startTime}〜${e.endTime}`, escapeHtml(e.title)])
+      );
+    }
+    function createBlock(event) {
+      event.preventDefault();
+      setBlockMsg('登録中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setBlockMsg(res.error, 'err');
+        setBlockMsg('ブロックを追加しました。', '');
+        reloadAdmin();
+      }).withFailureHandler((err) => setBlockMsg(err.message || String(err), 'err')).createBlock({
+        pin: adminPin,
+        storeId: publicApp.storeId,
+        date: document.getElementById('blockDate').value,
+        startTime: document.getElementById('blockStart').value,
+        endTime: document.getElementById('blockEnd').value,
+        title: document.getElementById('blockTitle').value,
+        reason: document.getElementById('blockReason').value
+      });
+    }
+    function createManualBooking(event) {
+      event.preventDefault();
+      setManualMsg('登録中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setManualMsg(res.error, 'err');
+        setManualMsg(`予約を登録しました。予約番号: ${escapeHtml(res.code)}`, '');
+        google.script.run.sendBookingConfirmation({ code: res.code, requestId: res.requestId || '', language: 'ja' });
+        reloadAdmin();
+      }).withFailureHandler((err) => setManualMsg(err.message || String(err), 'err')).createBooking({
+        pin: adminPin,
+        storeId: publicApp.storeId,
+        source: 'ADMIN',
+        menuId: document.getElementById('manualMenu').value,
+        date: document.getElementById('manualDate').value,
+        startTime: document.getElementById('manualStart').value,
+        name: document.getElementById('manualName').value,
+        phone: document.getElementById('manualPhone').value,
+        email: document.getElementById('manualEmail').value,
+        notes: document.getElementById('manualNotes').value,
+        requestId: `admin-${Date.now()}-${Math.random().toString(36).slice(2)}`
+      });
+    }
+    function saveLineSettings(event) {
+      event.preventDefault();
+      setLineMsg('保存中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setLineMsg(res.error, 'err');
+        adminData.lineSettings = res.lineSettings;
+        setLineMsg('LINE設定を保存しました。', '');
+        renderLineSettings();
+      }).withFailureHandler((err) => setLineMsg(err.message || String(err), 'err')).saveLineSettings({
+        pin: adminPin,
+        liffId: document.getElementById('liffId').value,
+        channelAccessToken: document.getElementById('channelAccessToken').value,
+        adminLineUserId: document.getElementById('adminLineUserId').value
+      });
+    }
+    function migrateCustomers(event) {
+      event.preventDefault();
+      setCustomerMsg('移行中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setCustomerMsg(res.error, 'err');
+        setCustomerMsg(`移行完了：新規${res.inserted}件、更新${res.updated}件、スキップ${res.skipped}件。既存予約${res.linkedReservations}件を紐付けました。`, '');
+        reloadAdmin();
+      }).withFailureHandler((err) => setCustomerMsg(err.message || String(err), 'err')).migrateCustomers({
+        pin: adminPin,
+        storeId: publicApp.storeId,
+        text: document.getElementById('customerImport').value
+      });
+    }
+    function savePolicy(event) {
+      event.preventDefault();
+      setPolicyMsg('保存中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setPolicyMsg(res.error, 'err');
+        adminData.policy = res.policy;
+        if (res.app) adminData.app = res.app;
+        renderPolicy();
+        google.script.run.withSuccessHandler((settingsRes) => {
+          if (!settingsRes.ok) return setPolicyMsg(settingsRes.error, 'err');
+          adminData.features = settingsRes.features;
+          setPolicyMsg('予約設定を保存しました。', '');
+        }).withFailureHandler((err) => setPolicyMsg(err.message || String(err), 'err')).saveStoreConfiguration({
+          pin: adminPin,
+          storeId: publicApp.storeId,
+          approval_required: document.getElementById('approvalRequired').checked,
+          web_booking_enabled: document.getElementById('webBookingEnabled').checked,
+          line_booking_enabled: document.getElementById('lineBookingEnabled').checked,
+          manual_booking_enabled: document.getElementById('manualBookingEnabled').checked,
+          allow_change: document.getElementById('allowChange').checked,
+          allow_cancel: document.getElementById('allowCancel').checked,
+          allow_same_day_change: document.getElementById('allowSameDayChange').checked,
+          reminder_enabled: document.getElementById('reminderEnabled').checked
+        });
+      }).withFailureHandler((err) => setPolicyMsg(err.message || String(err), 'err')).saveBookingPolicy({
+        pin: adminPin,
+        storeId: publicApp.storeId,
+        changeHours: document.getElementById('changeHours').value,
+        cancelHours: document.getElementById('cancelHours').value,
+        googleClientId: document.getElementById('googleClientId').value
+      });
+    }
+    async function initAdminLiff() {
+      const liffId = adminData?.lineSettings?.adminLiffId || publicApp.adminLiffId || '';
+      adminLineProfile = null;
+      adminLineDebug = {};
+      if (!liffId) {
+        adminLineDebug = { status: '管理用LIFF ID未設定' };
+        return renderLineSettings();
+      }
+      try {
+        if (typeof liff === 'undefined') {
+          adminLineDebug = { status: 'LIFF SDK未読込' };
+          return renderLineSettings();
+        }
+        adminLineDebug = { status: '初期化中' };
+        renderLineSettings();
+        const inClientBeforeInit = typeof liff.isInClient === 'function' ? liff.isInClient() : false;
+        if (initializedAdminLiffId !== liffId) {
+          await Promise.race([
+            liff.init({ liffId, withLoginOnExternalBrowser: false }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('LIFF初期化タイムアウト')), 8000))
+          ]);
+          initializedAdminLiffId = liffId;
+        }
+        const context = typeof liff.getContext === 'function' ? liff.getContext() : null;
+        const isInClient = typeof liff.isInClient === 'function' ? liff.isInClient() : inClientBeforeInit;
+        const isLoggedIn = typeof liff.isLoggedIn === 'function' ? liff.isLoggedIn() : false;
+        adminLineDebug = {
+          status: '初期化OK',
+          inClient: isInClient ? 'LIFF内' : '外部ブラウザ',
+          login: isLoggedIn ? 'ログイン済み' : '未ログイン',
+          contextType: context?.type || '-',
+          userId: context?.userId ? 'あり' : 'なし'
+        };
+        if (context?.userId) {
+          adminLineProfile = { userId: context.userId, displayName: 'LINE userId取得済み' };
+        }
+        if (isLoggedIn) {
+          try {
+            const profile = await liff.getProfile();
+            if (profile?.userId) adminLineProfile = profile;
+          } catch (profileError) {
+            adminLineDebug.profileError = profileError.message || String(profileError);
+          }
+        }
+        renderLineSettings();
+      } catch (error) {
+        adminLineDebug = {
+          status: '初期化失敗',
+          error: `${error.code || ''} ${error.message || String(error)}`.trim()
+        };
+        renderLineSettings();
+      }
+    }
+    function registerThisLineAsAdmin() {
+      if (!adminLineProfile) {
+        const detail = [adminLineDebug.status, adminLineDebug.inClient, adminLineDebug.login, adminLineDebug.error].filter(Boolean).join(' / ');
+        setLineMsg(`LINE userIdを取得できていません。${detail ? `現在の状態: ${detail}` : 'LIFF内で管理画面を開いてください。'}`, 'err');
+        return;
+      }
+      setLineMsg('登録中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return setLineMsg(res.error, 'err');
+        adminData.lineSettings = res.lineSettings;
+        setLineMsg('このLINEを院側通知先に登録しました。', '');
+        renderLineSettings();
+      }).withFailureHandler((err) => setLineMsg(err.message || String(err), 'err')).registerAdminLineUser({
+        pin: adminPin,
+        userId: adminLineProfile.userId,
+        displayName: adminLineProfile.displayName
+      });
+    }
+    function cancelReservation(code) {
+      if (!confirm('この予約をキャンセルしますか？')) return;
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return alert(res.error);
+        reloadAdmin();
+      }).cancelReservation({ pin: adminPin, code });
+    }
+    function updateStatus(code, status) {
+      const label = status === 'confirmed' ? '承認' : '却下';
+      if (!confirm(`この予約を${label}しますか？`)) return;
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return alert(res.error);
+        reloadAdmin();
+      }).withFailureHandler((err) => alert(err.message || String(err))).updateBookingStatus({ pin: adminPin, code, status });
+    }
+    function acknowledgeChange(code) {
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return alert(res.error);
+        reloadAdmin();
+      }).withFailureHandler((err) => alert(err.message || String(err))).acknowledgeLastMinuteChange({ pin: adminPin, code });
+    }
+    function showBookingDetails(code) {
+      const panel = document.getElementById('bookingDetail');
+      panel.classList.remove('hidden');
+      panel.innerHTML = '<p class="muted">詳細を読み込み中...</p>';
+      google.script.run.withSuccessHandler((res) => {
+        if (!res.ok) return panel.innerHTML = `<div class="message err">${escapeHtml(res.error)}</div>`;
+        const booking = res.reservation;
+        const historyRows = (res.history || []).map((item) => `
+          <tr><td>${escapeHtml(item.changedAt)}</td><td>${escapeHtml(item.action)}</td><td>${escapeHtml(item.changedBy)}</td><td>${escapeHtml(item.oldStartAt || '-')} ${item.oldEndAt ? `〜 ${escapeHtml(item.oldEndAt)}` : ''}</td><td>${escapeHtml(item.newStartAt || '-')} ${item.newEndAt ? `〜 ${escapeHtml(item.newEndAt)}` : ''}${item.isLastMinuteChange ? '<br><span class="attention">⚠ 当日変更</span>' : ''}</td></tr>`).join('');
+        panel.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; align-items:start"><h3>予約詳細</h3><button class="secondary" onclick="closeBookingDetails()">閉じる</button></div>
+          <p><strong>${escapeHtml(booking.name)}</strong> / ${escapeHtml(booking.menuName)}<br>${escapeHtml(booking.date)} ${escapeHtml(booking.startTime)}〜${escapeHtml(booking.endTime)}<br>予約番号: ${escapeHtml(booking.code)}<br>電話: ${escapeHtml(booking.phone || '-')} / メール: ${escapeHtml(booking.email || '-')}<br>状態: ${escapeHtml(booking.status)}<br>相談内容: ${escapeHtml(booking.notes || '-')}</p>
+          ${booking.isLastMinuteChange ? `<div class="attention">⚠ 直前変更${booking.lastMinuteChangedAt ? `（変更時刻: ${escapeHtml(booking.lastMinuteChangedAt)}）` : ''}<br>${booking.adminAcknowledged ? '確認済み' : '● 未確認'}</div>` : ''}
+          <h3 style="margin-top:18px">変更履歴</h3>
+          ${historyRows ? `<table><thead><tr><th>日時</th><th>操作</th><th>実行者</th><th>変更前</th><th>変更後</th></tr></thead><tbody>${historyRows}</tbody></table>` : '<p class="muted">履歴はありません。</p>'}`;
+      }).withFailureHandler((err) => panel.innerHTML = `<div class="message err">${escapeHtml(err.message || String(err))}</div>`).getBookingDetails({ pin: adminPin, code });
+    }
+    function closeBookingDetails() {
+      const panel = document.getElementById('bookingDetail');
+      panel.classList.add('hidden');
+      panel.innerHTML = '';
+    }
+    function deleteBlock(blockId) {
+      if (!confirm('このブロックを削除しますか？')) return;
+      google.script.run.withSuccessHandler(reloadAdmin).deleteBlock({ pin: adminPin, blockId });
+    }
+    function table(headers, rows) {
+      if (!rows.length) return '<p class="muted">データはまだありません。</p>';
+      return `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    function localDate(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+    function escapeJs(value) { return String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+    function setLoginMsg(text, type) { document.getElementById('loginMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function setBlockMsg(text, type) { document.getElementById('blockMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function setLineMsg(text, type) { document.getElementById('lineMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function setCustomerMsg(text, type) { document.getElementById('customerMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function setManualMsg(text, type) { document.getElementById('manualMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function setPolicyMsg(text, type) { document.getElementById('policyMsg').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`; }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+  </script>
+</body>
+</html>

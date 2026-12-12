@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ja" data-demo-page="guide">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>予約システム 使い方説明書（デモ）</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="鍼灸・整体院向け予約システムの使い方説明書（デモ版）です。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css?v=42d2f69f65">
+  <style>
+    :root {
+      --ink: #24312a;
+      --muted: #66746d;
+      --line: #06c755;
+      --line-dark: #079a44;
+      --paper: #fbfaf5;
+      --panel: #ffffff;
+      --soft: #eef7f0;
+      --border: #dbe5dc;
+      --warn: #fff5dd;
+      --warn-border: #eed08a;
+      --shadow: 0 14px 36px rgba(27, 47, 35, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f0f8f1 0%, var(--paper) 36%, #ffffff 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--line-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line);
+      box-shadow: 0 0 0 5px rgba(6, 199, 85, 0.16);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px;
+      border-radius: 16px;
+      color: #ffffff;
+      background: #173c2a;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .hero-card p {
+      margin: 8px 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 20px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(31, 49, 39, 0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .link-panel {
+      padding: 24px;
+      border: 1px solid #b7dfc1;
+      border-radius: 16px;
+      background: #f6fff8;
+      box-shadow: 0 10px 26px rgba(6, 199, 85, 0.10);
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      color: #ffffff;
+      background: var(--line-dark);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.secondary,
+    button.secondary {
+      color: var(--ink);
+      background: #e8f2ea;
+    }
+
+    .link-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .link-item {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.45fr) minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .link-label {
+      font-weight: 800;
+    }
+
+    .url {
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      min-height: 56px;
+      padding: 13px 16px 13px 58px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #ffffff;
+      background: var(--line-dark);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #ecf6ee;
+      font-weight: 800;
+    }
+
+    td:nth-child(2),
+    td:nth-child(3) {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 26px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-grid,
+      .grid,
+      .grid.two {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 8px;
+      }
+
+      .link-item {
+        grid-template-columns: 1fr;
+      }
+
+      td:nth-child(2),
+      td:nth-child(3) {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .card,
+      .link-panel {
+        box-shadow: none;
+      }
+
+      button,
+      .button {
+        display: none;
+      }
+    }
+  </style>
+  <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
+  <script src="gas-shim.js?v=787e20d9fa"></script>
+  <script src="server.js?v=5ed9688a2b"></script>
+  <script src="demo.js?v=e46a45a3d6"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="kicker">LINE BOOKING GUIDE</div>
+        <h1>汎用予約システム<br>使い方説明書</h1>
+        <p class="lead">お客様の予約操作、院側の管理操作、確認しておきたいポイントをまとめた説明書です。</p>
+      </div>
+      <aside class="hero-card">
+        <div>
+          <strong>予約受付から台帳管理まで、GAS上で動く簡易予約システムです。</strong>
+          <p>Googleカレンダー、Googleスプレッドシート、メール通知、LINE連携を組み合わせて使います。</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">予約画面</span>
+          <span class="pill">管理画面</span>
+          <span class="pill">予約ブロック</span>
+          <span class="pill">LINE通知</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>ウェブサイトリンク</h2>
+          <p>お客様向けの予約画面と、院側で使用する管理画面です。</p>
+        </div>
+        <div class="link-panel" id="webapp-url">
+          <div class="link-list">
+            <div class="link-item">
+              <div class="link-label">ユーザーメニュー</div>
+              <div class="url">index.html（デモの予約画面）</div>
+              <a class="button" href="index.html">予約画面を開く</a>
+            </div>
+            <div class="link-item">
+              <div class="link-label">管理メニュー</div>
+              <div class="url">admin.html（デモの管理画面）</div>
+              <a class="button" href="admin.html">管理画面を開く</a>
+            </div>
+          </div>
+          <p style="margin:14px 0 0; color:var(--muted); font-size:13px;">ユーザーメニューはお客様に共有する予約用リンクです。管理メニューは院側だけで使用します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>このシステムでできること</h2>
+          <p>予約受付、空き枠判定、台帳保存、管理画面での確認をまとめて行えます。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>お客様が予約できる</h3>
+            <p>メニュー、希望日、空き時間、名前、メールアドレスなどを入力して予約できます。</p>
+          </article>
+          <article class="card">
+            <h3>Googleカレンダー連動</h3>
+            <p>予約や予約不可ブロックはGoogleカレンダーに登録され、空き枠判定に使われます。</p>
+          </article>
+          <article class="card">
+            <h3>台帳として保存</h3>
+            <p>予約内容とブロック情報はGoogleスプレッドシートに保存されます。</p>
+          </article>
+          <article class="card">
+            <h3>予約を安全に管理</h3>
+            <p>お客様はメール認証で予約確認・変更・キャンセルができます。予約当日の変更は管理画面で直前変更として強調表示されます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>お客様側の予約手順</h2>
+          <p>予約画面では、画面の案内に沿って順番に入力します。</p>
+        </div>
+        <ol class="steps">
+          <li>ユーザーメニューの予約画面を開きます。</li>
+          <li>希望するメニューを選択します。</li>
+          <li>希望日を選び、表示された空き時間から予約時間を選択します。</li>
+          <li>名前、メールアドレス、必要に応じて電話番号や相談内容を入力します。</li>
+          <li>内容を確認して「予約を確定」を押します。</li>
+          <li>予約完了画面に予約番号が表示され、確認メールが送信されます。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>院側の管理手順</h2>
+          <p>管理メニューでは、予約確認、キャンセル、予約不可時間の登録、LINE設定ができます。</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>初回ログイン</h3>
+            <p>初回公開後、管理画面で6文字以上の管理PINを設定します。管理PINは院側だけで管理してください。</p>
+          </article>
+          <article class="card">
+            <h3>予約一覧</h3>
+            <p>予約番号、日時、メニュー、お客様名、連絡先、予約状態を確認できます。必要に応じてキャンセル操作もできます。</p>
+          </article>
+          <article class="card">
+            <h3>予約ブロック</h3>
+            <p>往診、休憩、外出、臨時休業など、予約を受け付けない時間帯を登録できます。</p>
+          </article>
+          <article class="card">
+            <h3>LINE設定</h3>
+            <p>LIFF ID、Channel access token、院側通知先LINE userIdを設定できます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>現在の予約条件</h2>
+          <p>営業時間・定休日・メニュー内容を確認できます。</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>受付条件</h3>
+            <ul class="feature-list">
+              <li>予約受付範囲: 14日先まで</li>
+              <li>予約単位: 30分刻み</li>
+              <li>月曜日: 10:00から19:00</li>
+              <li>火曜日: 10:00から19:00</li>
+              <li>水曜日: 10:00から19:00</li>
+              <li>木曜日: 13:00から19:00</li>
+              <li>金曜日: 10:00から19:00</li>
+              <li>土曜日: 09:00から17:00</li>
+              <li>日曜日: 09:00から13:00</li>
+              <li>Googleカレンダーの空き状況を見て予約可否を判定</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>確認してほしいこと</h3>
+            <ul class="feature-list">
+              <li>予約画面の流れが分かりやすいか</li>
+              <li>メニュー名、料金、所要時間が正しいか</li>
+              <li>営業時間と定休日が正しいか</li>
+              <li>管理画面で予約一覧が見やすいか</li>
+              <li>LINE通知を使うかどうか</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>登録メニュー</h2>
+          <p>現在登録されているメニューです。</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>メニュー</th>
+              <th>所要時間</th>
+              <th>料金</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>初回（問診・カウンセリング込み）</td>
+              <td>60分</td>
+              <td>6,600円</td>
+            </tr>
+            <tr>
+              <td>鍼灸コース 50分</td>
+              <td>50分</td>
+              <td>5,500円</td>
+            </tr>
+            <tr>
+              <td>鍼灸＋整体コース 80分</td>
+              <td>80分</td>
+              <td>8,800円</td>
+            </tr>
+            <tr>
+              <td>じっくり全身ケア 110分</td>
+              <td>110分</td>
+              <td>12,100円</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">LINE予約システム 使い方説明書</div>
+  </footer>
+</body>
+</html>

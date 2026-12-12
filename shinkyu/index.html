@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ja" data-demo-page="booking">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>はり・きゅう整体 ことのは | 予約フォーム（デモ）</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Google Apps Script で作った鍼灸・整体院向け予約システムのデモです。架空の治療院のデータで、メニュー選択から空き時間の確認・予約までを試せます。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css?v=42d2f69f65">
+  <base target="_top">
+  <style>
+    :root { --line:#06c755; --ink:#24302a; --muted:#66736b; --bg:#eef7f1; --paper:#fff; --sage:#476841; --sand:#eee4d2; }
+    * { box-sizing: border-box; }
+    html { width:100%; min-height:100%; overflow-x:hidden; background:var(--bg); scroll-padding-top:max(12px, env(safe-area-inset-top)); scroll-padding-bottom:max(28px, env(safe-area-inset-bottom)); }
+    body { width:100%; min-height:100%; margin:0; overflow-x:hidden; overscroll-behavior-x:none; touch-action:pan-y; padding:max(12px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom)); background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Segoe UI",sans-serif; }
+    .shell { width:min(calc(100% - 28px), 680px); max-width:100%; min-height:calc(100dvh - max(12px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom))); margin:0 auto; overflow:hidden; background:#fff; border-radius:18px; box-shadow:0 20px 60px rgba(20,40,30,.12); }
+    .hero { background:var(--line); color:#fff; padding:26px 22px 38px; }
+    .topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+    .topbar > div:first-child { min-width:0; }
+    .kicker { font-size:12px; letter-spacing:.12em; font-weight:800; opacity:.9; }
+    h1 { margin:8px 0 0; font-size:30px; line-height:1.25; letter-spacing:0; }
+    .hero p { margin:12px 0 0; line-height:1.8; font-size:14px; opacity:.93; overflow-wrap:anywhere; }
+    .lang { display:flex; gap:6px; flex:0 0 auto; padding:3px; border-radius:999px; background:rgba(255,255,255,.18); }
+    .lang button { min-height:30px; padding:5px 10px; border-radius:999px; background:transparent; color:#fff; font-size:12px; }
+    .lang button.active { background:#fff; color:#11843f; }
+    .panel { max-width:100%; margin-top:-22px; overflow:hidden; border-radius:28px 28px 0 0; background:#fff; padding:22px 22px 34px; }
+    .status { display:flex; align-items:center; gap:9px; margin-bottom:14px; padding:12px 14px; border-radius:10px; background:#f1fff6; color:#12783c; font-size:13px; font-weight:800; }
+    .dot { width:10px; height:10px; border-radius:999px; background:var(--line); }
+    .intro { margin:0 0 20px; padding:16px; border:1px solid #e2dbc9; border-radius:12px; background:#faf7ef; font-size:13px; line-height:1.8; }
+    .intro p { margin:0 0 10px; }
+    .intro ul { margin:8px 0 10px; padding-left:20px; }
+    .intro li { margin:3px 0; }
+    .signature { margin-top:10px; font-weight:800; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 24px; padding:0; list-style:none; text-align:center; font-size:11px; color:#87918a; }
+    .steps li { display:flex; flex-direction:column; align-items:center; gap:5px; font-weight:700; }
+    .num { display:grid; place-items:center; width:32px; height:32px; border:1px solid #d8dccf; border-radius:50%; background:#fff; }
+    .steps li.active { color:#11843f; }
+    .steps li.active .num { background:var(--line); border-color:var(--line); color:#fff; }
+    h2 { margin:0 0 16px; font-size:21px; letter-spacing:0; }
+    .step { display:none; }
+    .step.active { display:block; }
+    .menu { display:block; margin:0 0 12px; cursor:pointer; }
+    .menu input { position:absolute; opacity:0; }
+    .menu-body { display:flex; justify-content:space-between; gap:14px; min-width:0; padding:15px; border:1px solid #e3decf; border-radius:10px; box-shadow:0 1px 5px rgba(20,30,20,.04); }
+    .menu-body > span:first-child { min-width:0; }
+    .menu input:checked + .menu-body { border-color:var(--line); background:#f1fff6; box-shadow:0 0 0 3px rgba(6,199,85,.14); }
+    .menu strong { display:block; font-size:14px; line-height:1.6; }
+    .meta { display:block; margin-top:2px; color:var(--muted); font-size:12px; font-weight:700; }
+    .price { flex:0 0 auto; color:#11843f; font-weight:900; white-space:nowrap; }
+    label.label { display:block; margin:14px 0 7px; font-size:13px; font-weight:800; }
+    input, textarea { width:100%; min-width:0; padding:13px 14px; border:1px solid #d9d2bf; border-radius:10px; font:inherit; }
+    textarea { min-height:92px; resize:vertical; }
+    .slots { min-height:112px; margin-top:8px; padding:12px; border-radius:10px; background:#faf7ef; }
+    .slot-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .slot { min-height:44px; border:1px solid #d9d2bf; border-radius:9px; background:#fff; font-weight:800; }
+    .slot.selected { border-color:var(--line); background:var(--line); color:#fff; }
+    .slot:disabled { color:#9b9b9b; background:#eee8dc; text-decoration:line-through; }
+    .reason { display:block; font-size:10px; margin-top:2px; text-decoration:none; }
+    .row { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:10px; margin-top:22px; }
+    .step > .primary:last-child, .step > .row:last-child { margin-bottom:8px; }
+    button, .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:13px 18px; border:0; border-radius:10px; font-weight:900; text-decoration:none; cursor:pointer; }
+    .primary { background:var(--line); color:#fff; width:100%; }
+    button:disabled { opacity:.65; cursor:wait; }
+    .secondary { background:#fff; color:#39443d; border:1px solid #d9d2bf; width:100%; }
+    .confirm { padding:15px; border-radius:10px; background:#faf7ef; font-size:14px; line-height:1.9; }
+    .message { margin-top:16px; padding:14px; border-radius:10px; font-size:14px; }
+    .ok { background:#f1fff6; color:#12783c; border:1px solid rgba(6,199,85,.35); }
+    .err { background:#fff1f1; color:#b42318; border:1px solid #ffd0d0; }
+    .complete { text-align:center; padding:52px 24px; }
+    .check { display:grid; place-items:center; width:66px; height:66px; margin:0 auto 18px; border-radius:50%; background:var(--line); color:#fff; font-size:32px; font-weight:900; }
+    .card { margin:22px 0; padding:18px; border-radius:10px; background:#faf7ef; text-align:left; }
+    .hidden { display:none; }
+    @media (max-width: 640px) {
+      body { padding:0 0 max(24px, env(safe-area-inset-bottom)); }
+      .shell { width:100%; max-width:100%; min-height:100dvh; border-radius:0; box-shadow:none; }
+      .hero { padding:22px 18px 34px; }
+      h1 { font-size:25px; }
+      .panel { padding:18px 16px 30px; }
+      .intro { padding:14px; font-size:12px; line-height:1.75; }
+      .slot-grid { grid-template-columns:repeat(2,1fr); }
+      button, .button { min-height:50px; }
+    }
+  </style>
+  <!-- デモ版: LINE の SDK は読み込まない -->
+  <style>
+  :focus-visible { outline: 3px solid #1d6fdc; outline-offset: 2px; }
+  .is-loading { cursor: wait; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+
+  <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
+  <script src="gas-shim.js?v=787e20d9fa"></script>
+  <script src="server.js?v=5ed9688a2b"></script>
+  <script src="demo.js?v=e46a45a3d6"></script>
+</head>
+<body>
+  <main class="shell" id="app">
+    <header class="hero">
+      <div class="topbar">
+        <div>
+          <div class="kicker" data-i18n="kicker">オンライン予約</div>
+          <h1>はり・きゅう整体 ことのは</h1>
+        </div>
+        <div class="lang" aria-label="Language">
+          <button type="button" id="langJa" onclick="setLang('ja')">日本語</button>
+          <button type="button" id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+      <p data-i18n="heroLead">メニュー選択から予約受付まで、このページで完了できます。</p>
+    </header>
+
+    <section class="panel">
+      <div class="status"><span class="dot"></span><span id="lineStatus" data-i18n="status">オンライン受付 / メール通知 / 翌日以降受付</span></div>
+
+      <section class="intro">
+        <p data-i18n="intro1">ご都合の良い日時をお選びください。</p>
+        <p data-i18n="intro2">日時を選択後、下記の情報をご入力いただきますようお願いいたします。</p>
+        <ul>
+          <li data-i18n="introName">お名前</li>
+          <li data-i18n="introEmail">メールアドレス</li>
+          <li data-i18n="introNotes">初めての方は、症状やご要望などがございましたらコメント欄にご記入ください。</li>
+        </ul>
+        <p data-i18n="introCare">みなさまのお身体に合わせた丁寧な施術を心がけております。ご不明な点などございましたら、どうぞお気軽にご相談ください。</p>
+        <div class="signature">はり・きゅう整体 ことのは</div>
+        <p style="margin:14px 0 0"><a href="index.html?page=mypage&amp;store=default" data-i18n="mypageLink">予約内容の確認・変更はこちら</a></p>
+      </section>
+
+      <ol class="steps" id="steps">
+        <li class="active"><span class="num">1</span><span data-i18n="stepMenu">メニュー</span></li>
+        <li><span class="num">2</span><span data-i18n="stepDate">日時</span></li>
+        <li><span class="num">3</span><span data-i18n="stepInfo">お名前</span></li>
+        <li><span class="num">4</span><span data-i18n="stepDone">完了</span></li>
+      </ol>
+
+      <section class="step active" data-step="1">
+        <h2 data-i18n="menuTitle">メニューを選択</h2>
+        <div id="menuList"></div>
+        <button class="primary" onclick="nextStep(2)" data-i18n="chooseDate">日時を選ぶ</button>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2 data-i18n="dateTitle">希望日時を選択</h2>
+        <label class="label" data-i18n="dateLabel">日付</label>
+        <input type="date" id="date" onchange="loadSlots()">
+        <label class="label" data-i18n="timeLabel">時間</label>
+        <div class="slots" id="slots"></div>
+        <div class="row">
+          <button class="secondary" onclick="nextStep(1)" data-i18n="back">戻る</button>
+          <button class="primary" onclick="nextStep(3)" data-i18n="goInfo">お名前へ</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2 data-i18n="infoTitle">予約者情報</h2>
+        <label class="label" data-i18n="nameLabel">お名前</label>
+        <input id="name">
+        <label class="label" data-i18n="phoneLabel">電話番号</label>
+        <input id="phone" required>
+        <label class="label" data-i18n="emailLabel">メールアドレス</label>
+        <input id="email" type="email" required>
+        <label class="label" data-i18n="notesLabel">症状・相談内容（任意）</label>
+        <textarea id="notes"></textarea>
+        <label class="label"><input type="checkbox" id="firstVisit" checked style="width:auto"> <span data-i18n="firstVisit">初めての来院</span></label>
+        <div class="row">
+          <button class="secondary" onclick="nextStep(2)" data-i18n="back">戻る</button>
+          <button class="primary" onclick="renderConfirm()" data-i18n="confirmBtn">確認する</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="4">
+        <h2 data-i18n="confirmTitle">内容確認</h2>
+        <div class="confirm" id="confirm"></div>
+        <div class="row">
+          <button class="secondary" onclick="nextStep(3)" data-i18n="editBtn">修正する</button>
+          <button class="primary" id="submitBookingButton" onclick="submitBooking()" data-i18n="submitBtn">予約を確定</button>
+        </div>
+        <div id="message"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+  window.reservationApi = function reservationApi(method, payload, onSuccess, onFailure) {
+    const runner = google.script.run
+      .withSuccessHandler(onSuccess)
+      .withFailureHandler(onFailure || function () {});
+    if (!runner[method]) throw new Error(`未対応の処理です: ${method}`);
+    return runner[method](payload);
+  };
+</script>
+
+  <script>
+    const webAppUrl = 'index.html';
+    const storeQuery = `store=${encodeURIComponent("default")}`;
+    const requestedSource = new URLSearchParams(window.location.search).get('source') || '';
+    const requestId = window.crypto && typeof window.crypto.randomUUID === 'function'
+      ? window.crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const state = { app: window.__DEMO_APP__, lang: localStorage.getItem('bookingLang') || 'ja', date: '', time: '', lineProfile: null, customerSession: sessionStorage.getItem('customerSession') || '', requestId, slotCache: {}, slotRequest: 0, submitting: false };
+    const i18n = {
+      ja: {
+        kicker: 'オンライン予約',
+        heroLead: 'メニュー選択から予約受付まで、このページで完了できます。',
+        status: 'オンライン受付 / メール通知 / 翌日以降受付',
+        intro1: 'ご都合の良い日時をお選びください。',
+        intro2: '日時を選択後、下記の情報をご入力いただきますようお願いいたします。',
+        introName: 'お名前',
+        introEmail: 'メールアドレス',
+        introNotes: '初めての方は、症状やご要望などがございましたらコメント欄にご記入ください。',
+        introCare: 'みなさまのお身体に合わせた丁寧な施術を心がけております。ご不明な点などございましたら、どうぞお気軽にご相談ください。',
+        mypageLink: '予約内容の確認・変更はこちら',
+        stepMenu: 'メニュー',
+        stepDate: '日時',
+        stepInfo: 'お名前',
+        stepDone: '完了',
+        menuTitle: 'メニューを選択',
+        chooseDate: '日時を選ぶ',
+        dateTitle: '希望日時を選択',
+        dateLabel: '日付',
+        timeLabel: '時間',
+        slotEmpty: '日付を選択すると空き時間が表示されます',
+        loading: '読み込み中...',
+        slotTimeout: '空き時間の取得に時間がかかっています。',
+        retry: '再試行',
+        noSlots: 'この日は予約できません。別の日をお選びください。',
+        back: '戻る',
+        goInfo: 'お名前へ',
+        infoTitle: '予約者情報',
+        nameLabel: 'お名前',
+        namePlaceholder: 'お名前を入力してください',
+        phoneLabel: '電話番号',
+        phonePlaceholder: 'ハイフンなしで入力してください',
+        emailLabel: 'メールアドレス',
+        emailPlaceholder: '予約確認メールを送信します',
+        notesLabel: '症状・相談内容（任意）',
+        notesPlaceholder: '気になる症状や希望があれば入力してください',
+        firstVisit: '初めての来院',
+        confirmBtn: '確認する',
+        confirmTitle: '内容確認',
+        editBtn: '修正する',
+        submitBtn: '予約を確定',
+        selectMenuAlert: 'メニューを選択してください。',
+        selectDateAlert: '日時を選択してください。',
+        nameAlert: 'お名前を入力してください。',
+        emailAlert: 'メールアドレスを入力してください。',
+        invalidEmailAlert: 'メールアドレスの形式を確認してください。',
+        menu: 'メニュー',
+        date: '日付',
+        time: '時間',
+        name: 'お名前',
+        email: 'メール',
+        visit: '来院',
+        first: '初めて',
+        repeat: '2回目以降',
+        sending: '送信中...',
+        submitSlow: '処理に時間がかかっています。この画面を閉じずにお待ちください。',
+        completeKicker: '予約を受け付けました',
+        completeTitle: 'ありがとうございます',
+        completeLead: '入力いただいたメールアドレスへ予約確認メールの送信処理を開始しました。',
+        bookingCode: '予約番号',
+        backToBooking: '予約画面へ戻る',
+        lineLinkedSuffix: 'さんとしてLINE連携中 / 翌日以降受付'
+      },
+      en: {
+        kicker: 'Online Booking',
+        heroLead: 'Select a menu and request your appointment from this page.',
+        status: 'Online booking / Email confirmation / From tomorrow onward',
+        intro1: 'Please select a convenient date and time for your visit.',
+        intro2: 'After selecting your preferred time slot, kindly provide the following information:',
+        introName: 'Your name',
+        introEmail: 'Email address',
+        introNotes: 'If this is your first visit, please briefly describe your symptoms or requests in the comment section.',
+        introCare: 'We are committed to providing personalized and attentive care tailored to your needs. If you have any questions, please feel free to contact us.',
+        mypageLink: 'Review or manage your booking',
+        stepMenu: 'Menu',
+        stepDate: 'Date',
+        stepInfo: 'Info',
+        stepDone: 'Done',
+        menuTitle: 'Select a Menu',
+        chooseDate: 'Choose Date',
+        dateTitle: 'Select Date and Time',
+        dateLabel: 'Date',
+        timeLabel: 'Time',
+        slotEmpty: 'Available times will appear after selecting a date.',
+        loading: 'Loading...',
+        slotTimeout: 'Loading available times is taking longer than expected.',
+        retry: 'Retry',
+        noSlots: 'No available times on this date. Please choose another date.',
+        back: 'Back',
+        goInfo: 'Enter Info',
+        infoTitle: 'Your Information',
+        nameLabel: 'Your name',
+        namePlaceholder: 'Enter your name',
+        phoneLabel: 'Phone number',
+        phonePlaceholder: 'Enter your phone number',
+        emailLabel: 'Email address',
+        emailPlaceholder: 'A confirmation email will be sent',
+        notesLabel: 'Symptoms or requests (optional)',
+        notesPlaceholder: 'Please enter any symptoms or requests.',
+        firstVisit: 'First visit',
+        confirmBtn: 'Review',
+        confirmTitle: 'Confirm Details',
+        editBtn: 'Edit',
+        submitBtn: 'Confirm Booking',
+        selectMenuAlert: 'Please select a menu.',
+        selectDateAlert: 'Please select a date and time.',
+        nameAlert: 'Please enter your name.',
+        emailAlert: 'Please enter your email address.',
+        invalidEmailAlert: 'Please check the email address format.',
+        menu: 'Menu',
+        date: 'Date',
+        time: 'Time',
+        name: 'Name',
+        email: 'Email',
+        visit: 'Visit',
+        first: 'First visit',
+        repeat: 'Returning visit',
+        sending: 'Sending...',
+        submitSlow: 'This is taking longer than expected. Please keep this page open.',
+        completeKicker: 'Booking Received',
+        completeTitle: 'Thank you',
+        completeLead: 'A confirmation email is being sent to the email address you entered.',
+        bookingCode: 'Booking ID',
+        backToBooking: 'Back to booking',
+        lineLinkedSuffix: ' / LINE linked / From tomorrow onward'
+      }
+    };
+    const menuTranslations = {
+        first: 'Initial consultation',
+        standard50: 'Standard service 50 min',
+        standard80: 'Standard service 80 min',
+        standard110: 'Standard service 110 min'
+    };
+
+    const menuList = document.getElementById('menuList');
+    const t = (key) => i18n[state.lang][key] || i18n.ja[key] || key;
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('date').min = tomorrow.toISOString().slice(0, 10);
+    const max = new Date();
+    max.setDate(max.getDate() + state.app.bookingWindowDays);
+    document.getElementById('date').max = max.toISOString().slice(0, 10);
+
+    renderLanguage();
+    initLiff();
+    initCustomerSession();
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem('bookingLang', lang);
+      renderLanguage();
+    }
+    function renderLanguage() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.innerHTML = t(el.dataset.i18n);
+      });
+      document.getElementById('langJa').classList.toggle('active', state.lang === 'ja');
+      document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
+      document.getElementById('name').placeholder = t('namePlaceholder');
+      document.getElementById('phone').placeholder = t('phonePlaceholder');
+      document.getElementById('email').placeholder = t('emailPlaceholder');
+      document.getElementById('notes').placeholder = t('notesPlaceholder');
+      document.getElementById('slots').textContent = state.date ? document.getElementById('slots').textContent : t('slotEmpty');
+      document.getElementById('lineStatus').textContent = t('status');
+      renderMenus();
+    }
+    function renderMenus() {
+      menuList.innerHTML = state.app.menus.map((m, i) => `
+        <label class="menu">
+          <input type="radio" name="menu" value="${m.id}" ${i === 0 ? 'checked' : ''}>
+          <span class="menu-body"><span><strong>${menuName(m)}</strong><span class="meta">${m.duration} min</span></span><span class="price">¥${m.price.toLocaleString()}</span></span>
+        </label>`).join('');
+    }
+    function menuName(menu) {
+      return state.lang === 'en' ? (menuTranslations[menu.id] || menu.name) : menu.name;
+    }
+    function selectedMenu() {
+      const input = document.querySelector('input[name="menu"]:checked');
+      return state.app.menus.find((m) => m.id === input.value);
+    }
+    function nextStep(step) {
+      if (step === 2 && !selectedMenu()) return alert(t('selectMenuAlert'));
+      if (step === 3 && (!state.date || !state.time)) return alert(t('selectDateAlert'));
+      document.querySelectorAll('.step').forEach((el) => el.classList.toggle('active', Number(el.dataset.step) === step));
+      document.querySelectorAll('#steps li').forEach((el, i) => el.classList.toggle('active', i < step));
+      document.getElementById('app').scrollIntoView({ block: 'start' });
+      scrollTo(0, 0);
+    }
+    function loadSlots() {
+      state.date = document.getElementById('date').value;
+      state.time = '';
+      const menu = selectedMenu();
+      if (!menu || !state.date) return;
+      const requestNo = ++state.slotRequest;
+      const cacheKey = `${menu.id}:${state.date}`;
+      const cached = state.slotCache[cacheKey];
+      if (cached) renderSlots(cached);
+      else document.getElementById('slots').textContent = t('loading');
+      const timer = setTimeout(() => {
+        if (requestNo !== state.slotRequest) return;
+        state.slotRequest += 1;
+        document.getElementById('slots').innerHTML = `<div class="message err">${t('slotTimeout')} <button type="button" class="secondary" onclick="loadSlots()">${t('retry')}</button></div>`;
+      }, 12000);
+      reservationApi('getSlots', { menuId: menu.id, date: state.date, storeId: state.app.storeId }, (res) => {
+        clearTimeout(timer);
+        if (requestNo !== state.slotRequest || state.date !== document.getElementById('date').value) return;
+        if (!res.ok) return document.getElementById('slots').textContent = res.error;
+        if (!res.slots.length) return document.getElementById('slots').textContent = t('noSlots');
+        state.slotCache[cacheKey] = res.slots;
+        renderSlots(res.slots);
+      }, (err) => {
+        clearTimeout(timer);
+        if (requestNo === state.slotRequest) showError(err);
+      });
+    }
+    function renderSlots(slots) {
+      if (!slots.length) return document.getElementById('slots').textContent = t('noSlots');
+      document.getElementById('slots').innerHTML = `<div class="slot-grid">${slots.map((s) => `
+        <button type="button" class="slot" ${s.available ? '' : 'disabled'} onclick="selectSlot(this, '${s.time}')">
+          ${s.time}${s.available ? '' : `<span class="reason">${s.reason || ''}</span>`}
+        </button>`).join('')}</div>`;
+    }
+    function selectSlot(button, time) {
+      document.querySelectorAll('.slot').forEach((el) => el.classList.remove('selected'));
+      button.classList.add('selected');
+      state.time = time;
+    }
+    function renderConfirm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!name) return alert(t('nameAlert'));
+      if (!email) return alert(t('emailAlert'));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert(t('invalidEmailAlert'));
+      const menu = selectedMenu();
+      document.getElementById('confirm').innerHTML = `
+        <div><strong>${t('menu')}:</strong> ${menuName(menu)}</div>
+        <div><strong>${t('date')}:</strong> ${state.date}</div>
+        <div><strong>${t('time')}:</strong> ${state.time}</div>
+        <div><strong>${t('name')}:</strong> ${escapeHtml(name)}</div>
+        <div><strong>${t('email')}:</strong> ${escapeHtml(email)}</div>
+        <div><strong>${t('visit')}:</strong> ${document.getElementById('firstVisit').checked ? t('first') : t('repeat')}</div>`;
+      nextStep(4);
+    }
+    function submitBooking() {
+      if (state.submitting) return;
+      state.submitting = true;
+      const button = document.getElementById('submitBookingButton');
+      button.disabled = true;
+      button.textContent = t('sending');
+      setMessage(t('sending'), '');
+      const submitTimer = setTimeout(() => {
+        if (state.submitting) setMessage(t('submitSlow'), '');
+      }, 15000);
+      google.script.run.withSuccessHandler((res) => {
+        clearTimeout(submitTimer);
+        if (!res.ok) {
+          state.submitting = false;
+          button.disabled = false;
+          button.textContent = t('submitBtn');
+          return setMessage(res.error, 'err');
+        }
+        document.getElementById('app').innerHTML = `
+          <section class="complete">
+            <div class="check">✓</div>
+            <div class="kicker" style="color:#11843f">${t('completeKicker')}</div>
+            <h1>${t('completeTitle')}</h1>
+            <p>${t('completeLead')}</p>
+            <div class="card">
+              <div><strong>${t('bookingCode')}:</strong> ${res.code}</div>
+              <div><strong>${t('menu')}:</strong> ${res.menuName}</div>
+              <div><strong>${t('date')}:</strong> ${res.date} ${res.startTime}</div>
+            </div>
+            <a class="button secondary" href="${webAppUrl}?page=mypage&${storeQuery}">${t('mypageLink')}</a>
+            <a class="button primary" href="${webAppUrl}?page=booking&${storeQuery}">${t('backToBooking')}</a>
+          </section>`;
+        google.script.run.sendBookingConfirmation({ code: res.code, requestId: state.requestId, language: state.lang });
+      }).withFailureHandler((err) => {
+        clearTimeout(submitTimer);
+        state.submitting = false;
+        button.disabled = false;
+        button.textContent = t('submitBtn');
+        showError(err);
+      }).createBooking({
+        menuId: selectedMenu().id,
+        date: state.date,
+        startTime: state.time,
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        notes: document.getElementById('notes').value,
+        language: state.lang,
+        requestId: state.requestId,
+        storeId: state.app.storeId,
+        source: requestedSource,
+        lineUserId: state.lineProfile ? state.lineProfile.userId : '',
+        lineDisplayName: state.lineProfile ? state.lineProfile.displayName : ''
+      });
+    }
+    async function initLiff() {
+      if (!state.app.liffId || typeof liff === 'undefined') return;
+      try {
+        await liff.init({ liffId: state.app.liffId, withLoginOnExternalBrowser: false });
+        if (!liff.isLoggedIn()) return;
+        state.lineProfile = await liff.getProfile();
+        document.getElementById('lineStatus').textContent = state.lang === 'en'
+          ? `${state.lineProfile.displayName}${t('lineLinkedSuffix')}`
+          : `${state.lineProfile.displayName}${t('lineLinkedSuffix')}`;
+        const name = document.getElementById('name');
+        if (!name.value) name.value = state.lineProfile.displayName || '';
+      } catch (error) {
+        document.getElementById('lineStatus').textContent = t('status');
+      }
+    }
+    function initCustomerSession() {
+      if (!state.customerSession) return;
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) {
+          sessionStorage.removeItem('customerSession');
+          state.customerSession = '';
+          return;
+        }
+        const customer = res.customer || {};
+        if (!document.getElementById('name').value) document.getElementById('name').value = customer.name || '';
+        if (!document.getElementById('phone').value) document.getElementById('phone').value = customer.phone || '';
+        if (!document.getElementById('email').value) document.getElementById('email').value = customer.email || '';
+        document.getElementById('firstVisit').checked = false;
+      }).getCustomerPortal(state.customerSession);
+    }
+    function setMessage(text, type) {
+      document.getElementById('message').innerHTML = `<div class="message ${type}">${escapeHtml(text)}</div>`;
+    }
+    function showError(err) { setMessage(err.message || String(err), 'err'); }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+  </script>
+</body>
+</html>

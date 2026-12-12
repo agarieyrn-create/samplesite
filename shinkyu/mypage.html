@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja" data-demo-page="mypage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>はり・きゅう整体 ことのは | マイページ（デモ）</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="予約システムのデモのマイページです。メール認証で、予約の確認・日時変更・キャンセルを試せます。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css?v=42d2f69f65">
+  <base target="_top">
+  <!-- デモ版: Googleログインはデモ用ボタンで代用する（demo.js） -->
+  <style>
+    :root { --green:#06c755; --ink:#24302a; --muted:#66736b; --bg:#eef7f1; --paper:#fff; --sand:#faf7ef; --line:#d9d2bf; --danger:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:18px 0 32px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Segoe UI",sans-serif; }
+    .shell { width:min(calc(100% - 28px), 720px); margin:0 auto; overflow:hidden; border-radius:18px; background:var(--paper); box-shadow:0 20px 60px rgba(20,40,30,.12); }
+    header { padding:26px 22px 30px; background:var(--green); color:#fff; }
+    header .top { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+    header h1 { margin:8px 0 0; font-size:28px; line-height:1.3; }
+    header p { margin:10px 0 0; font-size:14px; line-height:1.7; opacity:.94; }
+    .kicker { font-size:12px; font-weight:800; letter-spacing:.12em; }
+    .content { padding:22px; }
+    .card { margin:0 0 18px; padding:18px; border:1px solid #e3decf; border-radius:14px; background:#fff; }
+    h2 { margin:0 0 14px; font-size:20px; }
+    h3 { margin:0 0 10px; font-size:16px; }
+    label { display:block; margin:13px 0 7px; font-size:13px; font-weight:800; }
+    input { width:100%; min-height:46px; padding:11px 13px; border:1px solid var(--line); border-radius:9px; font:inherit; }
+    button, .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 16px; border:0; border-radius:9px; font:inherit; font-weight:800; text-decoration:none; cursor:pointer; }
+    .primary { width:100%; background:var(--green); color:#fff; }
+    .secondary { border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .danger { background:#c62c20; color:#fff; }
+    .muted { color:var(--muted); font-size:13px; line-height:1.7; }
+    .message { margin-top:12px; padding:12px; border-radius:9px; font-size:13px; line-height:1.6; }
+    .ok { color:#12783c; background:#f1fff6; border:1px solid rgba(6,199,85,.3); }
+    .err { color:var(--danger); background:#fff1f1; border:1px solid #ffd0d0; }
+    .hidden { display:none !important; }
+    .profile-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .profile-item { padding:11px; border-radius:9px; background:var(--sand); }
+    .profile-item small { display:block; margin-bottom:3px; color:var(--muted); font-size:11px; }
+    .booking { padding:15px 0; border-top:1px solid #ebe6da; }
+    .booking:first-child { padding-top:0; border-top:0; }
+    .booking-main { display:flex; justify-content:space-between; gap:12px; }
+    .booking strong { display:block; margin-bottom:4px; }
+    .booking-meta { color:var(--muted); font-size:13px; line-height:1.65; }
+    .badge { display:inline-flex; align-items:center; min-height:26px; padding:3px 8px; border-radius:999px; background:#eee4d2; font-size:11px; font-weight:800; white-space:nowrap; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .actions button { min-height:40px; padding:8px 12px; font-size:13px; }
+    .change-panel { margin-top:12px; padding:14px; border-radius:10px; background:var(--sand); }
+    .slot-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:7px; margin-top:10px; }
+    .slot { min-height:40px; padding:7px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:13px; }
+    .slot.selected { border-color:var(--green); background:var(--green); color:#fff; }
+    .slot:disabled { color:#999; background:#eee8dc; text-decoration:line-through; }
+    .row { display:flex; gap:8px; margin-top:12px; }
+    .row > * { flex:1; }
+    .links { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+    .links a, .links button { min-height:40px; font-size:13px; }
+    @media (max-width:640px) {
+      body { padding:0 0 24px; }
+      .shell { width:100%; border-radius:0; box-shadow:none; }
+      header { padding:22px 18px 28px; }
+      header h1 { font-size:25px; }
+      .content { padding:18px 16px; }
+      .profile-grid { grid-template-columns:1fr; }
+      .slot-grid { grid-template-columns:repeat(2, 1fr); }
+    }
+  </style>
+  <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
+  <script src="gas-shim.js?v=787e20d9fa"></script>
+  <script src="server.js?v=5ed9688a2b"></script>
+  <script src="demo.js?v=e46a45a3d6"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="top">
+        <div>
+          <div class="kicker">予約確認・変更</div>
+          <h1>はり・きゅう整体 ことのは</h1>
+        </div>
+        <a class="button secondary" href="index.html?page=booking&amp;store=default">予約する</a>
+      </div>
+      <p>メールアドレスと確認コードで、予約内容を安全に確認できます。</p>
+    </header>
+
+    <section class="content">
+      <section id="loginCard" class="card">
+        <h2>お客様ログイン</h2>
+        <p class="muted">ご予約時に登録したメールアドレスへ、6桁の確認コードを送信します。</p>
+        <label for="loginEmail">メールアドレス</label>
+        <input id="loginEmail" type="email" autocomplete="email" inputmode="email">
+        <button class="primary" type="button" onclick="requestOtp()">確認コードを送信</button>
+        <div id="otpArea" class="hidden">
+          <label for="otpCode">確認コード</label>
+          <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}">
+          <button class="primary" type="button" onclick="verifyOtp()">ログイン</button>
+        </div>
+        <div id="googleLogin" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid #ebe6da">
+          <h3>Googleでログイン</h3>
+          <p class="muted">予約時のメールアドレスと同じGoogleアカウントをご利用ください。</p>
+          <div id="googleButton"></div>
+        </div>
+        <div id="loginMessage"></div>
+      </section>
+
+      <section id="portal" class="hidden">
+        <section class="card">
+          <h2>お客様情報</h2>
+          <div class="profile-grid">
+            <div class="profile-item"><small>顧客ID</small><span id="profileId"></span></div>
+            <div class="profile-item"><small>メールアドレス</small><span id="profileEmail"></span></div>
+          </div>
+          <label for="profileName">お名前</label>
+          <input id="profileName" autocomplete="name">
+          <label for="profilePhone">電話番号</label>
+          <input id="profilePhone" autocomplete="tel" inputmode="tel">
+          <button class="secondary" type="button" onclick="saveProfile()">情報を更新</button>
+          <div id="profileMessage"></div>
+        </section>
+
+        <section class="card">
+          <h2>次回の予約</h2>
+          <div id="upcoming"></div>
+        </section>
+
+        <section class="card">
+          <h2>過去・キャンセル済みの予約</h2>
+          <div id="past"></div>
+        </section>
+
+        <div class="links">
+          <a class="button secondary" href="index.html?page=booking&amp;store=default">予約画面へ</a>
+          <button class="secondary" type="button" onclick="logout()">ログアウト</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const app = window.__DEMO_APP__;
+    const state = { token: sessionStorage.getItem('customerSession') || '', portal: null, changingCode: '', changeDate: '', changeTime: '' };
+
+    if (state.token) loadPortal();
+    if (app.googleClientId) {
+      document.getElementById('googleLogin').classList.remove('hidden');
+      initGoogleLogin(0);
+    }
+
+    function requestOtp() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email) return setLoginMessage('メールアドレスを入力してください。', 'err');
+      setLoginMessage('送信中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return setLoginMessage(res && res.error ? res.error : '送信できませんでした。', 'err');
+        document.getElementById('otpArea').classList.remove('hidden');
+        setLoginMessage(res.message || '確認コードを送信しました。', 'ok');
+        document.getElementById('otpCode').focus();
+      }).withFailureHandler((err) => setLoginMessage(err.message || String(err), 'err')).requestCustomerOtp({ email, storeId: app.storeId });
+    }
+
+    function verifyOtp() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const code = document.getElementById('otpCode').value.trim();
+      if (!/^\d{6}$/.test(code)) return setLoginMessage('6桁の確認コードを入力してください。', 'err');
+      setLoginMessage('確認中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return setLoginMessage(res && res.error ? res.error : '認証できませんでした。', 'err');
+        state.token = res.sessionToken;
+        sessionStorage.setItem('customerSession', state.token);
+        loadPortal();
+      }).withFailureHandler((err) => setLoginMessage(err.message || String(err), 'err')).verifyCustomerOtp({ email, code, storeId: app.storeId });
+    }
+
+    function initGoogleLogin(attempt) {
+      if (!app.googleClientId || attempt > 20) return;
+      if (!window.google || !window.google.accounts || !window.google.accounts.id) {
+        return setTimeout(() => initGoogleLogin(attempt + 1), 500);
+      }
+      window.google.accounts.id.initialize({ client_id: app.googleClientId, callback: handleGoogleCredential });
+      window.google.accounts.id.renderButton(document.getElementById('googleButton'), { theme: 'outline', size: 'large', width: 320, text: 'signin_with' });
+    }
+
+    function handleGoogleCredential(response) {
+      setLoginMessage('Googleアカウントを確認中...', '');
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return setLoginMessage(res && res.error ? res.error : 'Googleログインに失敗しました。', 'err');
+        state.token = res.sessionToken;
+        sessionStorage.setItem('customerSession', state.token);
+        loadPortal();
+      }).withFailureHandler((err) => setLoginMessage(err.message || String(err), 'err')).loginWithGoogle({ credential: response.credential, storeId: app.storeId });
+    }
+
+    function loadPortal() {
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) {
+          sessionStorage.removeItem('customerSession');
+          state.token = '';
+          document.getElementById('loginCard').classList.remove('hidden');
+          return setLoginMessage(res && res.error ? res.error : '再度ログインしてください。', 'err');
+        }
+        state.portal = res;
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('portal').classList.remove('hidden');
+        renderPortal();
+      }).withFailureHandler((err) => setLoginMessage(err.message || String(err), 'err')).getCustomerPortal(state.token);
+    }
+
+    function renderPortal() {
+      const customer = state.portal.customer;
+      document.getElementById('profileId').textContent = customer.id || '';
+      document.getElementById('profileEmail').textContent = customer.email || '';
+      document.getElementById('profileName').value = customer.name || '';
+      document.getElementById('profilePhone').value = customer.phone || '';
+      const bookings = state.portal.bookings || [];
+      const now = Date.now();
+      const upcoming = bookings.filter((booking) => booking.status !== 'キャンセル' && bookingTimestamp(booking) >= now).sort(sortBookings);
+      const past = bookings.filter((booking) => !upcoming.includes(booking)).sort(sortBookings);
+      document.getElementById('upcoming').innerHTML = upcoming.length ? upcoming.map(renderBooking).join('') : '<p class="muted">次回の予約はありません。</p>';
+      document.getElementById('past').innerHTML = past.length ? past.map(renderBooking).join('') : '<p class="muted">履歴はありません。</p>';
+    }
+
+    function renderBooking(booking) {
+      const actions = booking.status === 'キャンセル' || booking.status === '施術済み' ? '' : `
+        <div class="actions">
+          ${booking.changeAllowed ? `<button class="secondary" type="button" onclick="openChange('${escapeJs(booking.code)}')">日時を変更</button>` : ''}
+          ${booking.cancelAllowed ? `<button class="danger" type="button" onclick="cancelBooking('${escapeJs(booking.code)}')">キャンセル</button>` : ''}
+        </div>`;
+      return `<article class="booking">
+        <div class="booking-main"><div><strong>${escapeHtml(booking.menuName)}</strong><div class="booking-meta">${escapeHtml(booking.date)} ${escapeHtml(booking.startTime)}〜${escapeHtml(booking.endTime)}<br>予約番号: ${escapeHtml(booking.code)}</div></div><span class="badge">${escapeHtml(booking.status)}</span></div>
+        ${actions}
+        <div id="change-${escapeHtml(booking.code)}"></div>
+      </article>`;
+    }
+
+    function openChange(code) {
+      const booking = (state.portal.bookings || []).find((item) => item.code === code);
+      if (!booking) return;
+      state.changingCode = code;
+      state.changeDate = booking.date;
+      state.changeTime = '';
+      const target = document.getElementById(`change-${code}`);
+      target.innerHTML = `<div class="change-panel">
+        <label for="change-date-${code}">変更後の日付</label>
+        <input id="change-date-${code}" type="date" value="${escapeHtml(booking.date)}" min="${tomorrow()}" max="${maxDate()}" onchange="loadChangeSlots('${escapeJs(code)}')">
+        <div id="change-slots-${code}" class="muted">日付を選択すると空き時間が表示されます。</div>
+        <div class="row"><button class="secondary" type="button" onclick="closeChange('${escapeJs(code)}')">閉じる</button><button class="primary" type="button" onclick="submitChange('${escapeJs(code)}')">変更を確定</button></div>
+      </div>`;
+      loadChangeSlots(code);
+    }
+
+    function closeChange(code) { document.getElementById(`change-${code}`).innerHTML = ''; state.changingCode = ''; }
+
+    function loadChangeSlots(code) {
+      const booking = (state.portal.bookings || []).find((item) => item.code === code);
+      const date = document.getElementById(`change-date-${code}`).value;
+      if (!booking || !date) return;
+      state.changeDate = date;
+      state.changeTime = '';
+      const target = document.getElementById(`change-slots-${code}`);
+      target.textContent = '読み込み中...';
+      const menu = (app.menus || []).find((item) => item.name === booking.menuName);
+      if (!menu) return target.textContent = 'メニュー情報を確認できません。';
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return target.textContent = res && res.error ? res.error : '空き時間を取得できませんでした。';
+        if (!res.slots.length) return target.textContent = 'この日は予約できません。';
+        target.innerHTML = `<div class="slot-grid">${res.slots.map((slot) => `<button type="button" class="slot" ${slot.available ? '' : 'disabled'} onclick="selectChangeSlot(this, '${escapeJs(slot.time)}', '${escapeJs(code)}')">${escapeHtml(slot.time)}${slot.available ? '' : `<small>${escapeHtml(slot.reason || '')}</small>`}</button>`).join('')}</div>`;
+      }).withFailureHandler((err) => target.textContent = err.message || String(err)).getSlots({ menuId: menu.id, date, storeId: app.storeId, ignoreEventId: booking.eventId || '', ignoreCode: code });
+    }
+
+    function selectChangeSlot(button, time, code) {
+      document.querySelectorAll(`#change-slots-${code} .slot`).forEach((item) => item.classList.remove('selected'));
+      button.classList.add('selected');
+      state.changeTime = time;
+    }
+
+    function submitChange(code) {
+      if (!state.changeDate || !state.changeTime) return alert('変更後の日時を選択してください。');
+      const booking = (state.portal.bookings || []).find((item) => item.code === code);
+      if (!booking) return alert('予約が見つかりません。');
+      if (!confirm(`予約変更内容を確認してください。\n\n変更前: ${booking.date} ${booking.startTime}〜${booking.endTime}\n変更後: ${state.changeDate} ${state.changeTime}\n\nこの内容で確定しますか？`)) return;
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return alert(res && res.error ? res.error : '予約変更に失敗しました。');
+        alert('予約日時を変更しました。');
+        loadPortal();
+      }).withFailureHandler((err) => alert(err.message || String(err))).changeCustomerBooking({ sessionToken: state.token, code, date: state.changeDate, startTime: state.changeTime });
+    }
+
+    function cancelBooking(code) {
+      if (!confirm('この予約をキャンセルしますか？')) return;
+      if (!confirm('キャンセル後は元に戻せません。確定しますか？')) return;
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return alert(res && res.error ? res.error : 'キャンセルに失敗しました。');
+        alert('予約をキャンセルしました。');
+        loadPortal();
+      }).withFailureHandler((err) => alert(err.message || String(err))).cancelCustomerBooking({ sessionToken: state.token, code });
+    }
+
+    function saveProfile() {
+      const name = document.getElementById('profileName').value.trim();
+      const phone = document.getElementById('profilePhone').value.trim();
+      google.script.run.withSuccessHandler((res) => {
+        if (!res || !res.ok) return setProfileMessage(res && res.error ? res.error : '更新できませんでした。', 'err');
+        state.portal.customer = res.customer;
+        setProfileMessage('お客様情報を更新しました。', 'ok');
+      }).withFailureHandler((err) => setProfileMessage(err.message || String(err), 'err')).updateCustomerProfile({ sessionToken: state.token, name, phone });
+    }
+
+    function logout() { sessionStorage.removeItem('customerSession'); state.token = ''; location.reload(); }
+    function bookingTimestamp(booking) { return new Date(`${booking.date}T${booking.startTime}:00`).getTime(); }
+    function sortBookings(a, b) { return bookingTimestamp(a) - bookingTimestamp(b); }
+    function tomorrow() { const date = new Date(); date.setDate(date.getDate() + 1); return localDate(date); }
+    function maxDate() { const date = new Date(); date.setDate(date.getDate() + Number(app.bookingWindowDays || 60)); return localDate(date); }
+    function localDate(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+    function setLoginMessage(text, type) { document.getElementById('loginMessage').innerHTML = text ? `<div class="message ${type}">${escapeHtml(text)}</div>` : ''; }
+    function setProfileMessage(text, type) { document.getElementById('profileMessage').innerHTML = text ? `<div class="message ${type}">${escapeHtml(text)}</div>` : ''; }
+    function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function escapeJs(value) { return String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+  </script>
+</body>
+</html>

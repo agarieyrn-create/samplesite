@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トリミング予約（デモ）｜ペットサロン ふわもこ・架空のお店</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Google Apps Script で作ったトリミング予約システムのデモです。架空のペットサロンのデータで、ペット登録・日時選択・予約・変更・キャンセルを試せます。">
+    <link rel="icon" href="data:,">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+        --primary: #BF8A5B;
+        --primary-dark: #9A6535;
+        --primary-light: #D4A87A;
+        --accent: #F0965A;
+        --accent-dark: #D87838;
+        --success: #6BAA6B;
+        --success-light: #88C488;
+        --warning: #E8A838;
+        --danger: #D4624A;
+        --danger-light: #E8846E;
+        --bg: #FAF5EF;
+        --bg-card: #FFFFFF;
+        --bg-input: #F5EDE0;
+        --bg-overlay: rgba(58, 34, 18, 0.55);
+        --text: #3A2212;
+        --text-secondary: #8B6D55;
+        --text-light: #BEA882;
+        --text-white: #FFF;
+        --border: #D4B896;
+        --border-light: #EDE0CC;
+        --shadow-sm: 0 2px 10px rgba(160, 100, 50, 0.08);
+        --shadow-md: 0 6px 22px rgba(160, 100, 50, 0.13);
+        --shadow-lg: 0 12px 36px rgba(160, 100, 50, 0.15);
+        --shadow-xl: 0 20px 56px rgba(160, 100, 50, 0.18);
+        --radius-sm: 12px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+        --radius-xl: 28px;
+        --radius-pill: 100px;
+        --radius-full: 50%;
+        --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        --font: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+    html { font-size: 16px; -webkit-text-size-adjust: 100% }
+
+    body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased
+    }
+
+    .app-container {
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden
+    }
+
+    .screen {
+        display: none;
+        animation: fadeIn .28s ease
+    }
+
+    .screen.active { display: block }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px) }
+        to   { opacity: 1; transform: translateY(0) }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(40px) }
+        to   { opacity: 1; transform: translateY(0) }
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1) }
+        50%       { transform: scale(1.06) }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg) } }
+
+    @keyframes bounceIn {
+        0%   { transform: scale(0.75); opacity: 0 }
+        60%  { transform: scale(1.05) }
+        100% { transform: scale(1); opacity: 1 }
+    }
+
+    @keyframes scaleIn {
+        from { transform: scale(.88); opacity: 0 }
+        to   { transform: scale(1); opacity: 1 }
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+    .app-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        padding: 18px 20px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 20px rgba(154, 101, 53, 0.28)
+    }
+
+    .app-header::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--primary-light), var(--accent))
+    }
+
+    .app-header h1 {
+        color: #fff;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: .3px
+    }
+
+    .app-header .subtitle {
+        color: rgba(255,255,255,.8);
+        font-size: .78rem;
+        margin-top: 3px
+    }
+
+    .header-back {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+        background: rgba(255,255,255,.18);
+        border: none;
+        border-radius: var(--radius-full);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+        transition: var(--transition);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .header-back:hover, .header-back:active { background: rgba(255,255,255,.3) }
+
+    .header-right {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+        background: rgba(255,255,255,.18);
+        border: none;
+        border-radius: var(--radius-full);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: var(--transition)
+    }
+
+    .header-right:hover { background: rgba(255,255,255,.3) }
+
+    /* =====================================================
+       LOGIN HERO
+    ===================================================== */
+    .login-hero {
+        background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 55%, #7A4520 100%);
+        padding: 52px 24px 44px;
+        text-align: center;
+        position: relative;
+        overflow: hidden
+    }
+
+    .login-hero::before {
+        content: '🐕';
+        position: absolute;
+        left: 14px;
+        bottom: 6px;
+        font-size: 56px;
+        opacity: .18;
+        pointer-events: none
+    }
+
+    .login-hero::after {
+        content: '🐈';
+        position: absolute;
+        right: 14px;
+        top: 16px;
+        font-size: 48px;
+        opacity: .18;
+        pointer-events: none
+    }
+
+    .login-hero-icon {
+        width: 84px;
+        height: 84px;
+        background: rgba(255,255,255,.22);
+        border: 3px solid rgba(255,255,255,.4);
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        margin: 0 auto 18px;
+        animation: bounceIn .6s .1s both
+    }
+
+    .login-hero-title {
+        color: #fff;
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        letter-spacing: -.3px
+    }
+
+    .login-hero-sub {
+        color: rgba(255,255,255,.78);
+        font-size: .85rem
+    }
+
+    .login-body {
+        padding: 28px 20px 36px
+    }
+
+    /* =====================================================
+       FORM SCREEN BANNER
+    ===================================================== */
+    .form-screen-banner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+        background: linear-gradient(95deg, rgba(191,138,91,.12) 0%, rgba(240,150,90,.08) 100%);
+        border-bottom: 1.5px solid var(--border-light)
+    }
+
+    .form-screen-banner-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(200,100,50,.22)
+    }
+
+    .form-screen-banner-title {
+        font-size: .95rem;
+        font-weight: 700;
+        color: var(--text)
+    }
+
+    .form-screen-banner-sub {
+        font-size: .78rem;
+        color: var(--text-secondary);
+        margin-top: 2px
+    }
+
+    /* =====================================================
+       CARDS
+    ===================================================== */
+    .card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+        transition: box-shadow var(--transition)
+    }
+
+    .card:hover { box-shadow: var(--shadow-md) }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px
+    }
+
+    .card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0
+    }
+
+    .card-icon.primary { background: rgba(191, 138, 91, .13) }
+    .card-icon.accent  { background: rgba(240, 150, 90, .13) }
+    .card-icon.success { background: rgba(107, 170, 107, .13) }
+    .card-icon.warning { background: rgba(232, 168, 56, .13) }
+
+    .card-title {
+        font-size: .92rem;
+        font-weight: 800;
+        color: var(--text);
+        padding-left: 10px;
+        border-left: 3px solid var(--primary);
+        line-height: 1.3
+    }
+
+    .card-subtitle {
+        font-size: .78rem;
+        color: var(--text-secondary);
+        margin-top: 2px
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 13px 24px;
+        border: none;
+        border-radius: 100px;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: .95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.22s ease;
+        text-decoration: none;
+        line-height: 1.4;
+        min-height: 48px;
+        -webkit-tap-highlight-color: transparent;
+        letter-spacing: .2px
+    }
+
+    .btn-block { width: 100% }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #F0965A 0%, #BF8A5B 100%);
+        color: #ffffff !important;
+        box-shadow: 0 5px 18px rgba(200, 100, 50, .32)
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(200, 100, 50, .38)
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 10px rgba(200, 100, 50, .28)
+    }
+
+    .btn-primary:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none
+    }
+
+    .btn-accent {
+        background: linear-gradient(135deg, #F0965A, #D87838);
+        color: #ffffff !important;
+        box-shadow: 0 5px 18px rgba(240, 150, 90, .32)
+    }
+
+    .btn-accent:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(240, 150, 90, .38)
+    }
+
+    .btn-outline {
+        background: transparent;
+        color: #BF8A5B;
+        border: 2px solid #BF8A5B
+    }
+
+    .btn-outline:hover { background: rgba(191, 138, 91, .06) }
+
+    .btn-ghost {
+        background: transparent;
+        color: var(--text-secondary);
+        padding: 8px 16px;
+        border-radius: var(--radius-sm)
+    }
+
+    .btn-ghost:hover {
+        color: var(--text);
+        background: rgba(0,0,0,.04)
+    }
+
+    .btn-danger {
+        background: #D4624A;
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(212, 98, 74, .28)
+    }
+
+    .btn-danger:hover {
+        background: #bb4a34;
+        box-shadow: 0 8px 20px rgba(212, 98, 74, .38)
+    }
+
+    .btn-sm { padding: 8px 16px; font-size: .82rem; min-height: 34px }
+    .btn-lg { padding: 16px 32px; font-size: 1.05rem; min-height: 56px }
+
+    /* =====================================================
+       FORMS
+    ===================================================== */
+    .form-group { margin-bottom: 18px }
+
+    .form-label {
+        display: block;
+        font-size: .75rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin-bottom: 7px;
+        text-transform: uppercase;
+        letter-spacing: .8px
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1.5px solid #D4B896;
+        border-radius: 16px;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: .95rem;
+        color: #3A2212;
+        background: #F5EDE0;
+        transition: all 0.22s ease;
+        appearance: none;
+        box-shadow: inset 0 1px 3px rgba(160,100,50,.06)
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #BF8A5B;
+        background: #fffaf5;
+        box-shadow: 0 0 0 3px rgba(191, 138, 91, .18)
+    }
+
+    .form-input::placeholder { color: #BEA882; font-weight: 400 }
+
+    .form-select {
+        width: 100%;
+        padding: 13px 40px 13px 16px;
+        border: 1.5px solid #D4B896;
+        border-radius: 16px;
+        font-family: 'Noto Sans JP', sans-serif;
+        font-size: .95rem;
+        color: #3A2212;
+        background: #F5EDE0 url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%239A6535' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") no-repeat right 14px center/12px;
+        appearance: none;
+        cursor: pointer;
+        transition: all 0.22s ease
+    }
+
+    .form-select:focus {
+        outline: none;
+        border-color: #BF8A5B;
+        box-shadow: 0 0 0 3px rgba(191, 138, 91, .18)
+    }
+
+    textarea.form-input { min-height: 100px; resize: vertical }
+
+    .form-hint { font-size: .76rem; color: var(--text-secondary); margin-top: 5px }
+    .form-error { font-size: .76rem; color: var(--danger); margin-top: 5px }
+
+    /* =====================================================
+       OTP
+    ===================================================== */
+    .otp-input-wrapper {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin: 20px 0
+    }
+
+    .otp-digit {
+        width: 50px;
+        height: 60px;
+        text-align: center;
+        font-size: 1.6rem;
+        font-weight: 800;
+        border: 2.5px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        transition: var(--transition);
+        color: var(--text)
+    }
+
+    .otp-digit:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(191, 138, 91, .14)
+    }
+
+    /* =====================================================
+       CHECKBOX
+    ===================================================== */
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--bg-input);
+        border-radius: var(--radius-md);
+        border: 1.5px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition)
+    }
+
+    .checkbox-group:hover { border-color: var(--primary-light) }
+
+    .checkbox-group.checked {
+        border-color: var(--success);
+        background: rgba(107, 170, 107, .05)
+    }
+
+    .checkbox-group input[type="checkbox"] { display: none }
+
+    .checkbox-mark {
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--border);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: var(--transition)
+    }
+
+    .checkbox-group.checked .checkbox-mark {
+        background: var(--success);
+        border-color: var(--success);
+        color: #fff
+    }
+
+    .checkbox-label { font-size: .93rem; color: var(--text); font-weight: 500 }
+
+    /* =====================================================
+       SELECTION CARDS
+    ===================================================== */
+    .selection-grid { display: grid; gap: 10px }
+
+    .selection-card {
+        padding: 16px;
+        border: 2.5px solid var(--border);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--bg-card);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .selection-card:hover {
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-1px)
+    }
+
+    .selection-card.selected {
+        border-color: var(--primary);
+        background: rgba(191, 138, 91, .05);
+        box-shadow: 0 0 0 4px rgba(191, 138, 91, .1)
+    }
+
+    .selection-card input[type="radio"] { display: none }
+
+    .selection-card-title { font-weight: 700; font-size: .95rem; color: var(--text); margin-bottom: 4px }
+    .selection-card-desc  { font-size: .8rem; color: var(--text-secondary); line-height: 1.5 }
+
+    .selection-card-price {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: .83rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(240, 150, 90, .12);
+        padding: 4px 12px;
+        border-radius: var(--radius-pill)
+    }
+
+    /* =====================================================
+       CALENDAR
+    ===================================================== */
+    .calendar-container {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-light);
+        overflow: hidden
+    }
+
+    .calendar-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)
+    }
+
+    .calendar-nav-btn {
+        background: rgba(255,255,255,.2);
+        border: none;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 18px;
+        transition: var(--transition)
+    }
+
+    .calendar-nav-btn:hover { background: rgba(255,255,255,.34) }
+
+    .calendar-month { color: #fff; font-size: 1.05rem; font-weight: 700 }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+        padding: 10px 8px 14px
+    }
+
+    .calendar-dow {
+        text-align: center;
+        font-size: .68rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        padding: 8px 0;
+        letter-spacing: .3px
+    }
+
+    .calendar-dow.sun { color: #D4624A }
+    .calendar-dow.sat { color: var(--primary) }
+
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        font-size: .88rem;
+        font-weight: 500;
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .calendar-day:hover { background: rgba(191, 138, 91, .1) }
+    .calendar-day.empty { cursor: default }
+
+    .calendar-day.today {
+        font-weight: 800;
+        color: var(--primary)
+    }
+
+    .calendar-day.today::before {
+        content: '';
+        position: absolute;
+        inset: 2px;
+        border: 2px solid var(--primary);
+        border-radius: 8px;
+        opacity: .4
+    }
+
+    .calendar-day.past { color: var(--text-light); cursor: default }
+
+    .calendar-day.selected {
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(191, 138, 91, .42)
+    }
+
+    .calendar-day.selected::before { display: none }
+
+    .calendar-day.has-slots::after {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--success);
+        position: absolute;
+        bottom: 3px
+    }
+
+    .calendar-day.full::after { background: var(--danger) }
+    .calendar-day.selected.has-slots::after { background: rgba(255,255,255,.8) }
+
+    .calendar-day.closed {
+        color: var(--text-light);
+        text-decoration: line-through;
+        cursor: default
+    }
+
+    .calendar-day.sun { color: #E0725A }
+    .calendar-day.past.sun { color: var(--text-light) }
+    .calendar-day.selected.sun { color: #fff }
+
+    /* =====================================================
+       TIMESLOTS
+    ===================================================== */
+    .timeslot-list { margin-top: 12px }
+
+    .timeslot-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-bottom: 8px;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--bg-card);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .timeslot-item:hover {
+        border-color: var(--primary-light);
+        transform: translateX(2px);
+        box-shadow: var(--shadow-sm)
+    }
+
+    .timeslot-item.selected {
+        border-color: var(--primary);
+        background: rgba(191, 138, 91, .06);
+        box-shadow: 0 0 0 3px rgba(191, 138, 91, .1)
+    }
+
+    .timeslot-item.full {
+        opacity: .42;
+        cursor: not-allowed;
+        border-color: var(--border)
+    }
+
+    .timeslot-item.full:hover { transform: none; box-shadow: none }
+
+    .timeslot-time { font-size: 1.05rem; font-weight: 700; color: var(--text) }
+
+    .timeslot-status {
+        font-size: .78rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill)
+    }
+
+    .timeslot-status.available { color: var(--success); background: rgba(107, 170, 107, .12) }
+    .timeslot-status.limited   { color: var(--warning); background: rgba(232, 168, 56, .12) }
+    .timeslot-status.full      { color: var(--danger);  background: rgba(212, 98, 74, .1) }
+
+    /* =====================================================
+       BADGES
+    ===================================================== */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: .71rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        letter-spacing: .2px
+    }
+
+    .badge-requested { background: rgba(232, 168, 56, .15); color: #B07808 }
+    .badge-confirmed { background: rgba(107, 170, 107, .15); color: #3A7A3A }
+    .badge-rejected  { background: rgba(212, 98, 74, .14);  color: var(--danger) }
+    .badge-canceled  { background: rgba(139, 109, 85, .1);  color: var(--text-secondary) }
+    .badge-completed { background: rgba(191, 138, 91, .13); color: var(--primary) }
+    .badge-noshow    { background: rgba(212, 98, 74, .12);  color: var(--danger) }
+
+    /* =====================================================
+       RESERVATION CARDS
+    ===================================================== */
+    .reservation-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+        border-left: 4px solid var(--primary)
+    }
+
+    .reservation-card.status-requested { border-left-color: var(--warning) }
+    .reservation-card.status-confirmed { border-left-color: var(--success) }
+    .reservation-card.status-rejected  { border-left-color: var(--danger) }
+    .reservation-card.status-canceled  { border-left-color: var(--text-light) }
+    .reservation-card.status-completed { border-left-color: var(--primary) }
+
+    .reservation-info {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+        font-size: .84rem
+    }
+
+    .reservation-info dt { color: var(--text-secondary); font-weight: 500 }
+    .reservation-info dd { color: var(--text) }
+
+    /* =====================================================
+       LOADING / EMPTY STATES
+    ===================================================== */
+    .loading-spinner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px
+    }
+
+    .loading-spinner::after {
+        content: '';
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--border);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin .7s linear infinite
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 48px 20px;
+        color: var(--text-secondary)
+    }
+
+    .empty-state-icon { font-size: 52px; margin-bottom: 14px; display: block }
+    .empty-state-text { font-size: .92rem; font-weight: 500 }
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+    .toast-container {
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        max-width: 440px;
+        width: calc(100% - 40px)
+    }
+
+    .toast {
+        background: #3A2212;
+        color: #fff;
+        padding: 14px 20px;
+        border-radius: var(--radius-pill);
+        margin-top: 8px;
+        font-size: .88rem;
+        font-weight: 600;
+        box-shadow: 0 8px 28px rgba(0,0,0,.3);
+        animation: slideUp .28s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        justify-content: center
+    }
+
+    .toast.success { background: #4A8A4A }
+    .toast.error   { background: #C04030 }
+    .toast.warning { background: #C07820 }
+
+    /* =====================================================
+       MODALS
+    ===================================================== */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-overlay);
+        z-index: 1000;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        animation: fadeIn .2s ease
+    }
+
+    .modal-content {
+        background: var(--bg-card);
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        max-width: 480px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 24px 20px 32px;
+        animation: slideUp .3s ease
+    }
+
+    .modal-handle {
+        width: 40px;
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        margin: 0 auto 20px
+    }
+
+    .modal-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--text)
+    }
+
+    /* =====================================================
+       PET CARDS
+    ===================================================== */
+    .pet-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border: 2.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 8px;
+        background: var(--bg-card);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .pet-card:hover {
+        border-color: var(--primary-light);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-sm)
+    }
+
+    .pet-card.selected {
+        border-color: var(--primary);
+        background: rgba(191, 138, 91, .06);
+        box-shadow: 0 0 0 3px rgba(191, 138, 91, .1)
+    }
+
+    .pet-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--radius-full);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        flex-shrink: 0
+    }
+
+    .pet-avatar.dog { background: rgba(240, 150, 90, .15) }
+    .pet-avatar.cat { background: rgba(191, 138, 91, .14) }
+
+    .pet-info { flex: 1 }
+    .pet-name  { font-weight: 700; font-size: .95rem }
+    .pet-detail { font-size: .78rem; color: var(--text-secondary); margin-top: 2px }
+
+    /* =====================================================
+       SECTION TITLES
+    ===================================================== */
+    .section-title {
+        font-size: .93rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: .15px
+    }
+
+    /* =====================================================
+       CONFIRM SUMMARY
+    ===================================================== */
+    .confirm-summary {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 0;
+        margin-bottom: 20px;
+        border: 1.5px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm)
+    }
+
+    .confirm-summary-header {
+        background: linear-gradient(95deg, rgba(191,138,91,.12) 0%, rgba(240,150,90,.08) 100%);
+        padding: 12px 18px;
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        letter-spacing: .4px;
+        border-bottom: 1px solid var(--border-light)
+    }
+
+    .confirm-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border-light);
+        font-size: .88rem;
+        gap: 12px
+    }
+
+    .confirm-row:last-child { border-bottom: none }
+    .confirm-label { color: var(--text-secondary); flex-shrink: 0 }
+    .confirm-value { font-weight: 700; color: var(--text); text-align: right }
+
+    /* =====================================================
+       STEP DOTS
+    ===================================================== */
+    .steps {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 14px 0
+    }
+
+    .step-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--border);
+        transition: var(--transition)
+    }
+
+    .step-dot.active {
+        background: var(--primary);
+        width: 22px;
+        border-radius: 4px
+    }
+
+    .step-dot.done { background: var(--success) }
+
+    /* =====================================================
+       TABS
+    ===================================================== */
+    .tab-nav {
+        display: flex;
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        padding: 4px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light)
+    }
+
+    .tab-btn {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        border: none;
+        border-radius: 12px;
+        background: transparent;
+        font-family: var(--font);
+        font-size: .82rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: var(--transition)
+    }
+
+    .tab-btn.active {
+        background: linear-gradient(135deg, var(--accent), var(--primary));
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(191, 138, 91, .3)
+    }
+
+    /* =====================================================
+       DIVIDER / UTILITY
+    ===================================================== */
+    .divider { height: 1px; background: var(--border-light); margin: 22px 0 }
+
+    .text-center    { text-align: center }
+    .text-secondary { color: var(--text-secondary) }
+    .text-sm        { font-size: .83rem }
+    .mt-8  { margin-top: 8px }
+    .mt-16 { margin-top: 16px }
+    .mt-24 { margin-top: 24px }
+    .mb-8  { margin-bottom: 8px }
+    .mb-16 { margin-bottom: 16px }
+    .flex-between { display: flex; justify-content: space-between; align-items: center }
+    .gap-8 { gap: 8px }
+
+    /* =====================================================
+       SUCCESS SCREEN
+    ===================================================== */
+    .success-screen { text-align: center; padding: 40px 20px }
+
+    .success-icon {
+        font-size: 72px;
+        margin-bottom: 16px;
+        display: block;
+        animation: bounceIn .6s ease
+    }
+
+    .success-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; color: var(--text) }
+
+    .success-message {
+        font-size: .9rem;
+        color: var(--text-secondary);
+        line-height: 1.7;
+        margin-bottom: 32px
+    }
+
+    /* =====================================================
+       BOTTOM NAV
+    ===================================================== */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 480px;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border-light);
+        display: flex;
+        z-index: 200;
+        box-shadow: 0 -6px 24px rgba(160, 100, 50, .1);
+        padding-bottom: env(safe-area-inset-bottom, 0)
+    }
+
+    .nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 10px 0 11px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--text-secondary);
+        font-family: var(--font);
+        -webkit-tap-highlight-color: transparent;
+        position: relative
+    }
+
+    .nav-item.active { color: var(--primary) }
+
+    .nav-item.active .nav-icon { transform: translateY(-2px) }
+
+    .nav-item.active::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 32px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 0 0 4px 4px
+    }
+
+    .nav-icon { font-size: 22px; line-height: 1; transition: var(--transition) }
+    .nav-label { font-size: .6rem; font-weight: 700; letter-spacing: .04em }
+
+    body.has-nav .screen { padding-bottom: 80px }
+    body.has-nav #login-screen,
+    body.has-nav #profile-screen { padding-bottom: 20px }
+
+    /* =====================================================
+       MYPAGE
+    ===================================================== */
+    .profile-hero {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        padding: 36px 20px 30px;
+        text-align: center;
+        margin-bottom: 0;
+        color: #fff;
+        position: relative;
+        overflow: hidden
+    }
+
+    .profile-hero::before {
+        content: '🐾';
+        position: absolute;
+        right: -8px;
+        top: -8px;
+        font-size: 88px;
+        opacity: .1;
+        transform: rotate(22deg);
+        pointer-events: none
+    }
+
+    .profile-hero::after {
+        content: '🐾';
+        position: absolute;
+        left: -6px;
+        bottom: -14px;
+        font-size: 76px;
+        opacity: .08;
+        transform: rotate(-18deg);
+        pointer-events: none
+    }
+
+    .profile-avatar-lg {
+        width: 80px;
+        height: 80px;
+        border-radius: var(--radius-full);
+        background: rgba(255,255,255,.2);
+        border: 3px solid rgba(255,255,255,.42);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        margin: 0 auto 14px
+    }
+
+    .profile-hero-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px }
+    .profile-hero-email { font-size: .8rem; opacity: .8 }
+
+    .info-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border-light);
+        font-size: .9rem
+    }
+
+    .info-row:last-child { border-bottom: none }
+
+    .info-label {
+        display: inline-flex;
+        align-items: center;
+        color: var(--primary-dark);
+        background: rgba(191,138,91,.09);
+        font-size: .68rem;
+        font-weight: 700;
+        min-width: 62px;
+        padding: 3px 8px;
+        flex-shrink: 0;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        border-radius: var(--radius-pill);
+        white-space: nowrap
+    }
+
+    .info-value { color: var(--text); font-weight: 600; flex: 1; word-break: break-all; line-height: 1.5; padding-top: 1px }
+    .info-value.empty { color: var(--text-light); font-weight: 400 }
+
+    /* =====================================================
+       MODAL DIALOG (confirm)
+    ===================================================== */
+    .modal-dialog {
+        background: var(--bg-card);
+        border-radius: var(--radius-xl);
+        padding: 30px 24px 22px;
+        width: calc(100% - 48px);
+        max-width: 360px;
+        box-shadow: var(--shadow-xl);
+        animation: scaleIn .22s ease;
+        text-align: center
+    }
+
+    .modal-title { font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 10px }
+
+    .modal-body {
+        font-size: .88rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        margin-bottom: 22px;
+        white-space: pre-wrap
+    }
+
+    .modal-actions { display: flex; gap: 10px }
+    .modal-actions .btn { flex: 1 }
+
+    /* =====================================================
+       MYPAGE QUICK ACTIONS
+    ===================================================== */
+    .mypage-quick-actions {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        background: var(--bg-card);
+        border-top: 1px solid rgba(255,255,255,.15);
+        box-shadow: var(--shadow-sm)
+    }
+
+    .mypage-quick-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 16px 8px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-family: var(--font);
+        font-size: .68rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        transition: var(--transition);
+        -webkit-tap-highlight-color: transparent;
+        border-right: 1px solid var(--border-light)
+    }
+
+    .mypage-quick-btn:last-child { border-right: none }
+    .mypage-quick-btn:hover { background: var(--bg); color: var(--primary) }
+    .mypage-quick-btn:active { background: var(--border-light) }
+
+    .mypage-quick-icon { font-size: 22px; line-height: 1 }
+
+    /* =====================================================
+       HOME SCREEN
+    ===================================================== */
+
+    /* グリーティングバナー */
+    .home-greeting {
+        background: linear-gradient(145deg, #C8905E 0%, var(--primary-dark) 50%, #6D3A18 100%);
+        padding: 28px 20px 56px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden
+    }
+
+    .home-greeting::before {
+        content: '';
+        position: absolute;
+        top: -30px;
+        right: -30px;
+        width: 160px;
+        height: 160px;
+        background: rgba(255,255,255,.05);
+        border-radius: 50%
+    }
+
+    .home-greeting::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 36px;
+        background: var(--bg);
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0
+    }
+
+    .home-greeting-text {
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+        letter-spacing: -.2px
+    }
+
+    .home-greeting-sub {
+        color: rgba(255,255,255,.72);
+        font-size: .8rem;
+        line-height: 1.5
+    }
+
+    .home-greeting-deco {
+        font-size: 60px;
+        opacity: .15;
+        position: absolute;
+        right: 12px;
+        bottom: 28px;
+        pointer-events: none;
+        transform: rotate(12deg);
+        z-index: 0
+    }
+
+    .home-content {
+        padding: 0 16px 20px;
+        margin-top: -22px;
+        position: relative;
+        z-index: 1
+    }
+
+    /* 次の予約ヒーローカード */
+    .next-appt-card {
+        background: linear-gradient(145deg, #5C3318 0%, #3A2212 100%);
+        border-radius: var(--radius-lg);
+        padding: 22px 20px;
+        margin-bottom: 20px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 32px rgba(58, 34, 18, .35)
+    }
+
+    .next-appt-card::before {
+        content: '📅';
+        position: absolute;
+        right: 14px;
+        top: 14px;
+        font-size: 48px;
+        opacity: .12;
+        pointer-events: none
+    }
+
+    .next-appt-label {
+        font-size: .7rem;
+        font-weight: 700;
+        opacity: .6;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        margin-bottom: 8px
+    }
+
+    .next-appt-date {
+        font-size: 1.55rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        letter-spacing: -.4px;
+        line-height: 1.2
+    }
+
+    .next-appt-meta {
+        font-size: .85rem;
+        opacity: .78;
+        margin-bottom: 18px;
+        line-height: 1.5
+    }
+
+    .next-appt-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap
+    }
+
+    .next-appt-btn {
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        border: 1.5px solid rgba(255,255,255,.3);
+        background: rgba(255,255,255,.1);
+        color: #fff;
+        font-size: .8rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: var(--font);
+        transition: var(--transition);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .next-appt-btn:hover { background: rgba(255,255,255,.2) }
+
+    .next-appt-btn.light {
+        background: rgba(255,255,255,.9);
+        color: var(--text);
+        border-color: transparent
+    }
+
+    .next-appt-btn.light:hover { background: #fff }
+
+    /* 予約なし CTA */
+    .no-appt-cta {
+        background: linear-gradient(135deg, rgba(191,138,91,.06) 0%, rgba(240,150,90,.04) 100%);
+        border: 1.5px dashed var(--primary-light);
+        border-radius: var(--radius-lg);
+        padding: 32px 20px;
+        text-align: center;
+        margin-bottom: 20px
+    }
+
+    .no-appt-cta-icon { font-size: 48px; display: block; margin-bottom: 12px; animation: pulse 2.5s infinite }
+    .no-appt-cta-text { font-size: .88rem; color: var(--text-secondary); margin-bottom: 18px; line-height: 1.6 }
+
+    /* ホームセクションヘッダー */
+    .home-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        margin-top: 6px
+    }
+
+    .home-section-title {
+        font-size: .88rem;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        letter-spacing: .1px
+    }
+
+    .home-section-title::before {
+        content: '';
+        display: inline-block;
+        width: 3px;
+        height: 14px;
+        background: var(--primary);
+        border-radius: 2px;
+        flex-shrink: 0
+    }
+
+    /* ペット予約カード */
+    .pet-book-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        background: var(--bg-card);
+        border: 1.5px solid var(--border-light);
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 8px;
+        box-shadow: var(--shadow-sm);
+        -webkit-tap-highlight-color: transparent
+    }
+
+    .pet-book-card:hover {
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px)
+    }
+
+    .pet-book-card:active { transform: translateY(0) }
+
+    .pet-book-badge {
+        background: linear-gradient(135deg, var(--accent), var(--primary));
+        color: #fff;
+        font-size: .72rem;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 3px 10px rgba(191,138,91,.3)
+    }
+
+    /* その他予約（サブリスト） */
+    .sub-reservation-list {
+        margin-top: 4px;
+        margin-bottom: 4px
+    }
+
+    .sub-reservation-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-light);
+        margin-bottom: 6px;
+        box-shadow: var(--shadow-sm)
+    }
+
+    .sub-reservation-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0
+    }
+
+    .sub-reservation-dot.confirmed { background: var(--success) }
+    .sub-reservation-dot.requested { background: var(--warning) }
+
+    .sub-reservation-info { flex: 1; min-width: 0 }
+    .sub-reservation-date { font-size: .85rem; font-weight: 700; color: var(--text) }
+    .sub-reservation-meta { font-size: .75rem; color: var(--text-secondary); margin-top: 2px }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media(max-width:480px) {
+        .otp-digit { width: 44px; height: 54px; font-size: 1.4rem }
+    }
+
+    /* =====================================================
+       BUTTON LOADING STATE
+    ===================================================== */
+    .btn.is-loading {
+        position: relative;
+        color: transparent !important;
+        pointer-events: none;
+    }
+    .btn.is-loading::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px 0 0 -10px;
+        border: 2.5px solid rgba(255,255,255,0.35);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin .6s linear infinite;
+    }
+    .btn-outline.is-loading::after,
+    .btn-ghost.is-loading::after {
+        border-color: rgba(0,0,0,0.15);
+        border-top-color: var(--primary);
+    }
+
+    /* =====================================================
+       SETTINGS SCREEN
+    ===================================================== */
+    .settings-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border-light);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .settings-item:last-child { border-bottom: none; }
+    .settings-item:active { opacity: 0.7; }
+
+    .settings-item-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .settings-item-icon { font-size: 1.1rem; }
+    .settings-item-label { font-size: .9rem; font-weight: 500; color: var(--text); }
+    .settings-item-hint { font-size: .75rem; color: var(--text-secondary); margin-top: 2px; }
+    .settings-item-arrow { color: var(--text-light); font-size: 1.2rem; font-weight: 300; }
+
+    .settings-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-light);
+    }
+    .settings-toggle-row:last-child { border-bottom: none; }
+
+    /* Toggle Switch */
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 26px;
+        flex-shrink: 0;
+    }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: var(--border);
+        border-radius: 26px;
+        transition: var(--transition);
+    }
+    .toggle-slider::before {
+        content: '';
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background: white;
+        border-radius: 50%;
+        transition: var(--transition);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+</style>
+    <link rel="stylesheet" href="demo.css?v=66b485a2f8">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- ===== グローバルローディング ===== -->
+        <div id="global-loading" class="modal-overlay" style="display:none; align-items:center;">
+            <div class="loading-spinner"></div>
+        </div>
+
+        <!-- ===== トースト ===== -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- ===== ログイン画面 ===== -->
+        <div id="login-screen" class="screen">
+            <!-- ヒーロー -->
+            <div class="login-hero">
+                <div class="login-hero-icon">🐾</div>
+                <h1 class="login-hero-title">トリミング予約</h1>
+                <p class="login-hero-sub">大切なペットのトリミングをかんたん予約</p>
+            </div>
+
+            <div class="login-body">
+                <!-- STEP1: メールアドレス入力 -->
+                <div id="email-step">
+                    <p class="text-secondary text-sm mb-16" style="text-align:center; margin-bottom:18px;">メールアドレスを入力してはじめてください</p>
+                    <div class="form-group">
+                        <label class="form-label">メールアドレス</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="example@example.com" autocomplete="email">
+                        <p id="login-email-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <button id="check-email-btn" class="btn btn-primary btn-block" onclick="App.checkEmail()">
+                        次へ →
+                    </button>
+                </div>
+
+                <!-- STEP2a: 既存ユーザー → パスワードログイン -->
+                <div id="password-step" style="display:none;">
+                    <p class="text-secondary text-sm mb-16" style="text-align:center; margin-bottom:18px;">パスワードを入力してログイン</p>
+                    <div class="form-group">
+                        <label class="form-label">パスワード</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="パスワード" autocomplete="current-password">
+                        <p id="login-password-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <button id="login-btn" class="btn btn-primary btn-block" onclick="App.doLoginWithPassword()">
+                        ログイン
+                    </button>
+                    <button class="btn btn-ghost btn-block mt-8" style="font-size:0.85rem;" onclick="App.switchToOTP()">
+                        認証コードでログインする
+                    </button>
+                    <p style="text-align:center; margin-top:10px;">
+                        <a href="#" onclick="App.showPasswordReset(); return false;" style="color:var(--text-secondary); font-size:0.82rem; text-decoration:underline;">パスワードを忘れた方はこちら</a>
+                    </p>
+                </div>
+
+                <!-- STEP2b: 新規ユーザー → OTP認証 -->
+                <div id="otp-section" style="display:none;">
+                    <p class="text-secondary text-sm" style="text-align:center; margin-bottom:4px;">メールに届いた6桁のコードを入力</p>
+                    <div id="otp-inputs" class="otp-input-wrapper">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                    <button id="verify-otp-btn" class="btn btn-primary btn-block" onclick="App.verifyOTP()">
+                        認証する ✓
+                    </button>
+                    <button id="send-otp-btn" class="btn btn-ghost btn-block mt-8" style="font-size:0.85rem;" onclick="App.sendOTP()">
+                        認証コードを再送信
+                    </button>
+                    <p style="text-align:center; margin-top:14px;">
+                        <a href="#" onclick="App.backToEmail(); return false;" style="color:var(--text-secondary); font-size:0.83rem;">✏️ メールアドレスを修正する</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== パスワードリセット画面 ===== -->
+        <div id="password-reset-screen" class="screen">
+            <div class="login-hero" style="padding-bottom:20px;">
+                <div class="login-hero-icon">🔑</div>
+                <h1 class="login-hero-title">パスワードリセット</h1>
+                <p class="login-hero-sub">メールに届く認証コードで再設定できます</p>
+            </div>
+            <div class="login-body">
+                <!-- STEP1: OTP送信済み→コード入力 -->
+                <div id="reset-otp-step">
+                    <p class="text-secondary text-sm" style="text-align:center; margin-bottom:4px;">メールに届いた6桁のコードを入力</p>
+                    <div id="reset-otp-inputs" class="otp-input-wrapper">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    </div>
+                    <div class="form-group" style="margin-top:16px;">
+                        <label class="form-label">新しいパスワード</label>
+                        <input type="password" id="reset-new-password" class="form-input" placeholder="8文字以上" autocomplete="new-password">
+                        <p id="reset-new-password-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">パスワード確認</label>
+                        <input type="password" id="reset-new-password-confirm" class="form-input" placeholder="もう一度入力" autocomplete="new-password">
+                        <p id="reset-new-password-confirm-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <button id="reset-submit-btn" class="btn btn-primary btn-block" onclick="App.submitPasswordReset()">
+                        パスワードを再設定
+                    </button>
+                    <button class="btn btn-ghost btn-block mt-8" style="font-size:0.85rem;" onclick="App.sendResetOTPAgain()">
+                        認証コードを再送信
+                    </button>
+                </div>
+                <p style="text-align:center; margin-top:14px;">
+                    <a href="#" onclick="App.backToLoginFromReset(); return false;" style="color:var(--text-secondary); font-size:0.83rem;">← ログイン画面に戻る</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== プロフィール登録画面 ===== -->
+        <div id="profile-screen" class="screen">
+            <div class="app-header">
+                <h1>お客様情報登録</h1>
+                <p class="subtitle">初回のお客様情報をご入力ください</p>
+            </div>
+            <div class="form-screen-banner">
+                <div class="form-screen-banner-icon">📝</div>
+                <div>
+                    <div class="form-screen-banner-title">プロフィール設定</div>
+                    <div class="form-screen-banner-sub">入力した情報は予約時に使用されます</div>
+                </div>
+            </div>
+            <div style="padding:16px 20px 20px;">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">お名前 <span style="color:var(--danger)">*</span></label>
+                        <input type="text" id="profile-name" class="form-input" placeholder="">
+                        <p id="profile-name-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">電話番号 <span style="color:var(--danger)">*</span></label>
+                        <input type="tel" id="profile-phone" class="form-input" placeholder="" inputmode="tel">
+                        <p id="profile-phone-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">パスワード設定 <span style="color:var(--danger)">*</span></label>
+                        <input type="password" id="profile-password" class="form-input" placeholder="8文字以上" autocomplete="new-password">
+                        <p class="form-hint">次回からメール＋パスワードでログインできます</p>
+                        <p id="profile-password-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">パスワード確認 <span style="color:var(--danger)">*</span></label>
+                        <input type="password" id="profile-password-confirm" class="form-input" placeholder="もう一度入力" autocomplete="new-password">
+                        <p id="profile-password-confirm-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">郵便番号</label>
+                        <input type="text" id="profile-postal" class="form-input" placeholder="" inputmode="numeric" maxlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">住所</label>
+                        <input type="text" id="profile-address" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">備考・アレルギーなど</label>
+                        <textarea id="profile-memo" class="form-input" placeholder="ペットのアレルギー・かかりつけ医など"></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="App.saveProfile()">
+                        登録して始める
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ホーム画面 ===== -->
+        <div id="home-screen" class="screen">
+            <!-- グリーティングバナー -->
+            <div class="home-greeting">
+                <div>
+                    <div id="home-greeting-name" class="home-greeting-text">こんにちは！</div>
+                    <div class="home-greeting-sub">大切なペットのトリミングを予約しましょう</div>
+                </div>
+                <div class="home-greeting-deco">🐾</div>
+            </div>
+
+            <div class="home-content">
+                <!-- 次の予約 -->
+                <div id="home-reservation-list">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <!-- ペット一覧 -->
+                <div class="home-section-header">
+                    <span class="home-section-title">登録ペット</span>
+                    <button class="btn btn-ghost btn-sm" style="font-size:.8rem;" onclick="App.showAddPet()">＋ 追加</button>
+                </div>
+                <div id="home-pet-list">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ペット登録画面 ===== -->
+        <div id="add-pet-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.loadHome()">←</button>
+                <h1>ペット登録</h1>
+            </div>
+            <div class="form-screen-banner">
+                <div class="form-screen-banner-icon">🐾</div>
+                <div>
+                    <div class="form-screen-banner-title">ペット情報を登録</div>
+                    <div class="form-screen-banner-sub">ペットごとに予約が管理できます</div>
+                </div>
+            </div>
+            <div style="padding:16px 20px 20px;">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">ペットの名前 <span style="color:var(--danger)">*</span></label>
+                        <input type="text" id="pet-name" class="form-input" placeholder="">
+                        <p id="pet-name-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">種別 <span style="color:var(--danger)">*</span></label>
+                        <select id="pet-species" class="form-select">
+                            <option value="">選択してください</option>
+                            <option value="dog">犬</option>
+                            <option value="cat">猫</option>
+                        </select>
+                        <p id="pet-species-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">犬種・サイズ <span style="color:var(--danger)">*</span></label>
+                        <input type="text" id="pet-breed" class="form-input" placeholder="">
+                        <p id="pet-breed-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">備考</label>
+                        <textarea id="pet-notes" class="form-input" placeholder="アレルギーや気になる点など"></textarea>
+                    </div>
+                    <button id="save-pet-btn" class="btn btn-primary btn-block" onclick="App.savePet()">
+                        登録する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== メニュー選択画面 ===== -->
+        <div id="menu-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.loadHome()">←</button>
+                <h1>メニュー選択</h1>
+                <p class="subtitle" id="menu-pet-name"></p>
+            </div>
+            <div style="padding:20px;">
+                <div class="steps">
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+
+                <div class="section-title">✂️ メニューを選択</div>
+                <div id="menu-list"></div>
+
+                <div class="mt-24">
+                    <button id="menu-next-btn" class="btn btn-primary btn-block" onclick="App.goToChecklist()" disabled>
+                        次へ →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== チェックリスト画面 ===== -->
+        <div id="checklist-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back"
+                    onclick="App.showScreen('menu-screen'); App.currentStep=1; App.updateSteps();">←</button>
+                <h1>確認事項</h1>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+            </div>
+            <div style="padding:20px;">
+                <div class="steps">
+                    <div class="step-dot done"></div>
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+
+                <div class="section-title">💉 予防接種・駆除</div>
+                <p class="text-sm text-secondary mb-16">トリミングにはワクチン接種とノミダニ予防が必要です</p>
+
+                <div id="check-vaccine" class="checkbox-group mb-16" onclick="App.toggleChecklist('vaccine')">
+                    <input type="checkbox">
+                    <div class="checkbox-mark">✓</div>
+                    <span class="checkbox-label">混合ワクチン接種済み（1年以内）</span>
+                </div>
+
+                <div id="check-fleatick" class="checkbox-group mb-16" onclick="App.toggleChecklist('fleatick')">
+                    <input type="checkbox">
+                    <div class="checkbox-mark">✓</div>
+                    <span class="checkbox-label">ノミ・ダニ予防済み（1ヶ月以内）</span>
+                </div>
+
+                <div class="form-group mt-24">
+                    <label class="form-label">備考・ご要望</label>
+                    <textarea id="booking-notes" class="form-input" placeholder="カットスタイルのご希望など"></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="App.goToCalendar()">
+                    日時を選択 →
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== カレンダー画面 ===== -->
+        <div id="calendar-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back"
+                    onclick="App.showScreen('checklist-screen'); App.currentStep=2; App.updateSteps();">←</button>
+                <h1>日時選択</h1>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+            </div>
+            <div style="padding:20px;">
+                <div class="steps">
+                    <div class="step-dot done"></div>
+                    <div class="step-dot done"></div>
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                </div>
+
+                <div class="section-title">📅 ご希望の日時を選択</div>
+                <div id="calendar-area">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <div id="timeslot-area" class="mt-16"></div>
+
+                <div class="mt-24">
+                    <button id="calendar-next-btn" class="btn btn-primary btn-block" onclick="App.goToConfirm()"
+                        disabled>
+                        確認画面へ →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 予約確認画面 ===== -->
+        <div id="confirm-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back"
+                    onclick="App.showScreen('calendar-screen'); App.currentStep=3; App.updateSteps();">←</button>
+                <h1>予約内容の確認</h1>
+                <button class="header-right" onclick="App.loadHome()" title="ホームへ戻る">🏠</button>
+            </div>
+            <div style="padding:20px;">
+                <div class="steps">
+                    <div class="step-dot done"></div>
+                    <div class="step-dot done"></div>
+                    <div class="step-dot done"></div>
+                    <div class="step-dot active"></div>
+                </div>
+
+                <div class="section-title">📋 予約内容</div>
+                <div id="confirm-details"></div>
+
+                <div class="card" style="background:rgba(255,140,66,0.05); border-color:var(--accent);">
+                    <p class="text-sm" style="color:var(--accent-dark);">
+                        ⚠️ ご注意<br>
+                        ・料金は目安です。コースやペットの大きさにより変動します。<br>
+                        ・キャンセルは前日18時までWebから可能です。
+                    </p>
+                </div>
+
+                <button id="submit-reservation-btn" class="btn btn-accent btn-block btn-lg"
+                    onclick="App.submitReservation()">
+                    🐾 予約を確定する
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== 予約完了画面 ===== -->
+        <div id="complete-screen" class="screen">
+            <div style="padding:20px;">
+                <div class="success-screen">
+                    <div id="complete-icon" class="success-icon">🎉</div>
+                    <h2 id="complete-title" class="success-title">予約が確定しました！</h2>
+                    <p id="complete-message" class="success-message"></p>
+                    <button class="btn btn-primary btn-block" onclick="App.loadHome()">
+                        ホームに戻る
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 予約履歴画面 ===== -->
+        <div id="history-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.loadHome()">←</button>
+                <h1>予約履歴</h1>
+            </div>
+            <div style="padding:20px;">
+                <div id="history-list">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== マイページ ===== -->
+        <div id="mypage-screen" class="screen">
+            <div class="app-header">
+                <h1>マイページ</h1>
+            </div>
+
+            <!-- プロフィールヒーロー -->
+            <div class="profile-hero">
+                <div class="profile-avatar-lg">🐾</div>
+                <div class="profile-hero-name" id="mypage-name">---</div>
+                <div class="profile-hero-email" id="mypage-email">---</div>
+            </div>
+
+            <!-- クイックアクション -->
+            <div class="mypage-quick-actions">
+                <button class="mypage-quick-btn" onclick="App.showHistory()">
+                    <span class="mypage-quick-icon">📋</span>
+                    <span>予約履歴</span>
+                </button>
+                <button class="mypage-quick-btn" onclick="App.showEditProfile()">
+                    <span class="mypage-quick-icon">✏️</span>
+                    <span>情報編集</span>
+                </button>
+                <button class="mypage-quick-btn" onclick="App.showAddPet('mypage')">
+                    <span class="mypage-quick-icon">🐾</span>
+                    <span>ペット追加</span>
+                </button>
+                <button class="mypage-quick-btn" onclick="App.showSettings()">
+                    <span class="mypage-quick-icon">⚙️</span>
+                    <span>設定</span>
+                </button>
+            </div>
+
+            <div style="padding:0 16px 20px;">
+
+                <!-- 基本情報 -->
+                <div class="card">
+                    <div class="flex-between" style="margin-bottom:14px;">
+                        <div class="card-title">📋 基本情報</div>
+                        <button class="btn btn-outline btn-sm" onclick="App.showEditProfile()">編集</button>
+                    </div>
+                    <div id="mypage-info-rows">
+                        <div class="info-row">
+                            <span class="info-label">氏名</span>
+                            <span class="info-value" id="mypage-name-row">---</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">電話番号</span>
+                            <span class="info-value" id="mypage-phone">---</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">郵便番号</span>
+                            <span class="info-value" id="mypage-postal">---</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">住所</span>
+                            <span class="info-value" id="mypage-address">---</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">備考</span>
+                            <span class="info-value" id="mypage-memo">---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 登録ペット -->
+                <div class="flex-between mb-16">
+                    <div class="section-title" style="margin-bottom:0;">🐾 登録ペット</div>
+                    <button class="btn btn-outline btn-sm" onclick="App.showAddPet('mypage')">+ 追加</button>
+                </div>
+                <div id="mypage-pet-list"></div>
+
+            </div>
+        </div>
+
+        <!-- ===== 設定画面 ===== -->
+        <div id="settings-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.showMyPage()">←</button>
+                <h1>設定</h1>
+            </div>
+            <div style="padding:16px 20px 20px;">
+
+                <!-- セキュリティ -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:16px;">🔒 セキュリティ</div>
+                    <div class="settings-item" onclick="App.showChangePassword()">
+                        <div class="settings-item-left">
+                            <span class="settings-item-icon">🔑</span>
+                            <span class="settings-item-label">パスワード変更</span>
+                        </div>
+                        <span class="settings-item-arrow">›</span>
+                    </div>
+                </div>
+
+                <!-- 通知設定 -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:16px;">🔔 通知設定</div>
+                    <div class="settings-toggle-row">
+                        <div>
+                            <div class="settings-item-label">予約リマインド</div>
+                            <div class="settings-item-hint">前日にメールでお知らせ</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="setting-reminder" checked onchange="App.toggleSetting('reminder', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-toggle-row">
+                        <div>
+                            <div class="settings-item-label">予約確定通知</div>
+                            <div class="settings-item-hint">予約確定時にメールでお知らせ</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="setting-confirm-notify" checked onchange="App.toggleSetting('confirmNotify', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- アプリ情報 -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:16px;">ℹ️ その他</div>
+                    <div class="settings-item" onclick="App.showTerms()">
+                        <div class="settings-item-left">
+                            <span class="settings-item-icon">📄</span>
+                            <span class="settings-item-label">利用規約</span>
+                        </div>
+                        <span class="settings-item-arrow">›</span>
+                    </div>
+                    <div class="settings-item" onclick="App.showPrivacy()">
+                        <div class="settings-item-left">
+                            <span class="settings-item-icon">🛡️</span>
+                            <span class="settings-item-label">プライバシーポリシー</span>
+                        </div>
+                        <span class="settings-item-arrow">›</span>
+                    </div>
+                    <div class="info-row" style="border:none; padding:8px 0 0;">
+                        <span class="info-label">バージョン</span>
+                        <span class="info-value" style="color:var(--text-light);">1.0.0</span>
+                    </div>
+                </div>
+
+                <!-- ログアウト・アカウント -->
+                <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="App.logout()">
+                    🚪 ログアウト
+                </button>
+                <button class="btn btn-ghost btn-block" style="margin-top:8px; color:var(--danger); font-size:.82rem;" onclick="App.requestAccountDeletion()">
+                    アカウント削除を依頼
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== パスワード変更画面 ===== -->
+        <div id="change-password-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.showSettings()">←</button>
+                <h1>パスワード変更</h1>
+            </div>
+            <div style="padding:16px 20px 20px;">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">新しいパスワード</label>
+                        <input type="password" id="new-password" class="form-input" placeholder="8文字以上" autocomplete="new-password">
+                        <p id="new-password-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">パスワード確認</label>
+                        <input type="password" id="new-password-confirm" class="form-input" placeholder="もう一度入力" autocomplete="new-password">
+                        <p id="new-password-confirm-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <button id="change-pw-btn" class="btn btn-primary btn-block" onclick="App.changePassword()">パスワードを変更</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== プロフィール編集画面 ===== -->
+        <div id="edit-profile-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.showMyPage()">←</button>
+                <h1>プロフィール編集</h1>
+            </div>
+            <div class="form-screen-banner">
+                <div class="form-screen-banner-icon">✏️</div>
+                <div>
+                    <div class="form-screen-banner-title">お客様情報の編集</div>
+                    <div class="form-screen-banner-sub">変更後に「保存する」を押してください</div>
+                </div>
+            </div>
+            <div style="padding:16px 20px 20px;">
+                <div class="card">
+                    <div class="form-group">
+                        <label class="form-label">お名前 <span style="color:var(--danger)">*</span></label>
+                        <input type="text" id="edit-name" class="form-input" placeholder="">
+                        <p id="edit-name-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">電話番号 <span style="color:var(--danger)">*</span></label>
+                        <input type="tel" id="edit-phone" class="form-input" placeholder="" inputmode="tel">
+                        <p id="edit-phone-error" class="form-error" style="display:none;"></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">郵便番号</label>
+                        <input type="text" id="edit-postal" class="form-input" placeholder="" inputmode="numeric" maxlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">住所</label>
+                        <input type="text" id="edit-address" class="form-input" placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">備考・アレルギーなど</label>
+                        <textarea id="edit-memo" class="form-input" placeholder="ペットのアレルギー・かかりつけ医など"></textarea>
+                    </div>
+                    <button id="save-edit-profile-btn" class="btn btn-primary btn-block" onclick="App.saveEditProfile()">
+                        保存する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 予約日時変更画面 ===== -->
+        <div id="change-reservation-screen" class="screen">
+            <div class="app-header">
+                <button class="header-back" onclick="App.showHistory()">←</button>
+                <h1>📅 予約日時の変更</h1>
+            </div>
+            <div style="padding:20px;">
+                <!-- 現在の予約情報 -->
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-title" style="margin-bottom:12px;">現在の予約</div>
+                    <div class="info-row">
+                        <span class="info-label">日時</span>
+                        <span class="info-value" id="change-current-datetime">---</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">ペット</span>
+                        <span class="info-value" id="change-current-pet">---</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">メニュー</span>
+                        <span class="info-value" id="change-current-menu">---</span>
+                    </div>
+                </div>
+
+                <div class="section-title">新しい日時を選択</div>
+
+                <!-- カレンダーエリア -->
+                <div id="change-calendar-area" style="margin-bottom:16px;">
+                    <div class="loading-spinner"></div>
+                </div>
+
+                <!-- 時間枠エリア -->
+                <div id="change-timeslot-area"></div>
+
+                <!-- 選択中の新日時表示 -->
+                <div id="change-selected-info" style="display:none; margin-top:16px;">
+                    <div class="card" style="background:var(--primary-light,#EBF4FF); border:1px solid var(--primary);">
+                        <div style="font-size:.85rem; color:var(--text-secondary); margin-bottom:4px;">変更後の日時</div>
+                        <div style="font-weight:700; color:var(--primary);" id="change-selected-label">---</div>
+                    </div>
+                </div>
+
+                <!-- 確定ボタン -->
+                <button id="change-confirm-btn" class="btn btn-primary btn-block" style="margin-top:20px; display:none;" onclick="App.confirmChangeReservation()">
+                    この日時に変更する
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== カスタム確認モーダル ===== -->
+        <div id="confirm-modal" class="modal-overlay" style="display:none; align-items:center; justify-content:center;">
+            <div class="modal-dialog">
+                <div class="modal-title" id="confirm-modal-title">確認</div>
+                <div class="modal-body" id="confirm-modal-body"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-ghost" id="confirm-modal-cancel">キャンセル</button>
+                    <button class="btn btn-danger" id="confirm-modal-ok">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ボトムナビゲーション ===== -->
+        <nav id="bottom-nav" class="bottom-nav" style="display:none;">
+            <button class="nav-item" id="nav-home" onclick="App.loadHome()">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">ホーム</span>
+            </button>
+            <button class="nav-item" id="nav-history" onclick="App.showHistory()">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">履歴</span>
+            </button>
+            <button class="nav-item" id="nav-mypage" onclick="App.showMyPage()">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">マイページ</span>
+            </button>
+            <button class="nav-item" id="nav-settings" onclick="App.showSettings()">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">設定</span>
+            </button>
+        </nav>
+
+    </div><!-- /.app-container -->
+
+    <script src="gas-shim.js?v=b10f9bba6b"></script>
+    <script src="server.js?v=7ca23bf3cf"></script>
+    <script src="demo.js?v=41fcb1039c"></script>
+    <script>
+    // =====================================================
+    // トリミング予約システム - 顧客画面 カレンダーコンポーネント
+    // =====================================================
+
+    const Calendar = {
+        year: 0,
+        month: 0,
+        selectedDate: null,
+        slots: [],
+
+        init(year, month) {
+            this.year = year;
+            this.month = month;
+            this.selectedDate = null;
+        },
+
+        setSlots(slots) {
+            this.slots = slots;
+        },
+
+        render(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const daysInMonth = new Date(this.year, this.month, 0).getDate();
+            const firstDow = new Date(this.year, this.month - 1, 1).getDay();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            // 各日の枠情報をマップ化
+            const slotMap = {};
+            for (const slot of this.slots) {
+                const dateKey = slot.date;
+                if (!slotMap[dateKey]) slotMap[dateKey] = { total: 0, available: 0 };
+                slotMap[dateKey].total++;
+                slotMap[dateKey].available += slot.available;
+            }
+
+            let html = `
+      <div class="calendar-container">
+        <div class="calendar-nav">
+          <button class="calendar-nav-btn" onclick="Calendar.prevMonth()" id="cal-prev">‹</button>
+          <span class="calendar-month">${this.year}年${this.month}月</span>
+          <button class="calendar-nav-btn" onclick="Calendar.nextMonth()" id="cal-next">›</button>
+        </div>
+        <div class="calendar-grid">
+          <div class="calendar-dow sun">日</div>
+          <div class="calendar-dow">月</div>
+          <div class="calendar-dow">火</div>
+          <div class="calendar-dow">水</div>
+          <div class="calendar-dow">木</div>
+          <div class="calendar-dow">金</div>
+          <div class="calendar-dow sat">土</div>
+    `;
+
+            // 空白セル
+            for (let i = 0; i < firstDow; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            // 日付セル
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(this.year, this.month - 1, day);
+                date.setHours(0, 0, 0, 0);
+                const dateKey = this.formatDate(date);
+                const dow = date.getDay();
+                const isPast = date < today;
+                const isToday = date.getTime() === today.getTime();
+                const isSelected = this.selectedDate === dateKey;
+                const isSunday = dow === 0;
+                const slotInfo = slotMap[dateKey];
+
+                let classes = 'calendar-day';
+                if (isPast) classes += ' past';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+                if (isSunday) classes += ' sun';
+
+                if (!isPast && slotInfo) {
+                    if (slotInfo.available > 0) {
+                        classes += ' has-slots';
+                    } else {
+                        classes += ' full';
+                    }
+                }
+
+                const clickable = !isPast && slotInfo && slotInfo.available > 0;
+                const onclick = clickable ? `Calendar.selectDate('${dateKey}')` : '';
+
+                html += `<div class="${classes}" ${onclick ? 'onclick="' + onclick + '"' : ''}>${day}</div>`;
+            }
+
+            html += '</div></div>';
+
+            container.innerHTML = html;
+        },
+
+        selectDate(dateKey) {
+            this.selectedDate = dateKey;
+            const calContainerId = (typeof App !== 'undefined' && App._calendarContainerId) || 'calendar-area';
+            this.render(calContainerId);
+
+            // 選択日の時間枠を表示
+            const daySlots = this.slots.filter(s => s.date === dateKey);
+            this.renderTimeSlots(daySlots);
+
+            if (typeof onDateSelected === 'function') {
+                onDateSelected(dateKey);
+            }
+        },
+
+        renderTimeSlots(daySlots) {
+            const containerId = (typeof App !== 'undefined' && App._timeslotContainerId) || 'timeslot-area';
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (daySlots.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-text">この日は予約枠がありません</div></div>';
+                return;
+            }
+
+            let html = '<div class="timeslot-list">';
+            for (const slot of daySlots) {
+                const isFull = slot.available <= 0;
+                const classes = 'timeslot-item' + (isFull ? ' full' : '');
+
+                let statusClass = 'available';
+                let statusText = '◎ 空き';
+                if (isFull) {
+                    statusClass = 'full';
+                    statusText = '× 満席';
+                } else if (slot.available < slot.capacity) {
+                    statusClass = 'limited';
+                    statusText = '△ 残りわずか';
+                }
+
+                const onclick = isFull ? '' : `App.selectSlot('${slot.id}', '${slot.time}', '${slot.dateFormatted}')`;
+
+                html += `
+        <div class="${classes}" ${onclick ? 'onclick="' + onclick + '"' : ''} data-slot-id="${slot.id}">
+          <span class="timeslot-time">${slot.time}</span>
+          <span class="timeslot-status ${statusClass}">${statusText}</span>
+        </div>
+      `;
+            }
+            html += '</div>';
+
+            container.innerHTML = html;
+        },
+
+        prevMonth() {
+            this.month--;
+            if (this.month < 1) { this.month = 12; this.year--; }
+            this.selectedDate = null;
+            if (typeof App !== 'undefined' && App._calendarMode === 'change') {
+                App.loadChangeSlots(this.year, this.month);
+            } else {
+                App.loadSlots(this.year, this.month);
+            }
+        },
+
+        nextMonth() {
+            this.month++;
+            if (this.month > 12) { this.month = 1; this.year++; }
+            this.selectedDate = null;
+            if (typeof App !== 'undefined' && App._calendarMode === 'change') {
+                App.loadChangeSlots(this.year, this.month);
+            } else {
+                App.loadSlots(this.year, this.month);
+            }
+        },
+
+        formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return y + '-' + m + '-' + d;
+        }
+    };
+</script>
+    <script>
+    // =====================================================
+    // トリミング予約システム - 顧客画面メインロジック
+    // =====================================================
+
+    const App = {
+        // --- State ---
+        token: null,
+        user: null,
+        pets: [],
+        selectedPet: null,
+        selectedMenu: null,
+        selectedSlot: null,
+        selectedSlotTime: '',
+        selectedSlotDate: '',
+        checklistVaccine: false,
+        checklistFleatick: false,
+        notes: '',
+        currentStep: 0,
+
+        // --- 予約変更フロー State ---
+        _calendarMode: 'book',
+        _calendarContainerId: 'calendar-area',
+        _timeslotContainerId: 'timeslot-area',
+        _changeReservationId: null,
+        _changeSelectedSlot: null,
+        _changeSelectedTime: '',
+        _changeSelectedDate: '',
+        _historyReservations: [],
+
+        // --- Init ---
+        init() {
+            this.token = localStorage.getItem('trimming_token');
+            if (this.token) {
+                this.checkSession();
+            } else {
+                this.showScreen('login-screen');
+            }
+        },
+
+        // =====================================================
+        // ボタンローディングヘルパー
+        // =====================================================
+        setBtnLoading(btn, loading, originalText) {
+            if (!btn) return;
+            if (loading) {
+                btn._origText = btn._origText || originalText || btn.textContent;
+                btn.classList.add('is-loading');
+                btn.disabled = true;
+            } else {
+                btn.classList.remove('is-loading');
+                btn.disabled = false;
+                btn.textContent = btn._origText || originalText || btn.textContent;
+                btn._origText = null;
+            }
+        },
+
+        // =====================================================
+        // 認証
+        // =====================================================
+
+        checkSession() {
+            this.showLoading(true);
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showLoading(false);
+                    if (result.success) {
+                        this.user = result.user;
+                        this.loadHome();
+                    } else {
+                        localStorage.removeItem('trimming_token');
+                        this.token = null;
+                        this.showScreen('login-screen');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.showLoading(false);
+                    this.showScreen('login-screen');
+                })
+                .getCurrentUser(this.token);
+        },
+
+        checkEmail() {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) { this.showFieldError('login-email', 'メールアドレスを入力してください'); return; }
+            this.clearFieldError('login-email');
+
+            const btn = document.getElementById('check-email-btn');
+            this.setBtnLoading(btn, true, '次へ →');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, '次へ →');
+                    if (!result.success) { this.showFieldError('login-email', result.message || 'エラーが発生しました'); return; }
+                    if (result.exists && result.hasPassword) {
+                        document.getElementById('email-step').style.display = 'none';
+                        document.getElementById('password-step').style.display = 'block';
+                        document.getElementById('otp-section').style.display = 'none';
+                        document.getElementById('login-password').focus();
+                    } else {
+                        this.sendOTP();
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, '次へ →');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .checkEmailExists(email);
+        },
+
+        doLoginWithPassword() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!password) { this.showFieldError('login-password', 'パスワードを入力してください'); return; }
+            this.clearFieldError('login-password');
+
+            const btn = document.getElementById('login-btn');
+            this.setBtnLoading(btn, true, 'ログイン');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, 'ログイン');
+                    if (result.success) {
+                        this.token = result.token;
+                        localStorage.setItem('trimming_token', result.token);
+                        this.checkSession();
+                    } else {
+                        this.showFieldError('login-password', result.message);
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, 'ログイン');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .loginWithPassword(email, password);
+        },
+
+        switchToOTP() {
+            document.getElementById('password-step').style.display = 'none';
+            document.getElementById('email-step').style.display = 'none';
+            document.getElementById('login-password').value = '';
+            this.clearFieldError('login-password');
+            this.sendOTP();
+        },
+
+        sendOTP() {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) { this.showToast('メールアドレスを入力してください', 'error'); return; }
+
+            document.getElementById('email-step').style.display = 'none';
+            document.getElementById('password-step').style.display = 'none';
+            document.getElementById('otp-section').style.display = 'block';
+
+            const resendBtn = document.getElementById('send-otp-btn');
+            if (resendBtn) { resendBtn.disabled = true; resendBtn.textContent = '送信中...'; }
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this.showToast(result.message, 'success');
+                        document.getElementById('otp-inputs').querySelectorAll('input')[0].focus();
+                        if (resendBtn) this.startResendTimer(resendBtn);
+                    } else {
+                        this.showToast(result.message, 'error');
+                        document.getElementById('email-step').style.display = 'block';
+                        document.getElementById('otp-section').style.display = 'none';
+                        if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = '認証コードを再送信'; }
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                    document.getElementById('email-step').style.display = 'block';
+                    document.getElementById('otp-section').style.display = 'none';
+                    if (resendBtn) { resendBtn.disabled = false; resendBtn.textContent = '認証コードを再送信'; }
+                })
+                .sendOTP(email);
+        },
+
+        startResendTimer(btn) {
+            let remaining = 60;
+            btn.textContent = '再送信 (' + remaining + '秒)';
+            const timer = setInterval(() => {
+                remaining--;
+                btn.textContent = '再送信 (' + remaining + '秒)';
+                if (remaining <= 0) { clearInterval(timer); btn.disabled = false; btn.textContent = '認証コードを再送信'; }
+            }, 1000);
+        },
+
+        verifyOTP() {
+            const email = document.getElementById('login-email').value.trim();
+            const inputs = document.getElementById('otp-inputs').querySelectorAll('input');
+            let code = '';
+            inputs.forEach(input => code += input.value);
+            if (code.length !== 6) { this.showToast('6桁のコードを入力してください', 'error'); return; }
+
+            const btn = document.getElementById('verify-otp-btn');
+            this.setBtnLoading(btn, true, '認証する ✓');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, '認証する ✓');
+                    if (result.success) {
+                        this.token = result.token;
+                        this.user = { id: result.userId };
+                        localStorage.setItem('trimming_token', result.token);
+                        if (result.isNewUser) {
+                            this.showScreen('profile-screen');
+                        } else {
+                            this.checkSession();
+                        }
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, '認証する ✓');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .verifyOTP(email, code);
+        },
+
+        saveProfile() {
+            const name = document.getElementById('profile-name').value.trim();
+            const phone = document.getElementById('profile-phone').value.trim();
+            const password = document.getElementById('profile-password').value;
+            const passwordConfirm = document.getElementById('profile-password-confirm').value;
+            const postalCode = document.getElementById('profile-postal').value.trim();
+            const address = document.getElementById('profile-address').value.trim();
+            const memo = document.getElementById('profile-memo').value.trim();
+
+            let hasError = false;
+            this.clearFieldError('profile-name');
+            this.clearFieldError('profile-phone');
+            this.clearFieldError('profile-password');
+            this.clearFieldError('profile-password-confirm');
+
+            if (!name) { this.showFieldError('profile-name', 'お名前を入力してください'); hasError = true; }
+            if (!phone) { this.showFieldError('profile-phone', '電話番号を入力してください'); hasError = true; }
+            if (!password) { this.showFieldError('profile-password', 'パスワードを入力してください'); hasError = true; }
+            else if (password.length < 8) { this.showFieldError('profile-password', 'パスワードは8文字以上で入力してください'); hasError = true; }
+            if (!passwordConfirm) { this.showFieldError('profile-password-confirm', 'パスワード確認を入力してください'); hasError = true; }
+            else if (password && password !== passwordConfirm) { this.showFieldError('profile-password-confirm', 'パスワードが一致しません'); hasError = true; }
+            if (hasError) return;
+
+            const btn = document.querySelector('#profile-screen .btn-primary');
+            this.setBtnLoading(btn, true, '登録して始める');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, '登録して始める');
+                    if (result.success) {
+                        this.showToast('プロフィールを保存しました', 'success');
+                        this.checkSession();
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, '登録して始める');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .updateUserProfile(this.token, { name, phone, password, postalCode, address, memo });
+        },
+
+        // =====================================================
+        // パスワードリセット
+        // =====================================================
+
+        showPasswordReset() {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) { this.showToast('メールアドレスを先に入力してください', 'error'); return; }
+
+            const btn = document.getElementById('login-btn');
+            this.setBtnLoading(btn, true, 'ログイン');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, 'ログイン');
+                    if (result.success) {
+                        this.showToast(result.message, 'success');
+                        this.showScreen('password-reset-screen');
+                        this.setupResetOTPInputs();
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, 'ログイン');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .sendPasswordResetOTP(email);
+        },
+
+        setupResetOTPInputs() {
+            const inputs = document.querySelectorAll('#reset-otp-inputs .otp-digit');
+            inputs.forEach(i => i.value = '');
+            inputs.forEach((input, index) => {
+                input.oninput = (e) => { if (e.target.value.length === 1 && index < inputs.length - 1) inputs[index + 1].focus(); };
+                input.onkeydown = (e) => { if (e.key === 'Backspace' && !e.target.value && index > 0) inputs[index - 1].focus(); };
+                input.onpaste = (e) => {
+                    e.preventDefault();
+                    const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+                    for (let i = 0; i < Math.min(paste.length, inputs.length); i++) inputs[i].value = paste[i];
+                    if (paste.length >= inputs.length) inputs[inputs.length - 1].focus();
+                };
+            });
+            if (inputs[0]) inputs[0].focus();
+        },
+
+        submitPasswordReset() {
+            const email = document.getElementById('login-email').value.trim();
+            const inputs = document.querySelectorAll('#reset-otp-inputs .otp-digit');
+            let code = '';
+            inputs.forEach(i => code += i.value);
+            const pw = document.getElementById('reset-new-password').value;
+            const pwc = document.getElementById('reset-new-password-confirm').value;
+
+            this.clearFieldError('reset-new-password');
+            this.clearFieldError('reset-new-password-confirm');
+            let hasError = false;
+            if (code.length !== 6) { this.showToast('6桁のコードを入力してください', 'error'); return; }
+            if (!pw || pw.length < 8) { this.showFieldError('reset-new-password', '8文字以上で入力してください'); hasError = true; }
+            if (pw !== pwc) { this.showFieldError('reset-new-password-confirm', 'パスワードが一致しません'); hasError = true; }
+            if (hasError) return;
+
+            const btn = document.getElementById('reset-submit-btn');
+            this.setBtnLoading(btn, true, 'パスワードを再設定');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, 'パスワードを再設定');
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) this.backToLoginFromReset();
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, 'パスワードを再設定');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .resetPasswordWithOTP(email, code, pw);
+        },
+
+        sendResetOTPAgain() {
+            const email = document.getElementById('login-email').value.trim();
+            google.script.run
+                .withSuccessHandler(r => { this.showToast(r.message, r.success ? 'success' : 'error'); })
+                .sendPasswordResetOTP(email);
+        },
+
+        backToLoginFromReset() {
+            document.getElementById('email-step').style.display = 'block';
+            document.getElementById('password-step').style.display = 'none';
+            document.getElementById('otp-section').style.display = 'none';
+            this.showScreen('login-screen');
+        },
+
+        // =====================================================
+        // ログイン画面ナビゲーション
+        // =====================================================
+
+        backToEmail() {
+            document.getElementById('otp-section').style.display = 'none';
+            document.getElementById('password-step').style.display = 'none';
+            document.getElementById('email-step').style.display = 'block';
+            document.getElementById('otp-inputs').querySelectorAll('input').forEach(i => i.value = '');
+            document.getElementById('login-email').focus();
+        },
+
+        logout() {
+            localStorage.removeItem('trimming_token');
+            this.token = null;
+            this.user = null;
+            this.pets = [];
+            this.showBottomNav(false);
+            document.getElementById('email-step').style.display = 'block';
+            document.getElementById('password-step').style.display = 'none';
+            document.getElementById('otp-section').style.display = 'none';
+            document.getElementById('login-email').value = '';
+            this.showScreen('login-screen');
+        },
+
+        // =====================================================
+        // ホーム画面
+        // =====================================================
+
+        loadHome() {
+            this.showBottomNav(true);
+            this.setNavActive('nav-home');
+            this.showScreen('home-screen');
+
+            const hour = new Date().getHours();
+            const greeting = hour < 11 ? 'おはようございます' : hour < 17 ? 'こんにちは' : 'こんばんは';
+            const nameEl = document.getElementById('home-greeting-name');
+            if (nameEl) {
+                const name = (this.user && this.user.name) ? this.user.name + ' さん' : 'お客様';
+                nameEl.textContent = greeting + '、' + name + '！';
+            }
+
+            this.loadPets();
+            this.loadReservations();
+        },
+
+        loadPets() {
+            const container = document.getElementById('home-pet-list');
+            if (container) container.innerHTML = '<div class="loading-spinner"></div>';
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this.pets = result.pets;
+                        this.renderPetList('home-pet-list');
+                    } else {
+                        if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">' + this.escapeHtml(result.message || 'ペット情報の読み込みに失敗しました') + '</div></div>';
+                    }
+                })
+                .withFailureHandler(err => {
+                    if (container) container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">ペット情報の読み込みに失敗しました</div></div>';
+                })
+                .getPetsByUser(this.token);
+        },
+
+        loadReservations() {
+            google.script.run
+                .withSuccessHandler(result => { if (result.success) this.renderReservationList(result.reservations); })
+                .withFailureHandler(err => {
+                    const c = document.getElementById('home-reservation-list');
+                    if (c) c.innerHTML = '<div class="text-center text-secondary text-sm" style="padding:16px;">読み込みに失敗しました</div>';
+                })
+                .getReservationsByUser(this.token);
+        },
+
+        renderPetList(containerId, mode) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            if (this.pets.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🐾</div><div class="empty-state-text">ペットが登録されていません</div></div>';
+                return;
+            }
+
+            let html = '';
+            for (const pet of this.pets) {
+                const icon = pet.species === 'dog' ? '🐕' : '🐈';
+                const speciesLabel = pet.species === 'dog' ? '犬' : '猫';
+                if (mode === 'mypage') {
+                    html += '<div class="pet-card"><div class="pet-avatar ' + pet.species + '">' + icon + '</div><div class="pet-info"><div class="pet-name">' + this.escapeHtml(pet.name) + '</div><div class="pet-detail">' + speciesLabel + (pet.breedOrSize ? ' / ' + this.escapeHtml(pet.breedOrSize) : '') + '</div>' + (pet.notes ? '<div class="pet-detail" style="margin-top:2px;">📝 ' + this.escapeHtml(pet.notes) + '</div>' : '') + '</div></div>';
+                } else {
+                    html += '<div class="pet-book-card" onclick="App.startBooking(\'' + pet.id + '\')"><div class="pet-avatar ' + pet.species + '">' + icon + '</div><div class="pet-info"><div class="pet-name">' + this.escapeHtml(pet.name) + '</div><div class="pet-detail">' + speciesLabel + (pet.breedOrSize ? ' · ' + this.escapeHtml(pet.breedOrSize) : '') + '</div></div><span class="pet-book-badge">予約する</span></div>';
+                }
+            }
+            container.innerHTML = html;
+        },
+
+        renderReservationList(reservations) {
+            const container = document.getElementById('home-reservation-list');
+            if (!container) return;
+
+            const today = new Date().toISOString().slice(0, 10);
+            const upcoming = reservations.filter(r =>
+                (r.status === 'CONFIRMED' || r.status === 'REQUESTED') && r.dateISO && r.dateISO >= today
+            ).slice(0, 4);
+
+            if (upcoming.length === 0) {
+                container.innerHTML = '<div class="no-appt-cta"><span class="no-appt-cta-icon">✂️</span><div class="no-appt-cta-text">現在ご予約はありません<br>ペットをタップして新しい予約をとりましょう</div></div>';
+                return;
+            }
+
+            const next = upcoming[0];
+            const canChange = next.status === 'CONFIRMED' || next.status === 'REQUESTED';
+            let html = '<div class="next-appt-card"><div class="next-appt-label">次のご予約</div><div class="next-appt-date">' + this.escapeHtml(next.date) + '</div><div class="next-appt-meta">' + this.escapeHtml(next.time) + ' ／ ' + this.escapeHtml(next.petName) + ' ／ ' + this.escapeHtml(next.menuName) + '</div><span class="badge" style="background:rgba(255,255,255,.15); color:rgba(255,255,255,.9); margin-bottom:16px; display:inline-flex;">' + this.escapeHtml(next.statusLabel) + '</span>';
+            if (canChange) {
+                html += '<div class="next-appt-actions"><button class="next-appt-btn light" onclick="App.showChangeReservation(\'' + next.id + '\')">📅 日時変更</button><button class="next-appt-btn" onclick="App.cancelReservation(\'' + next.id + '\')">キャンセル</button></div>';
+            }
+            html += '</div>';
+
+            if (upcoming.length > 1) {
+                html += '<div class="home-section-header" style="margin-top:0;"><span class="home-section-title">その他の予約</span></div><div class="sub-reservation-list">';
+                for (let i = 1; i < upcoming.length; i++) {
+                    const r = upcoming[i];
+                    const dotClass = r.status === 'CONFIRMED' ? 'confirmed' : 'requested';
+                    html += '<div class="sub-reservation-item"><div class="sub-reservation-dot ' + dotClass + '"></div><div class="sub-reservation-info"><div class="sub-reservation-date">' + this.escapeHtml(r.date) + ' ' + this.escapeHtml(r.time) + '</div><div class="sub-reservation-meta">' + this.escapeHtml(r.petName) + ' ／ ' + this.escapeHtml(r.menuName) + '</div></div><span class="badge ' + getBadgeClass(r.status) + '">' + this.escapeHtml(r.statusLabel) + '</span></div>';
+                }
+                html += '</div>';
+            }
+            html += '<button class="btn btn-ghost btn-block" style="font-size:.82rem; color:var(--text-secondary); margin-top:8px;" onclick="App.showHistory()">予約履歴をすべて見る →</button>';
+            container.innerHTML = html;
+        },
+
+        // =====================================================
+        // 予約フロー
+        // =====================================================
+
+        showAddPet(source) {
+            this._petAddSource = source || 'home';
+            document.getElementById('pet-name').value = '';
+            document.getElementById('pet-species').value = '';
+            document.getElementById('pet-breed').value = '';
+            document.getElementById('pet-notes').value = '';
+            this.clearFieldError('pet-name');
+            this.clearFieldError('pet-species');
+            this.clearFieldError('pet-breed');
+            this.showScreen('add-pet-screen');
+        },
+
+        savePet() {
+            const name = document.getElementById('pet-name').value.trim();
+            const species = document.getElementById('pet-species').value;
+            const breedOrSize = document.getElementById('pet-breed').value.trim();
+            const notes = document.getElementById('pet-notes').value.trim();
+
+            let hasError = false;
+            this.clearFieldError('pet-name');
+            this.clearFieldError('pet-species');
+            this.clearFieldError('pet-breed');
+            if (!name) { this.showFieldError('pet-name', 'ペットの名前を入力してください'); hasError = true; }
+            if (!species) { this.showFieldError('pet-species', '種別を選択してください'); hasError = true; }
+            if (!breedOrSize) { this.showFieldError('pet-breed', '犬種・サイズを入力してください'); hasError = true; }
+            if (hasError) return;
+
+            const btn = document.getElementById('save-pet-btn');
+            this.setBtnLoading(btn, true, '登録する');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, '登録する');
+                    if (result.success) {
+                        this.showToast(result.message, 'success');
+                        google.script.run
+                            .withSuccessHandler(r => {
+                                if (r.success) this.pets = r.pets;
+                                if (this._petAddSource === 'mypage') this.showMyPage(); else this.loadHome();
+                            })
+                            .withFailureHandler(() => { if (this._petAddSource === 'mypage') this.showMyPage(); else this.loadHome(); })
+                            .getPetsByUser(this.token);
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, '登録する');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .createPet(this.token, { name, species, breedOrSize, notes });
+        },
+
+        startBooking(petId) {
+            this.selectedPet = this.pets.find(p => p.id === petId);
+            if (!this.selectedPet) return;
+            this.selectedMenu = null;
+            this.selectedSlot = null;
+            this.checklistVaccine = false;
+            this.checklistFleatick = false;
+            this.notes = '';
+            this.currentStep = 1;
+            this.showScreen('menu-screen');
+            this.renderMenus();
+            this.updateSteps();
+        },
+
+        renderMenus() {
+            const container = document.getElementById('menu-list');
+            if (!container) return;
+            const species = this.selectedPet.species;
+            const menus = species === 'cat'
+                ? [{ id: 'cat_trim', name: 'トリミングコース（猫）', description: 'シャンプー・ブロー・カット・爪切り・耳掃除', priceRange: '7,000円〜', duration: 120 }]
+                : [
+                    { id: 'shampoo_cut_small', name: 'シャンプー＆カットコース（小型犬）', description: 'シャンプー・ブロー・全身カット・爪切り・耳掃除・肛門腺絞り', priceRange: '5,000円〜' },
+                    { id: 'shampoo_cut_medium', name: 'シャンプー＆カットコース（中型犬）', description: 'シャンプー・ブロー・全身カット・爪切り・耳掃除・肛門腺絞り', priceRange: '7,000円〜' },
+                    { id: 'shampoo_cut_large', name: 'シャンプー＆カットコース（大型犬）', description: 'シャンプー・ブロー・全身カット・爪切り・耳掃除・肛門腺絞り', priceRange: '10,000円〜' },
+                    { id: 'shampoo_only_small', name: 'シャンプーコース（小型犬）', description: 'シャンプー・ブロー・爪切り・耳掃除・肛門腺絞り', priceRange: '3,500円〜' },
+                    { id: 'shampoo_only_medium', name: 'シャンプーコース（中型犬）', description: 'シャンプー・ブロー・爪切り・耳掃除・肛門腺絞り', priceRange: '5,000円〜' },
+                    { id: 'shampoo_only_large', name: 'シャンプーコース（大型犬）', description: 'シャンプー・ブロー・爪切り・耳掃除・肛門腺絞り', priceRange: '7,000円〜' }
+                ];
+            let html = '<div class="selection-grid">';
+            for (const menu of menus) {
+                html += '<div class="selection-card" onclick="App.selectMenu(\'' + menu.id + '\', this)" data-menu-id="' + menu.id + '"><input type="radio" name="menu"><div class="selection-card-title">' + menu.name + '</div><div class="selection-card-desc">' + menu.description + '</div><div class="selection-card-price">💰 ' + menu.priceRange + '</div></div>';
+            }
+            html += '</div>';
+            container.innerHTML = html;
+        },
+
+        selectMenu(menuId, el) {
+            this.selectedMenu = menuId;
+            document.querySelectorAll('#menu-list .selection-card').forEach(c => c.classList.remove('selected'));
+            if (el) el.classList.add('selected');
+            document.getElementById('menu-next-btn').disabled = false;
+        },
+
+        goToChecklist() {
+            if (!this.selectedMenu) { this.showToast('メニューを選択してください', 'error'); return; }
+            this.currentStep = 2;
+            this.showScreen('checklist-screen');
+            this.updateSteps();
+        },
+
+        toggleChecklist(type) {
+            if (type === 'vaccine') {
+                this.checklistVaccine = !this.checklistVaccine;
+                document.getElementById('check-vaccine').classList.toggle('checked', this.checklistVaccine);
+            } else {
+                this.checklistFleatick = !this.checklistFleatick;
+                document.getElementById('check-fleatick').classList.toggle('checked', this.checklistFleatick);
+            }
+        },
+
+        goToCalendar() {
+            this.currentStep = 3;
+            this.showScreen('calendar-screen');
+            this.updateSteps();
+            const now = new Date();
+            Calendar.init(now.getFullYear(), now.getMonth() + 1);
+            this.loadSlots(now.getFullYear(), now.getMonth() + 1);
+        },
+
+        loadSlots(year, month) {
+            document.getElementById('calendar-area').innerHTML = '<div class="loading-spinner"></div>';
+            document.getElementById('timeslot-area').innerHTML = '';
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) { Calendar.init(year, month); Calendar.setSlots(result.slots); Calendar.render('calendar-area'); }
+                    else this.showToast(result.message, 'error');
+                })
+                .withFailureHandler(err => this.showToast('カレンダーの読み込みに失敗しました', 'error'))
+                .getAvailableSlots(this.token, year, month);
+        },
+
+        selectSlot(slotId, time, dateFormatted) {
+            const containerId = this._timeslotContainerId || 'timeslot-area';
+            document.querySelectorAll('#' + containerId + ' .timeslot-item').forEach(el => el.classList.remove('selected'));
+            const slotEl = document.querySelector('#' + containerId + ' .timeslot-item[data-slot-id="' + slotId + '"]');
+            if (slotEl) slotEl.classList.add('selected');
+
+            if (this._calendarMode === 'change') {
+                this._changeSelectedSlot = slotId;
+                this._changeSelectedTime = time;
+                this._changeSelectedDate = dateFormatted;
+                const infoEl = document.getElementById('change-selected-info');
+                const labelEl = document.getElementById('change-selected-label');
+                const btnEl = document.getElementById('change-confirm-btn');
+                if (infoEl) infoEl.style.display = 'block';
+                if (labelEl) labelEl.textContent = dateFormatted + ' ' + time;
+                if (btnEl) btnEl.style.display = 'block';
+            } else {
+                this.selectedSlot = slotId;
+                this.selectedSlotTime = time;
+                this.selectedSlotDate = dateFormatted;
+                document.getElementById('calendar-next-btn').disabled = false;
+            }
+        },
+
+        goToConfirm() {
+            if (!this.selectedSlot) { this.showToast('予約枠を選択してください', 'error'); return; }
+            this.currentStep = 4;
+            this.notes = document.getElementById('booking-notes') ? document.getElementById('booking-notes').value : '';
+            this.showScreen('confirm-screen');
+            this.updateSteps();
+            this.renderConfirmation();
+        },
+
+        renderConfirmation() {
+            const container = document.getElementById('confirm-details');
+            if (!container) return;
+            const pet = this.selectedPet;
+            const speciesLabel = pet.species === 'dog' ? '🐕 犬' : '🐈 猫';
+            const menuName = this.getMenuName(this.selectedMenu);
+            const priceRange = this.getMenuPrice(this.selectedMenu);
+            container.innerHTML = '<div class="confirm-summary"><div class="confirm-summary-header">📋 予約内容の確認</div><div class="confirm-row"><span class="confirm-label">ペット</span><span class="confirm-value">' + speciesLabel + ' ' + this.escapeHtml(pet.name) + '</span></div><div class="confirm-row"><span class="confirm-label">メニュー</span><span class="confirm-value">' + this.escapeHtml(menuName) + '</span></div><div class="confirm-row"><span class="confirm-label">料金目安</span><span class="confirm-value" style="color:var(--accent)">' + priceRange + '</span></div><div class="confirm-row"><span class="confirm-label">日時</span><span class="confirm-value">' + this.escapeHtml(this.selectedSlotDate) + ' ' + this.selectedSlotTime + '</span></div><div class="confirm-row"><span class="confirm-label">ワクチン接種</span><span class="confirm-value">' + (this.checklistVaccine ? '✅ 接種済み' : '❌ 未接種') + '</span></div><div class="confirm-row"><span class="confirm-label">ノミ・ダニ予防</span><span class="confirm-value">' + (this.checklistFleatick ? '✅ 予防済み' : '❌ 未予防') + '</span></div></div>';
+        },
+
+        submitReservation() {
+            const btn = document.getElementById('submit-reservation-btn');
+            this.setBtnLoading(btn, true, '🐾 予約を確定する');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this.showScreen('complete-screen');
+                        this.renderComplete(result.reservation);
+                    } else {
+                        this.showToast(result.message, 'error');
+                        this.setBtnLoading(btn, false, '🐾 予約を確定する');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                    this.setBtnLoading(btn, false, '🐾 予約を確定する');
+                })
+                .createReservation(this.token, {
+                    petId: this.selectedPet.id, slotId: this.selectedSlot, menuId: this.selectedMenu,
+                    checklistVaccine: this.checklistVaccine, checklistFleatick: this.checklistFleatick, notes: this.notes
+                });
+        },
+
+        renderComplete(reservation) {
+            const isConfirmed = reservation.status === 'CONFIRMED';
+            document.getElementById('complete-icon').textContent = isConfirmed ? '🎉' : '📩';
+            document.getElementById('complete-title').textContent = isConfirmed ? '予約が確定しました！' : 'リクエストを送信しました';
+            document.getElementById('complete-message').innerHTML = isConfirmed
+                ? '<strong>' + this.escapeHtml(reservation.date) + ' ' + this.escapeHtml(reservation.time) + '</strong><br>' + this.escapeHtml(reservation.petName) + 'の' + this.escapeHtml(reservation.menuName) + '<br>ご来院をお待ちしています。'
+                : '<strong>' + this.escapeHtml(reservation.date) + ' ' + this.escapeHtml(reservation.time) + '</strong><br>' + this.escapeHtml(reservation.petName) + 'の' + this.escapeHtml(reservation.menuName) + '<br>スタッフの承認をお待ちください。<br>メールにて結果をお知らせします。';
+        },
+
+        cancelReservation(reservationId) {
+            this.showConfirmModal('キャンセルの確認', 'この予約をキャンセルしてよろしいですか？\nキャンセル後は元に戻せません。', () => {
+                google.script.run
+                    .withSuccessHandler(result => {
+                        this.showToast(result.message, result.success ? 'success' : 'error');
+                        if (result.success) {
+                            const historyScreen = document.getElementById('history-screen');
+                            if (historyScreen && historyScreen.classList.contains('active')) this.showHistory();
+                            else this.loadReservations();
+                        }
+                    })
+                    .withFailureHandler(err => this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error'))
+                    .cancelReservation(this.token, reservationId);
+            });
+        },
+
+        showConfirmModal(title, message, onConfirm) {
+            const overlay = document.getElementById('confirm-modal');
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-body').textContent = message;
+            overlay.style.display = 'flex';
+            const okBtn = document.getElementById('confirm-modal-ok');
+            const cancelBtn = document.getElementById('confirm-modal-cancel');
+            const newOk = okBtn.cloneNode(true);
+            const newCancel = cancelBtn.cloneNode(true);
+            okBtn.parentNode.replaceChild(newOk, okBtn);
+            cancelBtn.parentNode.replaceChild(newCancel, cancelBtn);
+            const close = () => { overlay.style.display = 'none'; };
+            newOk.addEventListener('click', () => { close(); onConfirm(); });
+            newCancel.addEventListener('click', close);
+            overlay.addEventListener('click', e => { if (e.target === overlay) close(); }, { once: true });
+        },
+
+        showHistory() {
+            this.setNavActive('nav-history');
+            this.showScreen('history-screen');
+            const container = document.getElementById('history-list');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this._historyReservations = result.reservations;
+                        if (result.reservations.length === 0) {
+                            container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">予約履歴はありません</div></div>';
+                            return;
+                        }
+                        const today = new Date().toISOString().slice(0, 10);
+                        let html = '';
+                        for (const r of result.reservations) {
+                            const canAct = (r.status === 'CONFIRMED' || r.status === 'REQUESTED');
+                            const isFuture = r.dateISO && r.dateISO >= today;
+                            const actionBtns = (canAct && isFuture) ? '<div style="display:flex; gap:8px; margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="App.showChangeReservation(\'' + r.id + '\')">📅 日時変更</button><button class="btn btn-ghost btn-sm" style="color:var(--danger);" onclick="App.cancelReservation(\'' + r.id + '\')">キャンセル</button></div>' : '';
+                            html += '<div class="reservation-card ' + this.getStatusClass(r.status) + '"><div class="flex-between mb-8"><span style="font-weight:600;">' + this.escapeHtml(r.petName) + '</span><span class="badge ' + getBadgeClass(r.status) + '">' + this.escapeHtml(r.statusLabel) + '</span></div><div class="reservation-info"><dt>日時</dt><dd>' + this.escapeHtml(r.date) + ' ' + this.escapeHtml(r.time) + '</dd><dt>メニュー</dt><dd>' + this.escapeHtml(r.menuName) + '</dd></div>' + actionBtns + '</div>';
+                        }
+                        container.innerHTML = html;
+                    }
+                })
+                .withFailureHandler(err => {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">読み込みに失敗しました</div></div>';
+                })
+                .getReservationsByUser(this.token);
+        },
+
+        // =====================================================
+        // 予約変更フロー
+        // =====================================================
+
+        showChangeReservation(reservationId) {
+            const r = this._historyReservations.find(x => x.id === reservationId);
+            this._changeReservationId = reservationId;
+            this._changeSelectedSlot = null;
+            this._changeSelectedTime = '';
+            this._changeSelectedDate = '';
+            this._calendarMode = 'change';
+            this._calendarContainerId = 'change-calendar-area';
+            this._timeslotContainerId = 'change-timeslot-area';
+
+            if (r) {
+                document.getElementById('change-current-datetime').textContent = (r.date || '-') + ' ' + (r.time || '');
+                document.getElementById('change-current-pet').textContent = r.petName || '-';
+                document.getElementById('change-current-menu').textContent = r.menuName || '-';
+            }
+            var infoEl = document.getElementById('change-selected-info');
+            var btnEl = document.getElementById('change-confirm-btn');
+            if (infoEl) infoEl.style.display = 'none';
+            if (btnEl) btnEl.style.display = 'none';
+
+            this.showScreen('change-reservation-screen');
+            const now = new Date();
+            Calendar.init(now.getFullYear(), now.getMonth() + 1);
+            this.loadChangeSlots(now.getFullYear(), now.getMonth() + 1);
+        },
+
+        loadChangeSlots(year, month) {
+            const calArea = document.getElementById('change-calendar-area');
+            const tsArea = document.getElementById('change-timeslot-area');
+            if (calArea) calArea.innerHTML = '<div class="loading-spinner"></div>';
+            if (tsArea) tsArea.innerHTML = '';
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) { Calendar.init(year, month); Calendar.setSlots(result.slots); Calendar.render('change-calendar-area'); }
+                    else this.showToast(result.message || '読み込みに失敗しました', 'error');
+                })
+                .withFailureHandler(err => this.showToast('カレンダーの読み込みに失敗しました', 'error'))
+                .getAvailableSlots(this.token, year, month);
+        },
+
+        confirmChangeReservation() {
+            if (!this._changeSelectedSlot) { this.showToast('新しい日時を選択してください', 'error'); return; }
+            const newDatetime = this._changeSelectedDate + ' ' + this._changeSelectedTime;
+            this.showConfirmModal('日時変更の確認', '予約日時を\n' + newDatetime + '\nに変更してよろしいですか？', () => {
+                const btn = document.getElementById('change-confirm-btn');
+                this.setBtnLoading(btn, true, 'この日時に変更する');
+
+                google.script.run
+                    .withSuccessHandler(result => {
+                        this.setBtnLoading(btn, false, 'この日時に変更する');
+                        if (result.success) {
+                            this._calendarMode = 'book';
+                            this._calendarContainerId = 'calendar-area';
+                            this._timeslotContainerId = 'timeslot-area';
+                            this.showToast('予約日時を変更しました', 'success');
+                            this.showHistory();
+                        } else {
+                            this.showToast(result.message || '変更に失敗しました', 'error');
+                        }
+                    })
+                    .withFailureHandler(err => {
+                        this.setBtnLoading(btn, false, 'この日時に変更する');
+                        this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                    })
+                    .changeReservation(this.token, this._changeReservationId, this._changeSelectedSlot);
+            });
+        },
+
+        // =====================================================
+        // マイページ
+        // =====================================================
+
+        showMyPage() {
+            this.setNavActive('nav-mypage');
+            this.showScreen('mypage-screen');
+            if (!this.user) return;
+
+            const nameVal = this.user.name || '（未設定）';
+            document.getElementById('mypage-name').textContent = nameVal;
+            const nameRowEl = document.getElementById('mypage-name-row');
+            if (nameRowEl) { nameRowEl.textContent = nameVal; nameRowEl.className = 'info-value' + (this.user.name ? '' : ' empty'); }
+            document.getElementById('mypage-email').textContent = this.user.email || '';
+            document.getElementById('mypage-phone').textContent = this.user.phone || '（未設定）';
+
+            const postalEl = document.getElementById('mypage-postal');
+            postalEl.textContent = this.user.postalCode || '（未設定）';
+            postalEl.className = 'info-value' + (this.user.postalCode ? '' : ' empty');
+
+            const addressEl = document.getElementById('mypage-address');
+            addressEl.textContent = this.user.address || '（未設定）';
+            addressEl.className = 'info-value' + (this.user.address ? '' : ' empty');
+
+            const memoEl = document.getElementById('mypage-memo');
+            memoEl.textContent = this.user.memo || '（なし）';
+            memoEl.className = 'info-value' + (this.user.memo ? '' : ' empty');
+
+            this.renderPetList('mypage-pet-list', 'mypage');
+        },
+
+        showEditProfile() {
+            this.showScreen('edit-profile-screen');
+            if (this.user) {
+                document.getElementById('edit-name').value = this.user.name || '';
+                document.getElementById('edit-phone').value = this.user.phone || '';
+                document.getElementById('edit-postal').value = this.user.postalCode || '';
+                document.getElementById('edit-address').value = this.user.address || '';
+                document.getElementById('edit-memo').value = this.user.memo || '';
+            }
+            this.clearFieldError('edit-name');
+            this.clearFieldError('edit-phone');
+        },
+
+        saveEditProfile() {
+            const name = document.getElementById('edit-name').value.trim();
+            const phone = document.getElementById('edit-phone').value.trim();
+            const postalCode = document.getElementById('edit-postal').value.trim();
+            const address = document.getElementById('edit-address').value.trim();
+            const memo = document.getElementById('edit-memo').value.trim();
+
+            let hasError = false;
+            this.clearFieldError('edit-name');
+            this.clearFieldError('edit-phone');
+            if (!name) { this.showFieldError('edit-name', 'お名前を入力してください'); hasError = true; }
+            if (!phone) { this.showFieldError('edit-phone', '電話番号を入力してください'); hasError = true; }
+            if (hasError) return;
+
+            const btn = document.getElementById('save-edit-profile-btn');
+            this.setBtnLoading(btn, true, '保存する');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, '保存する');
+                    if (result.success) {
+                        this.showToast('プロフィールを保存しました', 'success');
+                        if (this.user) { this.user.name = name; this.user.phone = phone; this.user.postalCode = postalCode; this.user.address = address; this.user.memo = memo; }
+                        this.showMyPage();
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, '保存する');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .updateUserProfile(this.token, { name, phone, postalCode, address, memo });
+        },
+
+        changePassword() {
+            const password = document.getElementById('new-password').value;
+            const confirm = document.getElementById('new-password-confirm').value;
+            let hasError = false;
+            this.clearFieldError('new-password');
+            this.clearFieldError('new-password-confirm');
+            if (!password) { this.showFieldError('new-password', 'パスワードを入力してください'); hasError = true; }
+            else if (password.length < 8) { this.showFieldError('new-password', 'パスワードは8文字以上で入力してください'); hasError = true; }
+            if (!confirm) { this.showFieldError('new-password-confirm', 'パスワード確認を入力してください'); hasError = true; }
+            else if (password && password !== confirm) { this.showFieldError('new-password-confirm', 'パスワードが一致しません'); hasError = true; }
+            if (hasError) return;
+
+            const btn = document.getElementById('change-pw-btn');
+            this.setBtnLoading(btn, true, 'パスワードを変更');
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.setBtnLoading(btn, false, 'パスワードを変更');
+                    if (result.success) {
+                        this.showToast('パスワードを変更しました', 'success');
+                        document.getElementById('new-password').value = '';
+                        document.getElementById('new-password-confirm').value = '';
+                        setTimeout(() => this.showSettings(), 800);
+                    } else {
+                        this.showToast(result.message, 'error');
+                    }
+                })
+                .withFailureHandler(err => {
+                    this.setBtnLoading(btn, false, 'パスワードを変更');
+                    this.showToast('エラー: ' + (err && err.message ? err.message.slice(0,60) : 'unknown'), 'error');
+                })
+                .updateUserProfile(this.token, { password });
+        },
+
+        // =====================================================
+        // 設定画面
+        // =====================================================
+
+        showSettings() {
+            this.setNavActive('nav-settings');
+            this.showScreen('settings-screen');
+        },
+
+        showChangePassword() {
+            this.showScreen('change-password-screen');
+            document.getElementById('new-password').value = '';
+            document.getElementById('new-password-confirm').value = '';
+            this.clearFieldError('new-password');
+            this.clearFieldError('new-password-confirm');
+        },
+
+        toggleSetting(key, value) {
+            // 将来的にサーバー側に保存する場合はここで google.script.run を呼ぶ
+            // 現時点ではローカルのみ
+            try {
+                var settings = JSON.parse(localStorage.getItem('trimming_settings') || '{}');
+                settings[key] = value;
+                localStorage.setItem('trimming_settings', JSON.stringify(settings));
+                this.showToast('設定を保存しました', 'success');
+            } catch (e) {
+                // localStorage が使えない場合もエラーにしない
+            }
+        },
+
+        loadSettingsState() {
+            try {
+                var settings = JSON.parse(localStorage.getItem('trimming_settings') || '{}');
+                var reminderEl = document.getElementById('setting-reminder');
+                var confirmEl = document.getElementById('setting-confirm-notify');
+                if (reminderEl && settings.reminder !== undefined) reminderEl.checked = settings.reminder;
+                if (confirmEl && settings.confirmNotify !== undefined) confirmEl.checked = settings.confirmNotify;
+            } catch (e) {}
+        },
+
+        showTerms() {
+            this.showToast('利用規約は準備中です', 'info');
+        },
+
+        showPrivacy() {
+            this.showToast('プライバシーポリシーは準備中です', 'info');
+        },
+
+        requestAccountDeletion() {
+            this.showConfirmModal(
+                'アカウント削除の依頼',
+                'アカウント削除を依頼しますか？\nスタッフが確認後、メールにてご連絡いたします。\n※予約データもすべて削除されます。',
+                () => {
+                    this.showToast('アカウント削除の依頼を送信しました。メールにてご連絡いたします。', 'success');
+                    // 将来的にサーバー側に送信
+                }
+            );
+        },
+
+        // =====================================================
+        // UI ヘルパー
+        // =====================================================
+
+        showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(screenId);
+            if (screen) screen.classList.add('active');
+            window.scrollTo(0, 0);
+        },
+
+        showLoading(show) {
+            const el = document.getElementById('global-loading');
+            if (el) el.style.display = show ? 'flex' : 'none';
+        },
+
+        showToast(message, type) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + (type || '');
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = '0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        },
+
+        updateSteps() {
+            document.querySelectorAll('.step-dot').forEach((dot, i) => {
+                dot.classList.remove('active', 'done');
+                if (i + 1 === this.currentStep) dot.classList.add('active');
+                else if (i + 1 < this.currentStep) dot.classList.add('done');
+            });
+        },
+
+        showBottomNav(show) {
+            const nav = document.getElementById('bottom-nav');
+            if (nav) nav.style.display = show ? 'flex' : 'none';
+            document.body.classList.toggle('has-nav', show);
+        },
+
+        setNavActive(activeId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            if (activeId) { const el = document.getElementById(activeId); if (el) el.classList.add('active'); }
+        },
+
+        getMenuName(menuId) {
+            const menus = { 'shampoo_cut_small': 'シャンプー＆カット（小型犬）', 'shampoo_cut_medium': 'シャンプー＆カット（中型犬）', 'shampoo_cut_large': 'シャンプー＆カット（大型犬）', 'shampoo_only_small': 'シャンプー（小型犬）', 'shampoo_only_medium': 'シャンプー（中型犬）', 'shampoo_only_large': 'シャンプー（大型犬）', 'cat_trim': 'トリミング（猫）' };
+            return menus[menuId] || menuId;
+        },
+
+        getMenuPrice(menuId) {
+            const prices = { 'shampoo_cut_small': '5,000円〜', 'shampoo_cut_medium': '7,000円〜', 'shampoo_cut_large': '10,000円〜', 'shampoo_only_small': '3,500円〜', 'shampoo_only_medium': '5,000円〜', 'shampoo_only_large': '7,000円〜', 'cat_trim': '7,000円〜' };
+            return prices[menuId] || '-';
+        },
+
+        getStatusClass(status) {
+            const map = { 'REQUESTED': 'status-requested', 'CONFIRMED': 'status-confirmed', 'REJECTED': 'status-rejected', 'CANCELED_BY_USER': 'status-canceled', 'CANCELED_BY_STAFF': 'status-canceled', 'NO_SHOW': 'status-rejected', 'COMPLETED': 'status-completed' };
+            return map[status] || '';
+        },
+
+        escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        },
+
+        showFieldError(fieldId, message) {
+            const errorEl = document.getElementById(fieldId + '-error');
+            if (errorEl) { errorEl.textContent = message; errorEl.style.display = 'block'; }
+            const inputEl = document.getElementById(fieldId);
+            if (inputEl) inputEl.style.borderColor = 'var(--danger)';
+        },
+
+        clearFieldError(fieldId) {
+            const errorEl = document.getElementById(fieldId + '-error');
+            if (errorEl) { errorEl.textContent = ''; errorEl.style.display = 'none'; }
+            const inputEl = document.getElementById(fieldId);
+            if (inputEl) inputEl.style.borderColor = '';
+        }
+    };
+
+    function getBadgeClass(status) {
+        const map = { 'REQUESTED': 'badge-requested', 'CONFIRMED': 'badge-confirmed', 'REJECTED': 'badge-rejected', 'CANCELED_BY_USER': 'badge-canceled', 'CANCELED_BY_STAFF': 'badge-canceled', 'NO_SHOW': 'badge-noshow', 'COMPLETED': 'badge-completed' };
+        return map[status] || '';
+    }
+
+    function setupOTPInputs() {
+        const inputs = document.querySelectorAll('.otp-digit');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => { if (e.target.value.length === 1 && index < inputs.length - 1) inputs[index + 1].focus(); });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !e.target.value && index > 0) inputs[index - 1].focus(); });
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+                for (let i = 0; i < Math.min(paste.length, inputs.length); i++) inputs[i].value = paste[i];
+                if (paste.length >= inputs.length) inputs[inputs.length - 1].focus();
+            });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { App.init(); setupOTPInputs(); App.loadSettingsState(); });
+</script>
+</body>
+
+</html>

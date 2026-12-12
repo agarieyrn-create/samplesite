@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トリミング予約 管理画面（デモ）｜ペットサロン ふわもこ・架空のお店</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="description" content="Google Apps Script で作ったトリミング予約システムの管理画面のデモです。架空のデータで、予約の承認・却下・電話予約の登録・枠の公開を試せます。">
+    <link rel="icon" href="data:,">
+    <style>
+    /* =====================================================
+   トリミング予約システム - 管理画面スタイル
+   ===================================================== */
+
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        --primary: #4A90D9;
+        --primary-dark: #357ABD;
+        --accent: #FF8C42;
+        --success: #27AE60;
+        --warning: #F39C12;
+        --danger: #E74C3C;
+        --bg: #F0F2F5;
+        --bg-card: #FFFFFF;
+        --text: #2C3E50;
+        --text-secondary: #7F8C8D;
+        --text-light: #BDC3C7;
+        --border: #E0E0E0;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --radius: 12px;
+        --font: 'Noto Sans JP', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    /* Header */
+    .admin-header {
+        background: linear-gradient(135deg, #2C3E50, #34495E);
+        color: white;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow-md);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .admin-header h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .admin-header-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    /* Dashboard Cards */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        padding: 24px;
+    }
+
+    .dash-card {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        border-left: 4px solid var(--primary);
+    }
+
+    .dash-card.warning {
+        border-left-color: var(--warning);
+    }
+
+    .dash-card.success {
+        border-left-color: var(--success);
+    }
+
+    .dash-card-title {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 4px;
+    }
+
+    .dash-card-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    /* Content area */
+    .admin-content {
+        padding: 0 24px 24px;
+    }
+
+    /* Tabs */
+    .admin-tabs {
+        display: flex;
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        padding: 4px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .admin-tab {
+        flex: 1;
+        padding: 10px 16px;
+        border: none;
+        background: transparent;
+        font-family: var(--font);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+    .admin-tab.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    /* Admin Calendar */
+    .admin-calendar {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .admin-cal-header {
+        background: var(--primary);
+        color: white;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .admin-cal-nav {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .admin-cal-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .admin-cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1px;
+        background: var(--border);
+    }
+
+    .admin-cal-dow {
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 8px;
+        background: #f8f8f8;
+        color: var(--text-secondary);
+    }
+
+    .admin-cal-cell {
+        background: white;
+        min-height: 100px;
+        padding: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        position: relative;
+    }
+
+    .admin-cal-cell:hover {
+        background: rgba(74, 144, 217, 0.03);
+    }
+
+    .admin-cal-cell.empty {
+        background: #fafafa;
+        cursor: default;
+    }
+
+    .admin-cal-cell.today {
+        box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .admin-cal-day {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .admin-cal-slot {
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-bottom: 2px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .admin-cal-slot.has-booking {
+        background: rgba(39, 174, 96, 0.1);
+        color: var(--success);
+    }
+
+    .admin-cal-slot.has-pending {
+        background: rgba(243, 156, 18, 0.1);
+        color: var(--warning);
+    }
+
+    .admin-cal-slot.empty-slot {
+        background: #f5f5f5;
+        color: var(--text-light);
+    }
+
+    .admin-cal-badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: var(--warning);
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Pending List */
+    .pending-list {
+        margin-top: 20px;
+    }
+
+    .pending-card {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-sm);
+        border-left: 4px solid var(--warning);
+    }
+
+    .pending-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .pending-name {
+        font-weight: 700;
+        font-size: 1rem;
+    }
+
+    .pending-date {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+    }
+
+    .pending-details {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+    }
+
+    .pending-details dt {
+        color: var(--text-secondary);
+    }
+
+    .pending-details dd {
+        color: var(--text);
+    }
+
+    .pending-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    /* Buttons */
+    .admin-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .admin-btn-primary {
+        background: var(--primary);
+        color: white;
+    }
+
+    .admin-btn-success {
+        background: var(--success);
+        color: white;
+    }
+
+    .admin-btn-danger {
+        background: var(--danger);
+        color: white;
+    }
+
+    .admin-btn-outline {
+        background: transparent;
+        border: 2px solid var(--border);
+        color: var(--text-secondary);
+    }
+
+    .admin-btn-sm {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    /* Phone Booking Form */
+    .form-section {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .admin-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 0.9rem;
+        transition: 0.2s;
+    }
+
+    .admin-input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    .admin-select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 0.9rem;
+        appearance: none;
+        background: white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%237F8C8D' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") no-repeat right 12px center/10px;
+    }
+
+    .admin-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    /* Day Detail Panel */
+    .day-detail {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        margin-top: 20px;
+    }
+
+    .detail-reservation {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+
+    .detail-status {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 12px;
+    }
+
+    .detail-status.confirmed {
+        background: rgba(39, 174, 96, 0.1);
+        color: var(--success);
+    }
+
+    .detail-status.requested {
+        background: rgba(243, 156, 18, 0.1);
+        color: var(--warning);
+    }
+
+    .detail-status.completed {
+        background: rgba(74, 144, 217, 0.1);
+        color: var(--primary);
+    }
+
+    .detail-status.canceled {
+        background: rgba(127, 140, 141, 0.1);
+        color: var(--text-light);
+    }
+
+    /* Toast */
+    .admin-toast {
+        position: fixed;
+        top: 80px;
+        right: 24px;
+        z-index: 9999;
+    }
+
+    .admin-toast-item {
+        background: var(--text);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        box-shadow: var(--shadow-md);
+        animation: slideIn 0.3s ease;
+    }
+
+    .admin-toast-item.success {
+        background: var(--success);
+    }
+
+    .admin-toast-item.error {
+        background: var(--danger);
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+            padding: 16px;
+        }
+
+        .admin-content {
+            padding: 0 16px 16px;
+        }
+
+        .admin-cal-cell {
+            min-height: 70px;
+            padding: 4px;
+        }
+
+        .admin-cal-slot {
+            font-size: 0.6rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+    <link rel="stylesheet" href="demo.css?v=66b485a2f8">
+</head>
+
+<body>
+    <!-- Toast -->
+    <div id="admin-toast" class="admin-toast"></div>
+
+    <!-- Header -->
+    <div class="admin-header">
+        <h1>🐾 トリミング予約管理</h1>
+        <div class="admin-header-actions">
+            <button class="admin-btn admin-btn-outline" onclick="Admin.generateSlots()"
+                style="color:white; border-color:rgba(255,255,255,0.3);">枠生成</button>
+            <button class="admin-btn admin-btn-outline" onclick="Admin.publishSlots()"
+                style="color:white; border-color:rgba(255,255,255,0.3);">枠公開</button>
+            <button class="admin-btn admin-btn-outline" onclick="Admin.setClosedDay()"
+                style="color:white; border-color:rgba(255,255,255,0.3);">休診日</button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard-grid">
+        <div class="dash-card warning">
+            <div class="dash-card-title">承認待ち</div>
+            <div id="dash-pending" class="dash-card-value">-</div>
+        </div>
+        <div class="dash-card success">
+            <div class="dash-card-title">今日の予約</div>
+            <div id="dash-today" class="dash-card-value">-</div>
+        </div>
+        <div class="dash-card">
+            <div class="dash-card-title">今月の予約</div>
+            <div id="dash-month" class="dash-card-value">-</div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-content">
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-tab="calendar" onclick="Admin.switchTab('calendar')">📅 カレンダー</button>
+            <button class="admin-tab" data-tab="pending" onclick="Admin.switchTab('pending')">🔔 承認待ち</button>
+            <button class="admin-tab" data-tab="phone" onclick="Admin.switchTab('phone')">📞 電話予約</button>
+        </div>
+
+        <!-- Calendar Tab -->
+        <div id="tab-calendar" class="tab-content">
+            <div class="admin-calendar">
+                <div class="admin-cal-header">
+                    <button class="admin-cal-nav" onclick="Admin.prevMonth()">‹</button>
+                    <span id="admin-cal-title" class="admin-cal-title"></span>
+                    <button class="admin-cal-nav" onclick="Admin.nextMonth()">›</button>
+                </div>
+                <div id="admin-calendar-body" class="admin-cal-grid"></div>
+            </div>
+            <div id="day-detail-panel" style="display:none;"></div>
+        </div>
+
+        <!-- Pending Tab -->
+        <div id="tab-pending" class="tab-content" style="display:none;">
+            <div id="pending-list"></div>
+        </div>
+
+        <!-- Phone Booking Tab -->
+        <div id="tab-phone" class="tab-content" style="display:none;">
+            <div class="form-section">
+                <h3 style="margin-bottom:16px;">📞 電話予約登録</h3>
+
+                <div class="form-row" style="margin-bottom:12px;">
+                    <div>
+                        <label class="admin-label">お名前 *</label>
+                        <input type="text" id="phone-name" class="admin-input" placeholder="山田 太郎">
+                    </div>
+                    <div>
+                        <label class="admin-label">電話番号 *</label>
+                        <input type="tel" id="phone-tel" class="admin-input" placeholder="090-0000-0000">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label class="admin-label">メールアドレス</label>
+                    <input type="email" id="phone-email" class="admin-input" placeholder="example@example.com">
+                </div>
+
+                <div class="form-row" style="margin-bottom:12px;">
+                    <div>
+                        <label class="admin-label">ペット名</label>
+                        <input type="text" id="phone-pet-name" class="admin-input" placeholder="ポチ">
+                    </div>
+                    <div>
+                        <label class="admin-label">種別</label>
+                        <select id="phone-pet-species" class="admin-select">
+                            <option value="dog">犬</option>
+                            <option value="cat">猫</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label class="admin-label">犬種・サイズ</label>
+                    <input type="text" id="phone-pet-breed" class="admin-input" placeholder="トイプードル / 小型犬">
+                </div>
+
+                <div class="form-row" style="margin-bottom:12px;">
+                    <div>
+                        <label class="admin-label">予約枠 *</label>
+                        <select id="phone-slot" class="admin-select">
+                            <option value="">選択してください</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="admin-label">メニュー</label>
+                        <select id="phone-menu" class="admin-select">
+                            <option value="">選択してください</option>
+                            <option value="shampoo_cut_small">シャンプー＆カット（小型犬）</option>
+                            <option value="shampoo_cut_medium">シャンプー＆カット（中型犬）</option>
+                            <option value="shampoo_cut_large">シャンプー＆カット（大型犬）</option>
+                            <option value="shampoo_only_small">シャンプー（小型犬）</option>
+                            <option value="shampoo_only_medium">シャンプー（中型犬）</option>
+                            <option value="shampoo_only_large">シャンプー（大型犬）</option>
+                            <option value="cat_trim">トリミング（猫）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label class="admin-label">備考</label>
+                    <input type="text" id="phone-notes" class="admin-input" placeholder="備考・要望など">
+                </div>
+
+                <button class="admin-btn admin-btn-primary" onclick="Admin.submitPhoneBooking()"
+                    style="width:100%; padding:12px;">
+                    📞 電話予約を登録
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 予約日時変更モーダル -->
+    <div id="admin-change-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; padding:28px 24px 20px; width:calc(100% - 48px); max-width:400px; box-shadow:0 8px 32px rgba(0,0,0,.2);">
+            <h3 style="margin:0 0 16px; font-size:1rem;">📅 予約日時変更（管理者）</h3>
+            <div style="margin-bottom:12px; font-size:.85rem; color:#666;" id="admin-change-current-info"></div>
+            <label style="display:block; font-size:.85rem; font-weight:600; margin-bottom:6px;">新しい日時を選択</label>
+            <select id="admin-change-slot-select" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:.9rem; margin-bottom:16px;">
+                <option value="">読み込み中...</option>
+            </select>
+            <div style="display:flex; gap:10px;">
+                <button class="admin-btn admin-btn-outline" style="flex:1;" onclick="Admin.closeChangeModal()">キャンセル</button>
+                <button class="admin-btn admin-btn-primary" style="flex:1;" onclick="Admin.submitAdminChange()">変更する</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="gas-shim.js?v=b10f9bba6b"></script>
+    <script src="server.js?v=7ca23bf3cf"></script>
+    <script src="demo.js?v=41fcb1039c"></script>
+    <script>
+    // =====================================================
+    // トリミング予約システム - 管理画面ロジック
+    // =====================================================
+
+    const Admin = {
+        currentTab: 'calendar',
+        calYear: 0,
+        calMonth: 0,
+        calendarData: null,
+        _selectedDateKey: null,
+        _adminChangeReservationId: null,
+
+        init() {
+            const now = new Date();
+            this.calYear = now.getFullYear();
+            this.calMonth = now.getMonth() + 1;
+            this.loadDashboard();
+            this.loadCalendar();
+            this.loadPending();
+        },
+
+        // === Tab Switching ===
+        switchTab(tab) {
+            this.currentTab = tab;
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.admin-tab[data-tab="${tab}"]`).classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById('tab-' + tab).style.display = 'block';
+
+            if (tab === 'calendar') this.loadCalendar();
+            else if (tab === 'pending') this.loadPending();
+            else if (tab === 'phone') this.loadPhoneForm();
+        },
+
+        // === Dashboard ===
+        loadDashboard() {
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        const d = result.dashboard;
+                        document.getElementById('dash-pending').textContent = d.pendingCount;
+                        document.getElementById('dash-today').textContent = d.todayCount;
+                        document.getElementById('dash-month').textContent = d.thisMonthCount;
+                    }
+                })
+                .getAdminDashboard();
+        },
+
+        // === Calendar ===
+        loadCalendar(callback) {
+            const container = document.getElementById('admin-calendar-body');
+            container.innerHTML = '<div style="padding:40px; text-align:center; color:#999;">読み込み中...</div>';
+
+            document.getElementById('admin-cal-title').textContent = this.calYear + '年' + this.calMonth + '月';
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this.calendarData = result.calendar;
+                        this.renderCalendar();
+                        if (typeof callback === 'function') callback();
+                    }
+                })
+                .getAdminCalendarData(this.calYear, this.calMonth);
+        },
+
+        renderCalendar() {
+            const container = document.getElementById('admin-calendar-body');
+            const daysInMonth = new Date(this.calYear, this.calMonth, 0).getDate();
+            const firstDow = new Date(this.calYear, this.calMonth - 1, 1).getDay();
+            const today = new Date();
+
+            // 日別データをマップ化
+            const dataMap = {};
+            if (this.calendarData) {
+                for (const day of this.calendarData) {
+                    dataMap[day.date] = day;
+                }
+            }
+
+            let html = '';
+            // DOW headers
+            const dows = ['日', '月', '火', '水', '木', '金', '土'];
+            for (const d of dows) {
+                html += `<div class="admin-cal-dow">${d}</div>`;
+            }
+
+            // Empty cells
+            for (let i = 0; i < firstDow; i++) html += '<div class="admin-cal-cell empty"></div>';
+
+            // Day cells
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(this.calYear, this.calMonth - 1, day);
+                const dateKey = this.formatDate(date);
+                const isToday = date.toDateString() === today.toDateString();
+                const dayData = dataMap[dateKey];
+
+                let cellClass = 'admin-cal-cell';
+                if (isToday) cellClass += ' today';
+
+                let slotsHtml = '';
+                let pendingBadge = '';
+
+                if (dayData) {
+                    for (const slot of dayData.slots) {
+                        let slotClass = 'admin-cal-slot';
+                        if (slot.pending > 0) slotClass += ' has-pending';
+                        else if (slot.booked > 0) slotClass += ' has-booking';
+                        else slotClass += ' empty-slot';
+
+                        slotsHtml += `<div class="${slotClass}"><span>${slot.time}</span><span>${slot.booked}/${slot.capacityPublic}</span></div>`;
+                    }
+
+                    if (dayData.pendingCount > 0) {
+                        pendingBadge = `<div class="admin-cal-badge">${dayData.pendingCount}</div>`;
+                    }
+                }
+
+                html += `
+        <div class="${cellClass}" onclick="Admin.selectDay('${dateKey}')">
+          <div class="admin-cal-day">${day}</div>
+          ${slotsHtml}
+          ${pendingBadge}
+        </div>
+      `;
+            }
+
+            container.innerHTML = html;
+        },
+
+        prevMonth() {
+            this.calMonth--;
+            if (this.calMonth < 1) { this.calMonth = 12; this.calYear--; }
+            this.loadCalendar();
+        },
+
+        nextMonth() {
+            this.calMonth++;
+            if (this.calMonth > 12) { this.calMonth = 1; this.calYear++; }
+            this.loadCalendar();
+        },
+
+        selectDay(dateKey) {
+            this._selectedDateKey = dateKey;
+            const container = document.getElementById('day-detail-panel');
+            container.style.display = 'block';
+            container.innerHTML = '<div style="padding:20px; text-align:center; color:#999;">読み込み中...</div>';
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        this.renderDayDetail(result, dateKey);
+                    }
+                })
+                .getReservationsByDate(dateKey);
+        },
+
+        renderDayDetail(result, dateKey) {
+            const container = document.getElementById('day-detail-panel');
+
+            // その日のスロット情報を calendarData から取得（個別枠 ON/OFF 用）
+            const dayData = this.calendarData ? this.calendarData.find(d => d.date === (dateKey || this._selectedDateKey)) : null;
+
+            let html = `<div class="day-detail">
+      <h3 style="margin-bottom:16px;">📅 ${this.escapeHtml(result.date)} の予約</h3>`;
+
+            // 個別枠 ON/OFF ボタン
+            if (dayData && dayData.slots && dayData.slots.length > 0) {
+                html += '<div style="margin-bottom:14px; padding:10px; background:#f8f8f8; border-radius:8px;">';
+                html += '<div style="font-size:.8rem; font-weight:600; color:#666; margin-bottom:8px;">🕐 予約枠の公開設定</div>';
+                html += '<div style="display:flex; gap:8px; flex-wrap:wrap;">';
+                for (const slot of dayData.slots) {
+                    const slotStatusLabel = slot.isOpen ? '公開中' : '非公開';
+                    const slotBtnClass = slot.isOpen ? 'admin-btn-success' : 'admin-btn-outline';
+                    html += `<button class="admin-btn ${slotBtnClass} admin-btn-sm" onclick="Admin.toggleSlot('${slot.id}', '${dateKey || this._selectedDateKey}')">${slot.time} ${slotStatusLabel}</button>`;
+                }
+                html += '</div></div>';
+            }
+
+            if (result.reservations.length === 0) {
+                html += '<p style="color:#999; text-align:center; padding:20px;">予約はありません</p>';
+            } else {
+                for (const r of result.reservations) {
+                    const statusClass = r.status.toLowerCase().replace(/_/g, '');
+                    const canAct = r.status === 'CONFIRMED' || r.status === 'REQUESTED';
+                    html += `
+          <div class="detail-reservation">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>${r.time} - ${this.escapeHtml(r.userName)}様</strong>
+              <span class="detail-status ${statusClass}">${this.escapeHtml(r.statusLabel)}</span>
+            </div>
+            <div class="pending-details">
+              <dt>ペット</dt><dd>${this.escapeHtml(r.petName)}（${r.petSpecies === 'dog' ? '犬' : '猫'}）</dd>
+              <dt>メニュー</dt><dd>${this.escapeHtml(r.menuName)}</dd>
+              <dt>TEL</dt><dd>${this.escapeHtml(r.userPhone)}</dd>
+              ${r.notes ? '<dt>備考</dt><dd>' + this.escapeHtml(r.notes) + '</dd>' : ''}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${r.status === 'REQUESTED' ? `
+                <button class="admin-btn admin-btn-success admin-btn-sm" onclick="Admin.approve('${r.id}')">✓ 承認</button>
+                <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="Admin.reject('${r.id}')">✕ 却下</button>
+              ` : ''}
+              ${r.status === 'CONFIRMED' ? `
+                <button class="admin-btn admin-btn-primary admin-btn-sm" onclick="Admin.complete('${r.id}')">完了</button>
+                <button class="admin-btn admin-btn-outline admin-btn-sm" onclick="Admin.noShow('${r.id}')">無断キャンセル</button>
+              ` : ''}
+              ${canAct ? `
+                <button class="admin-btn admin-btn-outline admin-btn-sm" onclick="Admin.showAdminChangeModal('${r.id}', '${this.escapeHtml(r.userName)}', '${r.date || ''}', '${r.time || ''}')">📅 日時変更</button>
+                <button class="admin-btn admin-btn-danger admin-btn-sm" onclick="Admin.staffCancel('${r.id}')">スタッフキャンセル</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+                }
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        },
+
+        // === Pending ===
+        loadPending() {
+            const container = document.getElementById('pending-list');
+            container.innerHTML = '<div style="padding:20px; text-align:center; color:#999;">読み込み中...</div>';
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        if (result.pending.length === 0) {
+                            container.innerHTML = '<div style="text-align:center; padding:40px; color:#999;">承認待ちの予約はありません 🎉</div>';
+                            return;
+                        }
+
+                        let html = '';
+                        for (const r of result.pending) {
+                            html += `
+              <div class="pending-card">
+                <div class="pending-header">
+                  <span class="pending-name">${this.escapeHtml(r.userName)}様</span>
+                  <span class="pending-date">${this.escapeHtml(r.date)} ${this.escapeHtml(r.time)}</span>
+                </div>
+                <div class="pending-details">
+                  <dt>ペット</dt><dd>${this.escapeHtml(r.petName)}（${r.petSpecies === 'dog' ? '犬' : '猫'}${r.petBreedOrSize ? ' / ' + this.escapeHtml(r.petBreedOrSize) : ''}）</dd>
+                  <dt>メニュー</dt><dd>${this.escapeHtml(r.menuName)}</dd>
+                  <dt>TEL</dt><dd>${this.escapeHtml(r.userPhone)}</dd>
+                  <dt>メール</dt><dd>${this.escapeHtml(r.userEmail)}</dd>
+                  ${r.isFirstVisit ? '<dt>区分</dt><dd style="color:var(--accent); font-weight:600;">初回利用</dd>' : ''}
+                  ${r.notes ? '<dt>備考</dt><dd>' + this.escapeHtml(r.notes) + '</dd>' : ''}
+                </div>
+                <div class="pending-actions">
+                  <button class="admin-btn admin-btn-success" onclick="Admin.approve('${r.id}')">✓ 承認する</button>
+                  <button class="admin-btn admin-btn-danger" onclick="Admin.reject('${r.id}')">✕ 却下する</button>
+                  <button class="admin-btn admin-btn-outline" onclick="Admin.staffCancel('${r.id}')" style="color:#c0392b;">スタッフキャンセル</button>
+                </div>
+              </div>
+            `;
+                        }
+                        container.innerHTML = html;
+                    }
+                })
+                .getPendingRequests();
+        },
+
+        approve(id) {
+            if (!confirm('この予約を承認しますか？')) return;
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    this.loadDashboard();
+                    this.loadPending();
+                    this.loadCalendar();
+                })
+                .approveReservation(id);
+        },
+
+        reject(id) {
+            if (!confirm('この予約を却下しますか？')) return;
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    this.loadDashboard();
+                    this.loadPending();
+                    this.loadCalendar();
+                })
+                .rejectReservation(id);
+        },
+
+        complete(id) {
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    this.loadDashboard();
+                    this.loadCalendar();
+                })
+                .completeReservation(id);
+        },
+
+        noShow(id) {
+            if (!confirm('無断キャンセルとして記録しますか？')) return;
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    this.loadDashboard();
+                    this.loadCalendar();
+                })
+                .markNoShow(id);
+        },
+
+        // === Phone Booking ===
+        loadPhoneForm() {
+            // 枠一覧をロード
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        const select = document.getElementById('phone-slot');
+                        select.innerHTML = '<option value="">選択してください</option>';
+                        for (const slot of result.slots) {
+                            if (!slot.isOpen) continue;
+                            const booked = slot.reservations ? slot.reservations.filter(r =>
+                                r.status !== 'CANCELED_BY_USER' && r.status !== 'CANCELED_BY_STAFF' && r.status !== 'REJECTED'
+                            ).length : 0;
+                            const available = slot.capacityPublic - booked;
+                            if (available <= 0) continue;
+
+                            select.innerHTML += `<option value="${slot.id}">${slot.dateFormatted} ${slot.time}（空き${available}）</option>`;
+                        }
+                    }
+                })
+                .getAllSlotsForMonth(this.calYear, this.calMonth);
+        },
+
+        submitPhoneBooking() {
+            const data = {
+                userName: document.getElementById('phone-name').value.trim(),
+                phone: document.getElementById('phone-tel').value.trim(),
+                email: document.getElementById('phone-email').value.trim(),
+                petName: document.getElementById('phone-pet-name').value.trim(),
+                petSpecies: document.getElementById('phone-pet-species').value,
+                petBreedOrSize: document.getElementById('phone-pet-breed').value.trim(),
+                slotId: document.getElementById('phone-slot').value,
+                menuId: document.getElementById('phone-menu').value,
+                notes: document.getElementById('phone-notes').value.trim()
+            };
+
+            if (!data.userName || !data.phone || !data.slotId) {
+                this.showToast('お名前、電話番号、予約枠は必須です', 'error');
+                return;
+            }
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) {
+                        // フォームリセット
+                        ['phone-name', 'phone-tel', 'phone-email', 'phone-pet-name', 'phone-pet-breed', 'phone-notes']
+                            .forEach(id => document.getElementById(id).value = '');
+                        this.loadDashboard();
+                        this.loadCalendar();
+                    }
+                })
+                .createPhoneReservation(data);
+        },
+
+        // === Staff Cancel ===
+        staffCancel(id) {
+            if (!confirm('スタッフ都合でキャンセルしますか？\nお客様にキャンセル通知メールが送信されます。')) return;
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) {
+                        this.loadDashboard();
+                        this.loadCalendar();
+                        this.loadPending();
+                        // 日別詳細が開いていれば再表示
+                        if (this._selectedDateKey) this.selectDay(this._selectedDateKey);
+                    }
+                })
+                .cancelReservationByStaff(id);
+        },
+
+        // === Slot Toggle ===
+        toggleSlot(slotId, dateKey) {
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) {
+                        this.loadCalendar(() => {
+                            // カレンダー再読み込み後に日別詳細を再表示
+                            if (dateKey) this.selectDay(dateKey);
+                        });
+                    }
+                })
+                .toggleSlotVisibility(slotId);
+        },
+
+        // === Admin Change Reservation ===
+        showAdminChangeModal(reservationId, userName, currentDate, currentTime) {
+            this._adminChangeReservationId = reservationId;
+            const modal = document.getElementById('admin-change-modal');
+            const infoEl = document.getElementById('admin-change-current-info');
+            const select = document.getElementById('admin-change-slot-select');
+
+            infoEl.textContent = userName + '様 / 現在: ' + currentDate + ' ' + currentTime;
+            select.innerHTML = '<option value="">読み込み中...</option>';
+            modal.style.display = 'flex';
+
+            // 今月・来月の枠を取得
+            const now = new Date();
+            google.script.run
+                .withSuccessHandler(result => {
+                    if (result.success) {
+                        const today = new Date().toISOString().slice(0, 10);
+                        const availableSlots = result.slots.filter(s => s.isOpen && s.date >= today);
+                        if (availableSlots.length === 0) {
+                            select.innerHTML = '<option value="">空き枠がありません</option>';
+                            return;
+                        }
+                        select.innerHTML = '<option value="">選択してください</option>';
+                        for (const s of availableSlots) {
+                            const bookedCount = (s.reservations || []).filter(r =>
+                                r.status !== 'CANCELED_BY_USER' && r.status !== 'CANCELED_BY_STAFF' && r.status !== 'REJECTED'
+                            ).length;
+                            const totalCap = (s.capacityPublic || 1) + (s.capacityHidden || 0);
+                            const available = totalCap - bookedCount;
+                            if (available > 0) {
+                                select.innerHTML += `<option value="${s.id}">${s.dateFormatted} ${s.time}（空き${available}）</option>`;
+                            }
+                        }
+                    } else {
+                        select.innerHTML = '<option value="">取得に失敗しました</option>';
+                    }
+                })
+                .getAllSlotsForMonth(now.getFullYear(), now.getMonth() + 1);
+        },
+
+        closeChangeModal() {
+            document.getElementById('admin-change-modal').style.display = 'none';
+            this._adminChangeReservationId = null;
+        },
+
+        submitAdminChange() {
+            const slotId = document.getElementById('admin-change-slot-select').value;
+            if (!slotId) { this.showToast('変更先の日時を選択してください', 'error'); return; }
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) {
+                        this.closeChangeModal();
+                        this.loadCalendar();
+                        if (this._selectedDateKey) this.selectDay(this._selectedDateKey);
+                    }
+                })
+                .changeReservationByAdmin(this._adminChangeReservationId, slotId);
+        },
+
+        // === Slot Management ===
+        generateSlots() {
+            if (!confirm(this.calYear + '年' + this.calMonth + '月の予約枠を生成しますか？')) return;
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) this.loadCalendar();
+                })
+                .generateMonthlySlots(this.calYear, this.calMonth);
+        },
+
+        publishSlots() {
+            if (!confirm(this.calYear + '年' + this.calMonth + '月の予約枠を公開しますか？')) return;
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) this.loadCalendar();
+                })
+                .publishMonthlySlots(this.calYear, this.calMonth);
+        },
+
+        setClosedDay() {
+            const date = prompt('休診日の日付を入力してください（例: 2026-04-05）');
+            if (!date) return;
+
+            google.script.run
+                .withSuccessHandler(result => {
+                    this.showToast(result.message, result.success ? 'success' : 'error');
+                    if (result.success) this.loadCalendar();
+                })
+                .setClosedDay(date);
+        },
+
+        // === Helpers ===
+        showToast(message, type) {
+            const container = document.getElementById('admin-toast');
+            const el = document.createElement('div');
+            el.className = 'admin-toast-item ' + (type || '');
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+        },
+
+        formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return y + '-' + m + '-' + d;
+        },
+
+        escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => Admin.init());
+</script>
+</body>
+
+</html>
