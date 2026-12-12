@@ -72,6 +72,7 @@
     .slot { min-height:44px; border:1px solid #d9d2bf; border-radius:9px; background:#fff; font-weight:800; }
     .slot.selected { border-color:var(--line); background:var(--line); color:#fff; }
     .slot:disabled { color:#9b9b9b; background:#eee8dc; text-decoration:line-through; }
+    .slot .reason { display:block; font-size:11px; font-weight:700; text-decoration:none; }
     .reason { display:block; font-size:10px; margin-top:2px; text-decoration:none; }
     .row { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:10px; margin-top:22px; }
     .step > .primary:last-child, .step > .row:last-child { margin-bottom:8px; }
@@ -392,7 +393,7 @@
       menuList.innerHTML = state.app.menus.map((m, i) => `
         <label class="menu">
           <input type="radio" name="menu" value="${m.id}" ${i === 0 ? 'checked' : ''}>
-          <span class="menu-body"><span><strong>${menuName(m)}</strong><span class="meta">${state.lang === 'en' ? m.duration + ' min' : m.duration + '分'}</span></span><span class="price">¥${m.price.toLocaleString()}</span></span>
+          <span class="menu-body"><span><strong>${menuName(m)}</strong>${state.lang === 'en' || !menuName(m).includes(m.duration + '分') ? `<span class="meta">${state.lang === 'en' ? m.duration + ' min' : m.duration + '分'}</span>` : ''}</span><span class="price">¥${m.price.toLocaleString()}</span></span>
         </label>`).join('');
     }
     function menuName(menu) {
