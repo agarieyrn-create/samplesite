@@ -77,6 +77,7 @@ body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 .hcopy .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1.2s 1s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
+.hero-photo-note{position:absolute;z-index:3;left:14px;bottom:10px;padding:3px 8px;border-radius:3px;background:rgba(11,58,82,.82);color:#fff;font-size:11px;line-height:1.5}
 .hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:40px;display:flex;align-items:center;gap:16px;font-size:13px}
 .hcap .t{display:flex;align-items:center;gap:6px;transition:opacity .6s}
 .hcap .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
@@ -260,18 +261,19 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 
 <main id="top">
  <section class="hero" aria-label="ゆいまーるレンタカー">
-  <div class="sl on" data-cap="古宇利大橋(今帰仁村)"><img src="images/hero-1.jpg" data-u="1785733249951-4d7bc8fb8472" data-w="1920" alt="海にかかる長い橋と小島"></div>
-  <div class="sl" data-cap="海沿いの一本道"><img src="images/hero-2.jpg" data-u="1607909572148-533d0fbd6f89" data-w="1920" alt="海へ続く道路" loading="lazy"></div>
-  <div class="sl" data-cap="北部の入り江"><img src="images/hero-3.jpg" data-u="1754228811035-d220f70b86d9" data-w="1920" alt="青い海の入り江" loading="lazy"></div>
-  <div class="sl" data-cap="畑の向こうに海が見える道"><img src="images/hero-4.jpg" data-u="1684334040867-5dba4c519e7c" data-w="1920" alt="畑のあいだの道と海" loading="lazy"></div>
-  <div class="sl" data-cap="ヤシの木のある道"><img src="images/hero-5.jpg" data-u="1676955201639-32d1236b3ee4" data-w="1920" alt="木々に囲まれた道路" loading="lazy"></div>
+  <div class="sl on" data-cap="海を渡る橋（イメージ）"><img src="images/hero-1.jpg" fetchpriority="high" alt="海にかかる長い橋と小島"></div>
+  <div class="sl" data-cap="海沿いの一本道（イメージ）"><img src="images/hero-2.jpg" alt="海へ続く道路" loading="lazy"></div>
+  <div class="sl" data-cap="青い海の入り江（イメージ）"><img src="images/hero-3.jpg" alt="青い海の入り江" loading="lazy"></div>
+  <div class="sl" data-cap="畑の向こうに海が見える道（イメージ）"><img src="images/hero-4.jpg" alt="畑のあいだの道と海" loading="lazy"></div>
+  <div class="sl" data-cap="木々に囲まれた道（イメージ）"><img src="images/hero-5.jpg" alt="木々に囲まれた道路" loading="lazy"></div>
   <div class="hcopy">
    <span class="badge">那覇空港から車で10分・無料送迎</span>
    <h1><span>家族でやっている、</span><br><span>小さなレンタカー屋です。</span></h1>
    <p class="lead">保険もチャイルドシートも込みの料金。到着ロビーでお待ちしています。</p>
    <div class="cta"><a class="btn btn-c" href="#reserve">空き状況を確認する</a><a class="btn btn-o" href="#cars">車種と料金を見る</a></div>
   </div>
-  <div class="hcap"><span class="t" id="cap">古宇利大橋(今帰仁村)</span><div class="dots" id="dots"></div></div>
+  <span class="hero-photo-note">写真はAI生成イメージ</span>
+  <div class="hcap"><span class="t" id="cap">海を渡る橋（イメージ）</span><div class="dots" id="dots"></div></div>
  </section>
 
  <!-- 特長 -->
