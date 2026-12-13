@@ -243,11 +243,11 @@ footer .copy{font-size:12px;color:#9c8b72}
    <div class="shop">
     <div class="noren" aria-hidden="true"><span>ま</span><span>ん</span><span>ぷ</span><span>く</span></div>
     <div class="photo" id="photo">
-     <div class="sl on" data-cap="沖縄そば" data-p="¥650"><img src="images/hero-1.jpg" data-u="1785912082782-ae86e518a830" data-w="1300" alt="三枚肉がのった沖縄そば"></div>
-     <div class="sl" data-cap="日替わり定食" data-p="¥800"><img src="images/hero-2.jpg" data-u="1569912815867-5580004c13a2" data-w="1300" alt="お盆にのった定食" loading="lazy"></div>
-     <div class="sl" data-cap="カウンター席" data-p="おひとりでも"><img src="images/hero-3.jpg" data-u="1790102563096-64a25de9e9c0" data-w="1300" alt="木のカウンターと器" loading="lazy"></div>
-     <div class="sl" data-cap="おかずいろいろ" data-p="¥200〜"><img src="images/hero-4.jpg" data-u="1754228752210-e41501dd1773" data-w="1300" alt="テーブルに並んだ料理" loading="lazy"></div>
-     <div class="sl" data-cap="夜は一杯も" data-p="〜20:00"><img src="images/hero-5.jpg" data-u="1777730039551-40341874bd86" data-w="1300" alt="提灯のある店内" loading="lazy"></div>
+     <div class="sl on" data-cap="沖縄そば" data-p="¥650"><img src="images/hero-1.jpg" alt="三枚肉がのった沖縄そば"></div>
+     <div class="sl" data-cap="日替わり定食" data-p="¥800"><img src="images/hero-2.jpg" alt="お盆にのった定食" loading="lazy"></div>
+     <div class="sl" data-cap="カウンター席" data-p="おひとりでも"><img src="images/hero-3.jpg" alt="木のカウンターと器" loading="lazy"></div>
+     <div class="sl" data-cap="おかずいろいろ" data-p="¥200〜"><img src="images/hero-4.jpg" alt="テーブルに並んだ料理" loading="lazy"></div>
+     <div class="sl" data-cap="夜は一杯も" data-p="〜20:00"><img src="images/hero-5.jpg" alt="提灯のある店内" loading="lazy"></div>
      <div class="cap" id="cap">沖縄そば<small>¥650</small></div>
     </div>
     <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -260,9 +260,9 @@ footer .copy{font-size:12px;color:#9c8b72}
  <!-- 今日の日替わり(曜日で自動切り替え) -->
  <section class="sec" id="today" data-bg="#fbf3e4">
   <div class="wrap">
-   <div class="ttl rv"><span class="en">TODAY'S LUNCH</span><h2>今日の日替わり</h2><p>開いた日の曜日に合わせて、自動で切り替わります。</p></div>
+   <div class="ttl rv"><span class="en">TODAY'S LUNCH</span><h2>今日の日替わり</h2><p>開いた日の曜日に合わせて、自動で切り替わります。料理写真はAIで生成したイメージです。</p></div>
    <div class="today rv">
-    <div class="im"><img id="tImg" src="images/today-1.jpg" data-u="1653220329192-ce4d725d352a" data-w="1000" alt="日替わり定食" loading="lazy"></div>
+    <div class="im"><img id="tImg" src="images/today-1.jpg" alt="日替わり定食" loading="lazy"></div>
     <div class="tx">
      <span class="day" id="tDay">月曜日</span>
      <h3 id="tName">ゴーヤーちゃんぷるー定食</h3>
@@ -390,18 +390,18 @@ footer .copy{font-size:12px;color:#9c8b72}
  /* 2. 日替わり: 曜日ごとの内容 */
  const W=['日','月','火','水','木','金','土'];
  const T={
-  1:['ゴーヤーちゃんぷるー定食','島豆腐とポーク、卵でまとめた定番。苦すぎないように、ゴーヤーは薄切りにしています。','¥800','1653220329192-ce4d725d352a'],
-  2:['ふーちゃんぷるー定食','車麩(くるまふ)を卵に浸して、野菜と炒めました。ご飯がすすむ甘めの味です。','¥750','1569912815867-5580004c13a2'],
-  3:['魚の天ぷら定食','その日に揚がった魚を、沖縄風のふっくらした衣で。ソースでも塩でも。','¥850','1776145674807-7b1558e760ed'],
-  5:['中味汁定食','豚の内臓をていねいに下ごしらえした、すっきりした汁もの。','¥850','1547559101-69ffc8762cb2'],
-  6:['ラフテー定食','泡盛と黒糖で3時間煮込んだ豚の角煮。週末だけの数量限定です。','¥1,000','1569912629764-4e94377c56f4'],
-  0:['ポーク卵とそばのセット','日曜は、朝ごはんにもちょうどいいセットを。','¥900','1785912082782-ae86e518a830']};
+  1:['ゴーヤーちゃんぷるー定食','島豆腐とポーク、卵でまとめた定番。苦すぎないように、ゴーヤーは薄切りにしています。','¥800'],
+  2:['ふーちゃんぷるー定食','車麩(くるまふ)を卵に浸して、野菜と炒めました。ご飯がすすむ甘めの味です。','¥750'],
+  3:['魚の天ぷら定食','その日に揚がった魚を、沖縄風のふっくらした衣で。ソースでも塩でも。','¥850'],
+  5:['中味汁定食','豚の内臓をていねいに下ごしらえした、すっきりした汁もの。','¥850'],
+  6:['ラフテー定食','泡盛と黒糖で3時間煮込んだ豚の角煮。週末だけの数量限定です。','¥1,000'],
+  0:['ポーク卵とそばのセット','日曜は、朝ごはんにもちょうどいいセットを。','¥900']};
  const wk=document.getElementById('week'),ti=document.getElementById('tImg');
  [1,2,3,4,5,6,0].forEach(k=>{const b=document.createElement('button');b.textContent=W[k];b.dataset.k=k;if(k===4){b.disabled=true;b.title='定休日'}b.onclick=()=>show(k);wk.appendChild(b)});
  function show(k){const t=T[k];if(!t)return;
   document.getElementById('tDay').textContent=W[k]+'曜日'+(k===now.getDay()?'(今日)':'');
   document.getElementById('tName').textContent=t[0];document.getElementById('tDesc').textContent=t[1];document.getElementById('tPr').textContent=t[2];
-  ti.dataset.f=1;ti.src='images/today-'+k+'.jpg';ti.onerror=()=>{ti.onerror=null;ti.src='https://images.unsplash.com/photo-'+t[3]+'?auto=format&fit=crop&q=75&w=1000'};
+  ti.src='images/today-'+k+'.jpg';ti.alt=t[0]+'のイメージ';
   [...wk.children].forEach(b=>b.classList.toggle('on',+b.dataset.k===k))}
  show(now.getDay()===4?5:now.getDay());
 
