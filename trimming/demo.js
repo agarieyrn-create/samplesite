@@ -85,9 +85,13 @@
   function addBanner() {
     var bar = el('div', 'demo-bar');
     bar.setAttribute('role', 'note');
+    var home = el('a', null, '← 制作実績一覧');
+    home.href = 'https://agarieyrn-create.github.io/#work-samplesite-trimming';
+    home.style.cssText = 'color:white;text-decoration:underline;font-size:13px;padding:6px;white-space:nowrap';
+    bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空のペットサロン「' + SHOP_NAME + '」のデータです。操作した内容はこのブラウザの中だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空のペットサロン「' + SHOP_NAME + '」のデータです。犬の即時予約と初回予約を比較できます。操作はこのブラウザ内だけに保存されます。'));
 
     var nav = el('nav', 'demo-bar-nav');
     nav.setAttribute('aria-label', 'デモの画面切り替え');
