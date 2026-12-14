@@ -70,9 +70,13 @@
   function addBanner() {
     var bar = el('div', 'demo-bar');
     bar.setAttribute('role', 'note');
+    var home = el('a', null, '← 制作実績一覧');
+    home.href = 'https://agarieyrn-create.github.io/#work-samplesite-kintai';
+    home.style.cssText = 'color:white;text-decoration:underline;font-size:13px;padding:6px;white-space:nowrap';
+    bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空の会社「株式会社ひなた商事」のデータです。操作した内容はこのブラウザの中だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空の会社「株式会社ひなた商事」のデータです。社員で休暇申請 → 管理者で承認。操作はこのブラウザ内だけに保存されます。'));
     var reset = el('button', 'demo-bar-reset', '最初の状態に戻す');
     reset.type = 'button';
     reset.addEventListener('click', resetDemo);
