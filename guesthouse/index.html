@@ -199,6 +199,15 @@ footer .copy{font-size:12px;color:#7d949a}
   .rv,.ds .box{opacity:1;transform:none;transition:none}
 }
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#f4f7fa;color:#252b28;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 <div class="sample">架空のゲストハウスのサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
@@ -234,6 +243,10 @@ footer .copy{font-size:12px;color:#7d949a}
    <svg class="w2" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 62c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v28H0z" fill="#f2f7f6"/></svg>
   </div>
  </section>
+<div class="pf-path"><a href="#rooms"><img src="images/room-a1.jpg" alt="" loading="lazy" decoding="async">お部屋と料金 →</a>
+<a href="#food">宿の朝ごはん →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-guesthouse">← 制作実績一覧に戻る</a></div>
+
 
  <section class="sec" id="about" data-bg="#f2f7f6">
   <div class="wrap about">
