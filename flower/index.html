@@ -222,6 +222,15 @@ footer .copy{font-size:12px;color:var(--mute)}
   .rv,.step .box{opacity:1;transform:none;transition:none}
 }
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#f4f7fa;color:#252b28;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 <div class="sample">架空の花屋のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
@@ -249,7 +258,7 @@ footer .copy{font-size:12px;color:var(--mute)}
   <div class="wrap in">
    <div class="hcopy">
     <span class="en">Flower &amp; Gift — Ginowan</span>
-    <h1><span>ちいさな<em>ありがとう</em>に、</span><br><span>やさしい色の花束を。</span></h1>
+    <h1><span><em>ありがとう</em>を、</span><br><span>やさしい色の花束に。</span></h1>
     <p class="lead">宜野湾の住宅街にある、小さな花屋です。誕生日やお礼、なんでもない日の一輪まで。予算と好きな色を教えてもらえれば、その場でお作りします。</p>
     <div class="cta"><a class="btn btn-r" href="#order">花束を注文する</a><a class="btn btn-w" href="#scene">シーンで選ぶ</a></div>
    </div>
@@ -266,6 +275,10 @@ footer .copy{font-size:12px;color:var(--mute)}
    </div>
   </div>
  </section>
+<div class="pf-path"><a href="#scene"><img src="images/about-sub.jpg" alt="" loading="lazy" decoding="async">贈る場面から選ぶ →</a>
+<a href="#order"><img src="images/hero-1.jpg" alt="" loading="lazy" decoding="async">花束の注文・相談 →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-flower">← 制作実績一覧に戻る</a></div>
+
 
  <!-- 写真が流れる帯 -->
  <div class="marquee" aria-hidden="true"><div class="track" id="track">
