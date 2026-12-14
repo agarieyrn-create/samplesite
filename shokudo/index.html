@@ -212,6 +212,15 @@ footer .copy{font-size:12px;color:#9c8b72}
   .rv,.step .box{opacity:1;transform:none;transition:none}
 }
 </style>
+<style>
+h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+.pf-path{background:#f4f7fa;color:#252b28;font:500 15px/1.55 system-ui,sans-serif;padding:18px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 4vw;position:relative;z-index:1}
+.pf-path a,a.pf-home{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;font:inherit;text-decoration:none}
+.pf-path a:hover,a.pf-home:hover{text-decoration:underline;text-underline-offset:5px}
+.pf-path a img{position:static;width:clamp(78px,9vw,130px);height:auto;aspect-ratio:1.6;object-fit:cover;opacity:1}
+a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
+</style>
 </head>
 <body>
 <div class="sample">架空の大衆食堂のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
@@ -254,6 +263,10 @@ footer .copy{font-size:12px;color:#9c8b72}
    </div>
   </div>
  </section>
+<div class="pf-path"><a href="#today">今日の日替わり →</a>
+<a href="#takeout"><img src="images/hero-2.jpg" alt="" loading="lazy" decoding="async">持ち帰りの注文 →</a>
+<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-shokudo">← 制作実績一覧に戻る</a></div>
+
 
  <div class="ticker" aria-hidden="true"><div class="t" id="tk"><span>ご飯大盛り無料</span><span>沖縄そば 650円</span><span>持ち帰りOK</span><span>朝10時半から</span><span>駐車場8台</span><span>おひとりさま大歓迎</span></div></div>
 
