@@ -136,9 +136,13 @@
   function addBanner() {
     var bar = el('div', 'demo-bar');
     bar.setAttribute('role', 'note');
+    var home = el('a', null, '← 制作実績一覧');
+    home.href = 'https://agarieyrn-create.github.io/#work-samplesite-shinkyu';
+    home.style.cssText = 'color:white;text-decoration:underline;font-size:13px;padding:6px;white-space:nowrap';
+    bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空の治療院「' + server.storeName + '」のデータです。操作した内容はこのブラウザの中だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空の治療院「' + server.storeName + '」のデータです。翌日以降の予約と管理側の承認を試せます。操作はこのブラウザ内だけに保存されます。'));
     var nav = el('nav', 'demo-bar-nav');
     nav.setAttribute('aria-label', 'デモの画面');
     [['booking', '予約画面'], ['mypage', 'マイページ'], ['admin', 'お店の管理画面'], ['guide', '使い方']].forEach(function (item) {
