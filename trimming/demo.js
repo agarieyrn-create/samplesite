@@ -32,7 +32,7 @@
         return function () {
           // 本番と同じく引数と戻り値は JSON で受け渡す（非同期）
           var args = JSON.parse(JSON.stringify(Array.prototype.slice.call(arguments)));
-          setTimeout(function () {
+          function runDemoAction() {
             var result;
             var otp = '';
             try {
@@ -51,6 +51,14 @@
             showMails(gas.takeOutbox());
             if (onSuccess) onSuccess(result);
             if (otp) showOtp(otp, name === 'sendOTP' ? 'otp-section' : 'reset-otp-step');
+          }
+          // 別タブとの読み込み・更新・保存の競合を防ぐ
+          setTimeout(function () {
+            if (!navigator.locks) return runDemoAction();
+            navigator.locks.request('samplesite-trimming', runDemoAction).catch(function (err) {
+              if (onFailure) onFailure(err);
+              else console.error(err);
+            });
           }, 150);
         };
       }

@@ -58,7 +58,6 @@
 
   // 本番ではテンプレートに埋め込まれる店舗設定（app）。開いた時点の設定を使う
   window.__DEMO_APP__ = JSON.parse(JSON.stringify(server.api.getInitialData({ storeId: 'default' })));
-  gas.save();
 
   // 呼び出し後にデモ用の表示を足す処理（サーバーの戻り値は変えない）
   var after = {};
@@ -72,7 +71,7 @@
         return function () {
           // 本番と同じく引数と戻り値は JSON で受け渡す（非同期）
           var args = JSON.parse(JSON.stringify(Array.prototype.slice.call(arguments)));
-          setTimeout(function () {
+          function runDemoAction() {
             var result;
             try {
               var fn = server.api[name];
@@ -88,6 +87,14 @@
             }
             if (onSuccess) onSuccess(result);
             if (after[name]) after[name](args[0], result);
+          }
+          // 別タブとの読み込み・更新・保存の競合を防ぐ
+          setTimeout(function () {
+            if (!navigator.locks) return runDemoAction();
+            navigator.locks.request('samplesite-shinkyu', runDemoAction).catch(function (err) {
+              if (onFailure) onFailure(err);
+              else console.error(err);
+            });
           }, 120);
         };
       }
