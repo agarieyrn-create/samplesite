@@ -37,7 +37,7 @@
               server.clearMemo('');
               result = fn.apply(null, args);
               result = result === undefined ? undefined : JSON.parse(JSON.stringify(result));
-              gas.save();
+              if (gas.save() === false) throw new Error("デモの変更を保存できませんでした。");
             } catch (err) {
               if (onFailure) onFailure(err);
               return;
@@ -76,7 +76,7 @@
     bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空の会社「株式会社ひなた商事」のデータです。社員で休暇申請 → 管理者で承認。操作はこのブラウザ内だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空の会社「株式会社ひなた商事」のデータです。一般社員で休暇申請 → ログアウト → 上長で承認。操作はこのブラウザ内だけに保存されます。'));
     var reset = el('button', 'demo-bar-reset', '最初の状態に戻す');
     reset.type = 'button';
     reset.addEventListener('click', resetDemo);

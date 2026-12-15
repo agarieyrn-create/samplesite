@@ -80,7 +80,7 @@
               ensureData(); // 別のタブで操作した内容も読み直す
               result = fn.apply(null, args);
               result = result === undefined ? undefined : JSON.parse(JSON.stringify(result));
-              gas.save();
+              if (gas.save() === false) throw new Error("デモの変更を保存できませんでした。");
             } catch (err) {
               if (window.console) console.error(err);
               if (onFailure) onFailure(err);
@@ -142,7 +142,7 @@
     bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空の治療院「' + server.storeName + '」のデータです。翌日以降の予約と管理側の承認を試せます。操作はこのブラウザ内だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空の治療院「' + server.storeName + '」のデータです。入力例で予約 → お店の管理画面で承認。データはこのブラウザ内に保存され、日付が変わると初期化されます。'));
     var nav = el('nav', 'demo-bar-nav');
     nav.setAttribute('aria-label', 'デモの画面');
     [['booking', '予約画面'], ['mypage', 'マイページ'], ['admin', 'お店の管理画面'], ['guide', '使い方']].forEach(function (item) {

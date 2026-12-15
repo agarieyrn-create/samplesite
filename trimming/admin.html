@@ -748,9 +748,9 @@
         </div>
     </div>
 
-    <script src="gas-shim.js?v=b10f9bba6b"></script>
-    <script src="server.js?v=7ca23bf3cf"></script>
-    <script src="demo.js?v=f5ca5fe343"></script>
+    <script src="gas-shim.js?v=20261215c"></script>
+    <script src="server.js?v=20261215c"></script>
+    <script src="demo.js?v=20261215c"></script>
     <script>
     // =====================================================
     // トリミング予約システム - 管理画面ロジック
@@ -1125,11 +1125,11 @@
                         const select = document.getElementById('phone-slot');
                         select.innerHTML = '<option value="">選択してください</option>';
                         for (const slot of result.slots) {
-                            if (!slot.isOpen) continue;
+                            if (!slot.isOpen || !(new Date(slot.date+'T'+slot.time) > new Date())) continue;
                             const booked = slot.reservations ? slot.reservations.filter(r =>
                                 r.status !== 'CANCELED_BY_USER' && r.status !== 'CANCELED_BY_STAFF' && r.status !== 'REJECTED'
                             ).length : 0;
-                            const available = slot.capacityPublic - booked;
+                            const available = Number(slot.capacityPublic) + Number(slot.capacityHidden || 0) - booked;
                             if (available <= 0) continue;
 
                             select.innerHTML += `<option value="${slot.id}">${slot.dateFormatted} ${slot.time}（空き${available}）</option>`;
@@ -1219,8 +1219,7 @@
             google.script.run
                 .withSuccessHandler(result => {
                     if (result.success) {
-                        const today = new Date().toISOString().slice(0, 10);
-                        const availableSlots = result.slots.filter(s => s.isOpen && s.date >= today);
+                        const availableSlots = result.slots.filter(s => s.isOpen && new Date(s.date+'T'+s.time) > new Date());
                         if (availableSlots.length === 0) {
                             select.innerHTML = '<option value="">空き枠がありません</option>';
                             return;

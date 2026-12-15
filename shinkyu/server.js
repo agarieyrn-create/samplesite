@@ -793,7 +793,7 @@ function changeCustomerBooking(input) {
     const target = findOwnedReservation_(code, customer);
     if (!target) return { ok: false, error: '予約が見つかりません。' };
     const row = target.row;
-    if (row[11] === 'キャンセル' || row[11] === '施術済み') return { ok: false, error: 'この予約は変更できません。' };
+    if (['キャンセル','却下','施術済み'].includes(row[11])) return { ok: false, error: 'この予約は変更できません。' };
     const storeId = reservationStoreId_(row);
     const currentStart = toDate_(formatCellDate_(row[1]), formatCellTime_(row[2]));
     const features = getFeatureFlags_(storeId);
@@ -873,7 +873,7 @@ function cancelCustomerBooking(input) {
     const row = target.row;
     const features = getFeatureFlags_(reservationStoreId_(row));
     if (!features.allowCancel) return { ok: false, error: 'オンラインキャンセルは現在受け付けていません。' };
-    if (row[11] === 'キャンセル' || row[11] === '施術済み') return { ok: false, error: 'この予約はキャンセルできません。' };
+    if (['キャンセル','却下','施術済み'].includes(row[11])) return { ok: false, error: 'この予約はキャンセルできません。' };
     const start = toDate_(formatCellDate_(row[1]), formatCellTime_(row[2]));
     if (start.getTime() - Date.now() < getBookingPolicy_(reservationStoreId_(row)).cancelHours * 60 * 60000) return { ok: false, error: 'オンラインキャンセルの受付期限を過ぎています。' };
     deleteCalendarEvent_(String(row[12] || ''), reservationStoreId_(row));
@@ -964,6 +964,7 @@ function cancelReservation(input) {
   const values = sheet.getDataRange().getValues();
   for (let i = 1; i < values.length; i++) {
     if (values[i][0] === code) {
+      if (['キャンセル','却下','施術済み'].includes(values[i][11])) return { ok:false, error:'この予約はキャンセルできません。' };
       const eventId = values[i][12];
       deleteCalendarEvent_(eventId, reservationStoreId_(values[i]));
       const cancelledAt = new Date();
@@ -996,6 +997,10 @@ function updateBookingStatus(input) {
   const values = sheet.getDataRange().getValues();
   for (let i = 1; i < values.length; i++) {
     if (String(values[i][0]) === code) {
+      if (['キャンセル','却下','施術済み'].includes(values[i][11])) return { ok:false, error:'処理済みです。予約一覧を更新してください。' };
+      if (status === '却下' && values[i][11] !== '未確認') return { ok:false, error:'未確認の予約のみ却下できます。' };
+      if (status === 'キャンセル') return cancelReservation(input);
+      if (status === '却下') deleteCalendarEvent_(values[i][12], reservationStoreId_(values[i]));
       sheet.getRange(i + 1, 12).setValue(status);
       sheet.getRange(i + 1, RESERVATION_COLUMN.statusCode).setValue(String(input.status || ''));
       if (status === 'キャンセル' || status === '却下') invalidateAvailabilitySnapshot_(reservationStoreId_(values[i]));
@@ -1570,8 +1575,8 @@ function customerBookingView_(row) {
     customerName: String(row[7] || ''),
     customerPhone: normalizePhone_(row[8]),
     customerEmail: normalizeEmail_(row[18]),
-    changeAllowed: features.allowChange && (features.allowSameDayChange || formatCellDate_(row[1]) !== formatDate_(new Date())) && row[11] !== 'キャンセル' && row[11] !== '施術済み' && hoursUntil >= policy.changeHours,
-    cancelAllowed: features.allowCancel && row[11] !== 'キャンセル' && row[11] !== '施術済み' && hoursUntil >= policy.cancelHours
+    changeAllowed: features.allowChange && (features.allowSameDayChange || formatCellDate_(row[1]) !== formatDate_(new Date())) && !['キャンセル','却下','施術済み'].includes(row[11]) && hoursUntil >= policy.changeHours,
+    cancelAllowed: features.allowCancel && !['キャンセル','却下','施術済み'].includes(row[11]) && hoursUntil >= policy.cancelHours
   };
 }
 
@@ -1716,7 +1721,7 @@ function findReservationByRequestId_(requestId) {
   const sheet = getLedgerSheet_('Reservations');
   const values = sheet.getDataRange().getValues();
   for (let i = 1; i < values.length; i += 1) {
-    if (String(values[i][24] || '') === requestId && values[i][11] !== 'キャンセル') return { row: values[i], rowNumber: i + 1 };
+    if (String(values[i][24] || '') === requestId && !['キャンセル','却下'].includes(values[i][11])) return { row: values[i], rowNumber: i + 1 };
   }
   return null;
 }
@@ -1751,7 +1756,7 @@ function reservationView_(row) {
 
 function getAdminDashboard_(reservations) {
   const today = formatDate_(new Date());
-  const activeToday = reservations.filter((reservation) => reservation.date === today && reservation.status !== 'キャンセル');
+  const activeToday = reservations.filter((reservation) => reservation.date === today && !['キャンセル','却下'].includes(reservation.status));
   const lastMinuteToday = reservations.filter((reservation) => reservation.isLastMinuteChange && reservation.lastMinuteChangedDate === today);
   const cancelledToday = reservations.filter((reservation) => reservation.cancelledAt && reservation.cancelledAt.slice(0, 10) === today);
   return {

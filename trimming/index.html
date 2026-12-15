@@ -2487,9 +2487,9 @@
 
     </div><!-- /.app-container -->
 
-    <script src="gas-shim.js?v=b10f9bba6b"></script>
-    <script src="server.js?v=7ca23bf3cf"></script>
-    <script src="demo.js?v=20261215b"></script>
+    <script src="gas-shim.js?v=20261215c"></script>
+    <script src="server.js?v=20261215c"></script>
+    <script src="demo.js?v=20261215c"></script>
     <script>
     // =====================================================
     // トリミング予約システム - 顧客画面 カレンダーコンポーネント
@@ -3160,7 +3160,7 @@
             const container = document.getElementById('home-reservation-list');
             if (!container) return;
 
-            const today = new Date().toISOString().slice(0, 10);
+            const today = new Date().toLocaleDateString('sv-SE');
             this._homeReservations = reservations || [];
             const upcoming = reservations.filter(r =>
                 (r.status === 'CONFIRMED' || r.status === 'REQUESTED') && r.dateISO && r.dateISO >= today
@@ -3453,7 +3453,7 @@
                             container.innerHTML = '<div class="empty-state"><div class="empty-state-icon"></div><div class="empty-state-text">予約履歴はありません</div></div>';
                             return;
                         }
-                        const today = new Date().toISOString().slice(0, 10);
+                        const today = new Date().toLocaleDateString('sv-SE');
                         let html = '';
                         for (const r of result.reservations) {
                             const canAct = (r.status === 'CONFIRMED' || r.status === 'REQUESTED');

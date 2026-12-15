@@ -1257,6 +1257,13 @@ function getPetById(petId) {
 // トリミング予約システム - 予約管理
 // =====================================================
 
+function demoFutureSlot(row) {
+    const day = new Date(row[1]);
+    const time = String(row[2]).split(':').map(Number);
+    day.setHours(time[0], time[1], 0, 0);
+    return day.getTime() > Date.now();
+}
+
 function createReservation(token, data) {
     const session = validateSession(token);
     if (!session) return { success: false, message: 'セッションが無効です。' };
@@ -1277,6 +1284,7 @@ function createReservation(token, data) {
         if (String(pet.data[1]) !== String(session.userId)) return { success: false, message: '権限がありません。' };
 
         const slot = findRowByColumn(slotsSheet, 0, data.slotId);
+        if (slot && !demoFutureSlot(slot.data)) return {success:false, message:'開始時刻を過ぎています。別の枠を選んでください。'};
         if (!slot) return { success: false, message: '予約枠が見つかりません。' };
         if (!slot.data[5]) return { success: false, message: 'この予約枠は現在公開されていません。' };
 
@@ -1342,6 +1350,8 @@ function updateReservationStatus(reservationId, newStatus) {
     if (!reservation) return { success: false, message: '予約が見つかりません。' };
 
     const oldStatus = reservation.data[5];
+    const S = RESERVATION_STATUS;
+    if (![S.REQUESTED,S.CONFIRMED].includes(oldStatus) || ([S.CONFIRMED,S.REJECTED].includes(newStatus) && oldStatus !== S.REQUESTED)) return {success:false,message:'処理済みです。予約一覧を更新してください。'};
     reservationsSheet.getRange(reservation.row, 6).setValue(newStatus);
     reservationsSheet.getRange(reservation.row, 12).setValue(new Date());
 
@@ -1520,6 +1530,7 @@ function changeReservation(token, reservationId, newSlotId) {
     }
 
     const newSlot = findRowByColumn(slotsSheet, 0, newSlotId);
+        if (newSlot && !demoFutureSlot(newSlot.data)) return {success:false, message:'開始時刻を過ぎています。別の枠を選んでください。'};
     if (!newSlot) return { success: false, message: '選択した予約枠が見つかりません。' };
     if (!newSlot.data[5]) return { success: false, message: 'この予約枠は現在公開されていません。' };
 
@@ -1553,7 +1564,12 @@ function changeReservationByAdmin(reservationId, newSlotId) {
     if (!reservation) return { success: false, message: '予約が見つかりません。' };
     if (String(reservation.data[3]) === String(newSlotId)) return { success: false, message: '現在と同じ日時です。' };
     const newSlot = findRowByColumn(slotsSheet, 0, newSlotId);
+        if (newSlot && !demoFutureSlot(newSlot.data)) return {success:false, message:'開始時刻を過ぎています。別の枠を選んでください。'};
     if (!newSlot) return { success: false, message: '選択した予約枠が見つかりません。' };
+    const S = RESERVATION_STATUS;
+    if (![S.REQUESTED,S.CONFIRMED].includes(reservation.data[5]) || !newSlot.data[5]) return {success:false,message:'予約または枠の状態が変わりました。'};
+    const used = reservationsSheet.getDataRange().getValues().slice(1).filter(r => String(r[3]) === String(newSlotId) && ![S.CANCELED_BY_USER,S.CANCELED_BY_STAFF,S.REJECTED].includes(r[5])).length;
+    if (used >= Number(newSlot.data[3]) + Number(newSlot.data[4])) return {success:false,message:'この枠は満席です。'};
     const oldSlotInfo = getSlotById(reservation.data[3]);
     reservationsSheet.getRange(reservation.row, 4).setValue(newSlotId);
     reservationsSheet.getRange(reservation.row, 12).setValue(new Date());
@@ -1576,6 +1592,22 @@ function createPhoneReservation(data) {
         const petsSheet = ss.getSheetByName(SHEET_NAMES.PETS);
         const reservationsSheet = ss.getSheetByName(SHEET_NAMES.RESERVATIONS);
 
+        const reservationsData = reservationsSheet.getDataRange().getValues();
+        let bookedCount = 0;
+        for (let i = 1; i < reservationsData.length; i++) {
+            if (String(reservationsData[i][3]) === String(data.slotId) &&
+                reservationsData[i][5] !== RESERVATION_STATUS.CANCELED_BY_USER &&
+                reservationsData[i][5] !== RESERVATION_STATUS.CANCELED_BY_STAFF &&
+                reservationsData[i][5] !== RESERVATION_STATUS.REJECTED) bookedCount++;
+        }
+        const slotsSheet = ss.getSheetByName(SHEET_NAMES.SLOTS);
+        const slot = findRowByColumn(slotsSheet, 0, data.slotId);
+        if (slot && !demoFutureSlot(slot.data)) return {success:false, message:'開始時刻を過ぎています。別の枠を選んでください。'};
+        if (!slot) return { success: false, message: '予約枠が見つかりません。' };
+        if (!slot.data[5]) return {success:false, message:'非公開の枠です。'};
+        const totalCapacity = Number(slot.data[3]) + Number(slot.data[4]);
+        if (bookedCount >= totalCapacity) return { success: false, message: 'この枠は満席です。' };
+
         let userId;
         var normalizedPhone = normalizePhone(data.phone);
         const existingUser = findRowByColumn(usersSheet, 1, normalizedPhone);
@@ -1591,20 +1623,6 @@ function createPhoneReservation(data) {
             petId = generateId();
             petsSheet.appendRow([petId, userId, data.petSpecies || 'dog', data.petBreedOrSize || '', data.petName || '', '', new Date()]);
         }
-
-        const reservationsData = reservationsSheet.getDataRange().getValues();
-        let bookedCount = 0;
-        for (let i = 1; i < reservationsData.length; i++) {
-            if (String(reservationsData[i][3]) === String(data.slotId) &&
-                reservationsData[i][5] !== RESERVATION_STATUS.CANCELED_BY_USER &&
-                reservationsData[i][5] !== RESERVATION_STATUS.CANCELED_BY_STAFF &&
-                reservationsData[i][5] !== RESERVATION_STATUS.REJECTED) bookedCount++;
-        }
-        const slotsSheet = ss.getSheetByName(SHEET_NAMES.SLOTS);
-        const slot = findRowByColumn(slotsSheet, 0, data.slotId);
-        if (!slot) return { success: false, message: '予約枠が見つかりません。' };
-        const totalCapacity = Number(slot.data[3]) + Number(slot.data[4]);
-        if (bookedCount >= totalCapacity) return { success: false, message: 'この枠は満席です。' };
 
         const reservationId = generateId();
         const now = new Date();
@@ -1666,7 +1684,7 @@ function getAvailableSlots(token, year, month) {
             }
         }
 
-        const available = capacityPublic - bookedCount;
+        const available = demoFutureSlot(slotsData[i]) ? capacityPublic - bookedCount : 0;
 
         slots.push({
             id: slotId,

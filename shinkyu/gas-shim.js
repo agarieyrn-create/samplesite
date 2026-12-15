@@ -117,7 +117,19 @@
     try {
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state, encode));
     } catch (e) {
-      // 保存できなくても画面は動かす（プライベートブラウズなど）
+      if (typeof document !== 'undefined') {
+        function warn() {
+          if (document.getElementById('demo-storage-warning')) return;
+          var msg = document.createElement('div');
+          msg.id = 'demo-storage-warning';
+          msg.setAttribute('role','alert');
+          msg.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#fff1ce;color:#452800;padding:12px;text-align:center;font-size:14px';
+          msg.textContent='保存できませんでした。ブラウザのサイトデータ保存を許可し、空き容量を確認してから再読み込みしてください。';
+          document.body.appendChild(msg);
+        }
+        if (document.body) warn(); else document.addEventListener('DOMContentLoaded',warn,{once:true});
+      }
+      return false;
     }
   }
 

@@ -42,7 +42,7 @@
               result = fn.apply(null, args);
               result = result === undefined ? undefined : JSON.parse(JSON.stringify(result));
               if (OTP_FUNCTIONS[name] && result && result.success) otp = server.latestOtp(args[0]);
-              gas.save();
+              if (gas.save() === false) throw new Error("デモの変更を保存できませんでした。");
             } catch (err) {
               gas.takeOutbox();
               if (onFailure) onFailure(err);
@@ -91,7 +91,7 @@
     bar.appendChild(home);
     var text = el('p', 'demo-bar-text');
     text.appendChild(el('strong', null, 'デモ版'));
-    text.appendChild(document.createTextNode('　架空のペットサロン「' + SHOP_NAME + '」のデータです。犬の即時予約と初回予約を比較できます。操作はこのブラウザ内だけに保存されます。'));
+    text.appendChild(document.createTextNode('　架空のペットサロン「' + SHOP_NAME + '」のデータです。犬は再来なら即時確定。初回・猫は「お店の管理画面」で承認できます。操作はこのブラウザ内だけに保存されます。'));
 
     var nav = el('nav', 'demo-bar-nav');
     nav.setAttribute('aria-label', 'デモの画面切り替え');

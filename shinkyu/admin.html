@@ -117,9 +117,9 @@
 </style>
 
   <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
-  <script src="gas-shim.js?v=787e20d9fa"></script>
-  <script src="server.js?v=5ed9688a2b"></script>
-  <script src="demo.js?v=e46a45a3d6"></script>
+  <script src="gas-shim.js?v=20261215c"></script>
+  <script src="server.js?v=20261215c"></script>
+  <script src="demo.js?v=20261215c"></script>
 </head>
 <body>
   <header>
@@ -448,7 +448,7 @@
         ? rows.map((r) => `<article class="today-booking ${r.isLastMinuteChange ? 'last-minute' : ''}">
             <div><div class="today-time">${escapeHtml(r.startTime)}〜${escapeHtml(r.endTime)}</div><span class="muted">${escapeHtml(r.code)}</span></div>
             <div><div class="today-name">${escapeHtml(r.name || '-')}</div><div class="muted">${escapeHtml(r.menuName || '-')} / ${escapeHtml(r.phone || '-')}</div>${lastMinuteLabel(r)}</div>
-            <div class="today-actions">${statusBadgeHtml_(r)}${approvalActions_(r)}<button type="button" class="secondary" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${r.status !== 'キャンセル' ? `<button type="button" class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>` : ''}${r.isLastMinuteChange && !r.adminAcknowledged ? `<button type="button" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済み</button>` : ''}</div>
+            <div class="today-actions">${statusBadgeHtml_(r)}${approvalActions_(r)}<button type="button" class="secondary" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${!['キャンセル','却下','施術済み'].includes(r.status) ? `<button type="button" class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>` : ''}${r.isLastMinuteChange && !r.adminAcknowledged ? `<button type="button" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済み</button>` : ''}</div>
           </article>`).join('')
         : '<p class="muted" style="margin:0">本日の予約はありません。</p>';
     }
@@ -463,11 +463,11 @@
         <td>${escapeHtml(r.lineDisplayName || '-')}</td>
         <td>${escapeHtml(r.phone || '-')}<br><span class="muted">${escapeHtml(r.email || '')}</span></td>
         <td>${statusBadgeHtml_(r)}</td>
-        <td>${approvalActions_(r)}${r.status === 'キャンセル' ? '-' : `<button class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>`}<br><button class="secondary" style="margin-top:6px" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${r.isLastMinuteChange && !r.adminAcknowledged ? `<br><button style="margin-top:6px" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済みにする</button>` : ''}</td>
+        <td>${approvalActions_(r)}${['キャンセル','却下','施術済み'].includes(r.status) ? '-' : `<button class="danger" onclick="cancelReservation('${escapeJs(r.code)}')">キャンセル</button>`}<br><button class="secondary" style="margin-top:6px" onclick="showBookingDetails('${escapeJs(r.code)}')">詳細</button>${r.isLastMinuteChange && !r.adminAcknowledged ? `<br><button style="margin-top:6px" onclick="acknowledgeChange('${escapeJs(r.code)}')">確認済みにする</button>` : ''}</td>
       </tr>`).join('')}</tbody></table></div>`;
     }
     function statusBadgeHtml_(row) {
-      const statusClass = row.status === 'キャンセル' ? 'cancelled' : row.status === '確定' ? 'confirmed' : row.status === '施術済み' ? 'done' : 'pending';
+      const statusClass = ['キャンセル','却下'].includes(row.status) ? 'cancelled' : row.status === '確定' ? 'confirmed' : row.status === '施術済み' ? 'done' : 'pending';
       const statusText = row.status || '未確認';
       return `<span class="status-badge ${statusClass}">${escapeHtml(statusText)}</span>${row.isLastMinuteChange ? '<br><span class="status-badge last-minute" style="margin-top:5px">⚠ 直前変更</span>' : ''}${row.isLastMinuteChange && !row.adminAcknowledged ? '<br><span class="attention" style="font-size:11px">● 未確認</span>' : ''}`;
     }
@@ -476,7 +476,7 @@
       return `<button type="button" onclick="updateStatus('${escapeJs(row.code)}', 'confirmed')">承認</button><button type="button" class="danger" onclick="updateStatus('${escapeJs(row.code)}', 'rejected')">却下</button>`;
     }
     function sortReservations_(rows, sort) {
-      const statusOrder = { '未確認': 1, '確定': 2, '施術済み': 3, 'キャンセル': 4 };
+      const statusOrder = { '未確認': 1, '確定': 2, '施術済み': 3, 'キャンセル': 4, '却下': 5 };
       return rows.slice().sort((a, b) => {
         if (sort === 'nameAsc') return String(a.name || '').localeCompare(String(b.name || ''), 'ja');
         if (sort === 'status') return (statusOrder[a.status] || 9) - (statusOrder[b.status] || 9) || bookingTime_(a) - bookingTime_(b);

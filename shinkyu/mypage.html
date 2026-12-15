@@ -66,9 +66,9 @@
     }
   </style>
   <!-- デモ版: サーバー処理をこのブラウザの中で動かす -->
-  <script src="gas-shim.js?v=787e20d9fa"></script>
-  <script src="server.js?v=5ed9688a2b"></script>
-  <script src="demo.js?v=e46a45a3d6"></script>
+  <script src="gas-shim.js?v=20261215c"></script>
+  <script src="server.js?v=20261215c"></script>
+  <script src="demo.js?v=20261215c"></script>
 </head>
 <body>
   <main class="shell">
@@ -213,14 +213,14 @@
       document.getElementById('profilePhone').value = customer.phone || '';
       const bookings = state.portal.bookings || [];
       const now = Date.now();
-      const upcoming = bookings.filter((booking) => booking.status !== 'キャンセル' && bookingTimestamp(booking) >= now).sort(sortBookings);
+      const upcoming = bookings.filter((booking) => !['キャンセル','却下','施術済み'].includes(booking.status) && bookingTimestamp(booking) >= now).sort(sortBookings);
       const past = bookings.filter((booking) => !upcoming.includes(booking)).sort(sortBookings);
       document.getElementById('upcoming').innerHTML = upcoming.length ? upcoming.map(renderBooking).join('') : '<p class="muted">次回の予約はありません。</p>';
       document.getElementById('past').innerHTML = past.length ? past.map(renderBooking).join('') : '<p class="muted">履歴はありません。</p>';
     }
 
     function renderBooking(booking) {
-      const actions = booking.status === 'キャンセル' || booking.status === '施術済み' ? '' : `
+      const actions = ['キャンセル','却下','施術済み'].includes(booking.status) ? '' : `
         <div class="actions">
           ${booking.changeAllowed ? `<button class="secondary" type="button" onclick="openChange('${escapeJs(booking.code)}')">日時を変更</button>` : ''}
           ${booking.cancelAllowed ? `<button class="danger" type="button" onclick="cancelBooking('${escapeJs(booking.code)}')">キャンセル</button>` : ''}
