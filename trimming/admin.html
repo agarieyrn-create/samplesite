@@ -599,7 +599,7 @@
             <button class="admin-btn admin-btn-outline" onclick="Admin.publishSlots()"
                 style="color:white; border-color:rgba(255,255,255,0.3);">枠公開</button>
             <button class="admin-btn admin-btn-outline" onclick="Admin.setClosedDay()"
-                style="color:white; border-color:rgba(255,255,255,0.3);">休診日</button>
+                style="color:white; border-color:rgba(255,255,255,0.3);">休業日</button>
         </div>
     </div>
 
@@ -749,7 +749,7 @@
     </div>
 
     <script src="gas-shim.js?v=20261215c"></script>
-    <script src="server.js?v=20261215c"></script>
+    <script src="server.js?v=20261215e"></script>
     <script src="demo.js?v=20261215d"></script>
     <script>
     // =====================================================
@@ -1287,7 +1287,7 @@
         },
 
         setClosedDay() {
-            const date = prompt('休診日の日付を入力してください（例: 2026-04-05）');
+            const date = prompt('休業日の日付を入力してください（例: YYYY-MM-DD）');
             if (!date) return;
 
             google.script.run

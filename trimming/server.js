@@ -863,7 +863,7 @@ function notifyApproved(userInfo, petInfo, slotInfo, menu) {
                     { label: 'メニュー', value: menu ? menu.name : '-' },
                     { label: '料金目安', value: menu ? menu.priceRange : '-' }
                 ],
-                footer: 'ご来院をお待ちしております。'
+                footer: 'ご来店をお待ちしております。'
             })
         });
     } catch (e) {
@@ -998,7 +998,7 @@ function sendReminderForDate(targetDate) {
                             { label: '日時', value: slotInfo.date + ' ' + slotInfo.time },
                             { label: 'メニュー', value: menu ? menu.name : '-' }
                         ],
-                        footer: 'ご来院をお待ちしております。\nキャンセルの場合はお電話にてご連絡ください。'
+                        footer: 'ご来店をお待ちしております。\nキャンセルの場合はお電話にてご連絡ください。'
                     })
                 });
                 sentCount++;
@@ -1033,7 +1033,7 @@ function notifyReservationChanged(userInfo, petInfo, oldSlotInfo, newSlotInfo, m
                         { label: '変更後', value: newSlotInfo ? newSlotInfo.dateFormatted + ' ' + newSlotInfo.time : '-' },
                         { label: 'メニュー', value: menu ? menu.name : '-' }
                     ],
-                    footer: 'ご来院をお待ちしております。\nキャンセルは前日' + CANCEL_POLICY.DEADLINE_HOUR + '時までWebからお手続きいただけます。'
+                    footer: 'ご来店をお待ちしております。\nキャンセルは前日' + CANCEL_POLICY.DEADLINE_HOUR + '時までWebからお手続きいただけます。'
                 })
             });
         }
@@ -1831,7 +1831,7 @@ function toggleSlotVisibility(slotId) {
 }
 
 /**
- * 臨時休診設定（指定日の全枠を非公開に）
+ * 臨時休業設定（指定日の全枠を非公開に）
  */
 function setClosedDay(date) {
     const ss = getSpreadsheet();
@@ -1839,7 +1839,10 @@ function setClosedDay(date) {
     const data = slotsSheet.getDataRange().getValues();
 
     let updatedCount = 0;
-    const targetDate = new Date(date);
+    const targetDate = new Date(date + 'T00:00:00');
+    if (!Number.isFinite(targetDate.getTime()) || formatDateISO(targetDate) !== date || targetDate < getTodayJST()) {
+        return {success:false,message:'本日以降の日付を YYYY-MM-DD 形式で入力してください。'};
+    }
 
     for (let i = 1; i < data.length; i++) {
         if (isSameDay(new Date(data[i][1]), targetDate)) {
@@ -1848,9 +1851,10 @@ function setClosedDay(date) {
         }
     }
 
+    if (!updatedCount) return {success:false,message:'指定日の予約枠がありません。'};
     logAction('CLOSED_DAY', { date: formatDateISO(targetDate), count: updatedCount });
 
-    return { success: true, message: formatDateJP(targetDate) + 'を休診に設定しました（' + updatedCount + '枠停止）。' };
+    return { success: true, message: formatDateJP(targetDate) + 'を休業に設定しました（' + updatedCount + '枠停止）。' };
 }
 
 /**
