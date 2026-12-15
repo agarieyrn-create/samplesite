@@ -250,7 +250,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>.pick-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 26px;font-size:14px}.pick-list b{margin-right:12px}.pick-list button{font:inherit;color:#07547c;background:transparent;border:1px solid #07547c;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:24px}.pick-list button[aria-pressed=true]{color:white;background:#07547c}.cars>article[hidden]{display:none!important}@media(max-width:600px){.pick-list b{width:100%}.pick-list button{padding:6px 12px}}</style><style>
+.pf-path{background:#f2f6f2;color:#154e49;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-family:serif}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空のレンタカー店のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -277,7 +284,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="sl" data-cap="木々に囲まれた道（イメージ）"><img src="images/hero-5.jpg" alt="木々に囲まれた道路" loading="lazy"></div>
   <div class="hcopy">
    <span class="badge">那覇空港から車で10分・無料送迎</span>
-   <h1><span>家族でやっている、</span><br><span>小さなレンタカー屋です。</span></h1>
+   <h1><span>那覇空港から、</span><br><span>家族で島の旅へ。</span></h1>
    <p class="lead">保険もチャイルドシートも込みの料金。到着ロビーでお待ちしています。</p>
    <div class="cta"><a class="btn btn-c" href="#reserve">空き状況を確認する</a><a class="btn btn-o" href="#cars">車種と料金を見る</a></div>
   </div>
@@ -286,7 +293,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 <div class="pf-path"><a href="#cars"><img src="images/fleet-compact.webp" alt="" loading="lazy" decoding="async">車種と料金 →</a>
 <a href="#flow"><img src="images/owner.jpg" alt="" loading="lazy" decoding="async">空港から出発まで →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-rentacar">← 制作実績一覧に戻る</a></div>
+</div>
 
 
  <!-- 特長 -->
@@ -312,7 +319,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="season rv" id="season">
     <button class="on" data-s="0">通常期</button><button data-s="1">夏休み・連休</button><button data-s="2">冬(12〜2月)</button>
    </div>
-   <div class="cars">
+   <div class="pick-list" role="group" aria-label="乗車人数"><b>乗車人数</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="01234">4人まで</button><button type="button" aria-pressed="false" data-items="1234">5人</button><button type="button" aria-pressed="false" data-items="34">6〜7人</button><button type="button" aria-pressed="false" data-items="34">8人乗り（要確認）</button><span aria-live="polite"></span></div><div class="cars">
     <article class="car rv"><div class="im"><img src="images/fleet-kei.webp" width="502" height="347" alt="ライトグリーンの軽自動車のイメージ" loading="lazy" decoding="async"><span class="cls">軽自動車</span></div><div class="tx"><h3>ダイハツ ミラ ほか</h3><div class="spec"><span>4人乗り</span><span>スーツケース 1個</span><span>燃費◎</span></div><div class="pr"><small>1日</small><b data-p="3800,6800,3300">3,800</b><small>円</small><span>おひとり・ふたり旅に</span></div></div></article>
     <article class="car rv d1"><div class="im"><img src="images/fleet-compact.webp" width="502" height="347" alt="白いコンパクトカーのイメージ" loading="lazy" decoding="async"><span class="cls">コンパクト</span></div><div class="tx"><h3>トヨタ ヤリス ほか</h3><div class="spec"><span>5人乗り</span><span>スーツケース 2個</span><span>ハイブリッド</span></div><div class="pr"><small>1日</small><b data-p="4800,8500,4200">4,800</b><small>円</small><span>いちばん人気</span></div></div></article>
     <article class="car rv d2"><div class="im"><img src="images/fleet-suv.webp" width="502" height="347" alt="銀色のSUVのイメージ" loading="lazy" decoding="async"><span class="cls">SUV</span></div><div class="tx"><h3>トヨタ RAV4 ほか</h3><div class="spec"><span>5人乗り</span><span>スーツケース 3個</span><span>4WD</span></div><div class="pr"><small>1日</small><b data-p="7500,12800,6500">7,500</b><small>円</small><span>北部の山道も楽に</span></div></div></article>
@@ -420,6 +427,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-rentacar">← 制作実績一覧に戻る</a></div>
 <footer>
  <div class="wrap">
   <div class="ft">
@@ -494,5 +502,5 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
 <script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
 document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
-</body>
+<script>(()=>{const bar=document.querySelector('.pick-list'),items=bar.nextElementSibling.querySelectorAll(':scope > article');bar.querySelectorAll('button').forEach(button=>button.onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let n=0;items.forEach((item,i)=>{item.hidden=button.dataset.items!=='*'&&!button.dataset.items.includes(String(i));if(!item.hidden){item.classList.add('in');n++}});bar.querySelector('span').textContent=n+'件'})})();</script></body>
 </html>

@@ -243,7 +243,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>.pick-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 26px;font-size:14px}.pick-list b{margin-right:12px}.pick-list button{font:inherit;color:#9d364a;background:transparent;border:1px solid #9d364a;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:24px}.pick-list button[aria-pressed=true]{color:white;background:#9d364a}.cakes>article[hidden]{display:none!important}@media(max-width:600px){.pick-list b{width:100%}.pick-list button{padding:6px 12px}}</style><style>
+.pf-path{background:#fff9f5;color:#713e37;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-family:serif}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);border-radius:50%;aspect-ratio:1;width:84px}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の洋菓子店のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -278,9 +285,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="hcap"><span class="t" id="cap">朝7時、焼き上がったタルト</span><div class="dots" id="dots"></div></div>
   <div class="scroll" aria-hidden="true">scroll<i></i></div>
  </section>
-<div class="pf-path"><a href="#cakes"><img src="images/cake-3.jpg?v=20261215" alt="" loading="lazy" decoding="async">今日のケーキ →</a>
-<a href="#order"><img src="images/order.jpg?v=20261215" alt="" loading="lazy" decoding="async">ホールケーキの予約 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-patisserie">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#cakes"><img src="images/fbf1-2.webp?v=20261215" alt="" loading="lazy" decoding="async">今日のケーキ　380円から →</a>
+<a href="#order"><img src="images/fbf1-6.webp?v=20261215" alt="" loading="lazy" decoding="async">ホールケーキ　3日前まで →</a>
+</div>
 
 
  <!-- ごあいさつ -->
@@ -301,12 +308,26 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- スクロールで背景が切り替わる -->
- <section class="story" id="story" aria-label="お菓子ができるまで">
+ <section class="sec" id="cakes" data-bg="#fdf1ef">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Today's cakes</span><h2>今日のケーキ</h2><p>お取り置きは前日までにお電話で。季節や果物の入り方によって、並ぶケーキが変わります。</p></div>
+   <div class="pick-list" role="group" aria-label="お菓子の種類"><b>お菓子の種類</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="012">ショート・タルト</button><button type="button" aria-pressed="false" data-items="34">シュー・マカロン</button><button type="button" aria-pressed="false" data-items="5">予約のケーキ</button><span aria-live="polite"></span></div><div class="cakes">
+    <article class="cake rv"><div class="im"><img src="images/fbf1-0.webp" alt="苺のショートケーキ" loading="lazy"></div><div class="tx"><span class="tg">いちばん人気</span><h3>苺のショートケーキ</h3><p>甘さを控えた生クリームと、ふんわりしたスポンジ。いちごは毎朝届いたものだけを使います。</p><div class="pr">¥580<small>税込</small></div></div></article>
+    <article class="cake rv d1"><div class="im"><img src="images/fbf1-1.webp?v=20261215" alt="フレジエ" loading="lazy"></div><div class="tx"><span class="tg">冬季限定</span><h3>フレジエ</h3><p>いちごを丸ごと並べ、ピスタチオ入りのバタークリームで包んだフランスの定番。</p><div class="pr">¥680<small>税込</small></div></div></article>
+    <article class="cake rv d2"><div class="im"><img src="images/fbf1-2.webp?v=20261215" alt="季節のタルト" loading="lazy"></div><div class="tx"><span class="tg g">季節の果物</span><h3>季節のフルーツタルト</h3><p>サクサクのタルト生地にカスタードを詰め、その日いちばんの果物を盛りつけます。</p><div class="pr">¥620<small>税込</small></div></div></article>
+    <article class="cake rv"><div class="im"><img src="images/fbf1-3.webp" alt="シュークリーム" loading="lazy"></div><div class="tx"><span class="tg">焼きたて</span><h3>苺のシュー</h3><p>注文を受けてからクリームを詰めるので、皮がサクッとしたまま食べられます。</p><div class="pr">¥380<small>税込</small></div></div></article>
+    <article class="cake rv d1"><div class="im"><img src="images/fbf1-4.webp" alt="マカロン" loading="lazy"></div><div class="tx"><span class="tg g">ギフトにも</span><h3>マカロン 6個入り</h3><p>塩キャラメル、紅いも、シークヮーサーなど6種類。箱入りで手土産にどうぞ。</p><div class="pr">¥1,650<small>税込</small></div></div></article>
+    <article class="cake rv d2"><div class="im"><img src="images/fbf1-5.webp" alt="ネイキッドケーキ" loading="lazy"></div><div class="tx"><span class="tg">要予約</span><h3>ネイキッドケーキ</h3><p>クリームを薄く塗ってスポンジを見せた、写真映えするお祝い用のケーキです。</p><div class="pr">¥4,800〜<small>税込</small></div></div></article>
+   </div>
+   <p class="note">価格はすべて税込です。売り切れの際はご容赦ください。</p>
+  </div>
+ </section>
+<section class="story" id="story" aria-label="お菓子ができるまで">
   <div class="stage">
    <div class="bg on"><img src="images/story-1.jpg" data-u="1519733870-f96bef9bc85f" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/story-2.jpg" data-u="1583338917451-face2751d8d5" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/story-3.jpg" data-u="1762117863153-6db91d93eb66" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/story-4.jpg" data-u="1772030412680-37184e2f08eb" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/fbf1-8.webp" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/hero-1.jpg" data-u="1762117863153-6db91d93eb66" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/fbf1-7.webp" alt="" loading="lazy"></div>
    <div class="clock"><b id="clk">5:30</b><small id="clkl">仕込み</small></div>
    <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
   </div>
@@ -331,26 +352,13 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- 今日のケーキ -->
- <section class="sec" id="cakes" data-bg="#fdf1ef">
-  <div class="wrap">
-   <div class="ttl rv"><span class="en">Today's cakes</span><h2>今日のケーキ</h2><p>季節や果物の入り方によって、並ぶケーキが変わります。</p></div>
-   <div class="cakes">
-    <article class="cake rv"><div class="im"><img src="images/cake-1.jpg" data-u="1602663491496-73f07481dbea" data-w="700" alt="苺のショートケーキ" loading="lazy"></div><div class="tx"><span class="tg">いちばん人気</span><h3>苺のショートケーキ</h3><p>甘さを控えた生クリームと、ふんわりしたスポンジ。いちごは毎朝届いたものだけを使います。</p><div class="pr">¥580<small>税込</small></div></div></article>
-    <article class="cake rv d1"><div class="im"><img src="images/cake-2.jpg?v=20261215" alt="フレジエ" loading="lazy"></div><div class="tx"><span class="tg">冬季限定</span><h3>フレジエ</h3><p>いちごを丸ごと並べ、ピスタチオ入りのバタークリームで包んだフランスの定番。</p><div class="pr">¥680<small>税込</small></div></div></article>
-    <article class="cake rv d2"><div class="im"><img src="images/cake-3.jpg?v=20261215" alt="季節のタルト" loading="lazy"></div><div class="tx"><span class="tg g">季節の果物</span><h3>季節のフルーツタルト</h3><p>サクサクのタルト生地にカスタードを詰め、その日いちばんの果物を盛りつけます。</p><div class="pr">¥620<small>税込</small></div></div></article>
-    <article class="cake rv"><div class="im"><img src="images/cake-4.jpg" data-u="1762032313029-7d799c618eae" data-w="700" alt="シュークリーム" loading="lazy"></div><div class="tx"><span class="tg">焼きたて</span><h3>苺のシュー</h3><p>注文を受けてからクリームを詰めるので、皮がサクッとしたまま食べられます。</p><div class="pr">¥380<small>税込</small></div></div></article>
-    <article class="cake rv d1"><div class="im"><img src="images/cake-5.jpg" data-u="1558326567-98ae2405596b" data-w="700" alt="マカロン" loading="lazy"></div><div class="tx"><span class="tg g">ギフトにも</span><h3>マカロン 6個入り</h3><p>塩キャラメル、紅いも、シークヮーサーなど6種類。箱入りで手土産にどうぞ。</p><div class="pr">¥1,650<small>税込</small></div></div></article>
-    <article class="cake rv d2"><div class="im"><img src="images/cake-6.jpg" data-u="1679654596640-c13b7b3c7216" data-w="700" alt="ネイキッドケーキ" loading="lazy"></div><div class="tx"><span class="tg">要予約</span><h3>ネイキッドケーキ</h3><p>クリームを薄く塗ってスポンジを見せた、写真映えするお祝い用のケーキです。</p><div class="pr">¥4,800〜<small>税込</small></div></div></article>
-   </div>
-   <p class="note">価格はすべて税込です。売り切れの際はご容赦ください。</p>
-  </div>
- </section>
+ 
 
  <!-- ホールケーキ予約 -->
  <section class="sec" id="order" data-bg="#f6efe6" style="padding-top:0">
   <div class="wrap">
    <div class="order rv">
-    <div class="im"><img src="images/order.jpg?v=20261215" alt="ホールケーキを切り分ける様子" loading="lazy"></div>
+    <div class="im"><img src="images/fbf1-6.webp?v=20261215" alt="ホールケーキを切り分ける様子" loading="lazy"></div>
     <div class="tx">
      <span class="en" style="color:var(--berry);font-size:18px">Order</span>
      <h2>誕生日・記念日の<br>ホールケーキ</h2>
@@ -410,6 +418,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-patisserie">← 制作実績一覧に戻る</a></div>
 <footer>
  <div class="wrap">
   <div class="ft">
@@ -476,5 +485,5 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  if(shot)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 })();
 </script>
-</body>
+<script>(()=>{const bar=document.querySelector('.pick-list'),items=bar.nextElementSibling.querySelectorAll(':scope > article');bar.querySelectorAll('button').forEach(button=>button.onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let n=0;items.forEach((item,i)=>{item.hidden=button.dataset.items!=='*'&&!button.dataset.items.includes(String(i));if(!item.hidden){item.classList.add('in');n++}});bar.querySelector('span').textContent=n+'件'})})();</script></body>
 </html>

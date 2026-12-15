@@ -222,7 +222,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#faf6ea;color:#443623;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の工務店のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -255,17 +262,30 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
   <div class="info"><b id="ht">南城市・平屋の家</b><span class="nums" id="nums"></span></div>
  </section>
-<div class="pf-path"><a href="#works"><img src="images/hero-1.jpg" alt="" loading="lazy" decoding="async">新築の施工事例 →</a>
-<a href="#reform"><img src="images/value-1.jpg" alt="" loading="lazy" decoding="async">リフォーム・修繕 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-koumuten">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#works"><img src="images/2eb2-0.webp" alt="" loading="lazy" decoding="async">平屋・二階建ての施工例 →</a>
+<a href="#reform"><img src="images/2eb2-7.webp" alt="" loading="lazy" decoding="async">リフォーム・修繕 →</a>
+</div>
 
 
  <!-- 大切にしていること -->
- <section class="sec" id="values" data-bg="#f6f3ec">
+ <section class="works" id="works" data-bg="#24261f">
+  <div class="pin">
+   <div class="head"><div class="ttl" style="margin:0"><span class="en">Works</span><h2>施工事例</h2></div><span class="cnt" id="wc">01 / 06</span></div>
+   <div class="rail" id="rail">
+    <article class="work"><div class="im"><img src="images/2eb2-0.webp" alt="" loading="lazy"></div><p class="lb">Nanjo / 2025</p><h3>深い軒の平屋</h3><p>夫婦ふたり・延床 28坪</p></article>
+    <article class="work"><div class="im"><img src="images/2eb2-5.webp" alt="" loading="lazy"></div><p class="lb">Yonabaru / 2025</p><h3>引き戸でつながる和室</h3><p>4人家族・延床 34坪</p></article>
+    <article class="work"><div class="im"><img src="images/2eb2-1.webp" alt="" loading="lazy"></div><p class="lb">Haebaru / 2024</p><h3>梁の見える居間</h3><p>5人家族・延床 38坪</p></article>
+    <article class="work"><div class="im"><img src="images/2eb2-4.webp" alt="" loading="lazy"></div><p class="lb">Nanjo / 2024</p><h3>木の階段がある2階建て</h3><p>3人家族・延床 32坪</p></article>
+    <article class="work"><div class="im"><img src="images/2eb2-3.webp" alt="" loading="lazy"></div><p class="lb">Chinen / 2023</p><h3>木の外壁の二階建て</h3><p>ひとり暮らし・延床 22坪</p></article>
+    <article class="work"><div class="im"><img src="images/2eb2-2.webp" alt="" loading="lazy"></div><p class="lb">Tamagusuku / 2023</p><h3>造作キッチンの家</h3><p>4人家族・延床 35坪</p></article>
+   </div>
+  </div>
+ </section>
+<section class="sec" id="values" data-bg="#f6f3ec">
   <div class="wrap">
    <div class="ttl rv"><span class="en">Our policy</span><h2>家づくりで、大切にしていること</h2><p>建てる前の相談から、住んだあとの手入れまで。同じ大工が、ずっと担当します。</p></div>
    <div class="values">
-    <div class="val rv"><div class="im"><img src="images/value-1.jpg" data-u="1659930087003-2d64e33181f7" data-w="800" alt="木材に墨付けをする手元" loading="lazy"></div><div><span class="no">01</span><h3>大工が、自分の手で刻む</h3><p>柱や梁は、工場で切るのではなく、自社の作業場で一本ずつ加工しています。</p></div></div>
+    <div class="val rv"><div class="im"><img src="images/2eb2-8.webp" alt="木材に墨付けをする手元" loading="lazy"></div><div><span class="no">01</span><h3>大工が、自分の手で刻む</h3><p>柱や梁は、工場で切るのではなく、自社の作業場で一本ずつ加工しています。</p></div></div>
     <div class="val rv d1"><div class="im"><img src="images/value-2.jpg" data-u="1749646594612-cd0a2fd0b584" data-w="800" alt="風が抜ける縁側" loading="lazy"></div><div><span class="no">02</span><h3>沖縄の気候に合わせる</h3><p>窓の位置と軒の深さで、風を通して日差しをさえぎる。エアコンに頼りすぎない家にします。</p></div></div>
     <div class="val rv d2"><div class="im"><img src="images/value-3.jpg" data-u="1632790929202-a79cd10d9076" data-w="800" alt="木の家具がある部屋" loading="lazy"></div><div><span class="no">03</span><h3>建てたあとも、近くにいる</h3><p>事務所から車で30分以内の地域だけで建てています。困ったときに、すぐ行ける距離です。</p></div></div>
    </div>
@@ -309,32 +329,20 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- 施工事例: 横に流れる -->
- <section class="works" id="works" data-bg="#24261f">
-  <div class="pin">
-   <div class="head"><div class="ttl" style="margin:0"><span class="en">Works</span><h2>施工事例</h2></div><span class="cnt" id="wc">01 / 06</span></div>
-   <div class="rail" id="rail">
-    <article class="work"><div class="im"><img src="images/works-1.jpg" data-u="1747892736982-ee5fb3f6481f" data-w="900" alt="" loading="lazy"></div><p class="lb">Nanjo / 2025</p><h3>深い軒の平屋</h3><p>夫婦ふたり・延床 28坪</p></article>
-    <article class="work"><div class="im"><img src="images/works-2.jpg" data-u="1712232907812-4bd219a99a49" data-w="900" alt="" loading="lazy"></div><p class="lb">Yonabaru / 2025</p><h3>引き戸でつながる和室</h3><p>4人家族・延床 34坪</p></article>
-    <article class="work"><div class="im"><img src="images/works-3.jpg" data-u="1560440021-33f9b867899d" data-w="900" alt="" loading="lazy"></div><p class="lb">Haebaru / 2024</p><h3>台所が真ん中の家</h3><p>5人家族・延床 38坪</p></article>
-    <article class="work"><div class="im"><img src="images/works-4.jpg" data-u="1656733911006-fcad49fa0d52" data-w="900" alt="" loading="lazy"></div><p class="lb">Nanjo / 2024</p><h3>木の階段がある2階建て</h3><p>3人家族・延床 32坪</p></article>
-    <article class="work"><div class="im"><img src="images/works-5.jpg" data-u="1577790668485-b3e70d84b462" data-w="900" alt="" loading="lazy"></div><p class="lb">Chinen / 2023</p><h3>海が見える小さな家</h3><p>ひとり暮らし・延床 22坪</p></article>
-    <article class="work"><div class="im"><img src="images/works-6.jpg" data-u="1631048835473-73c7aaf86096" data-w="900" alt="" loading="lazy"></div><p class="lb">Tamagusuku / 2023</p><h3>造作キッチンの家</h3><p>4人家族・延床 35坪</p></article>
-   </div>
-  </div>
- </section>
+ 
 
  <!-- リフォーム: ビフォーアフター -->
  <section class="sec" id="reform" data-bg="#f6f3ec">
   <div class="wrap reform">
    <div class="rv">
     <div class="ba" id="ba">
-     <img src="images/before.jpg" data-u="1704742950992-9815a104820c" data-w="1400" alt="リフォーム前" loading="lazy">
-     <img class="after" src="images/after.jpg" data-u="1693664681816-f7f8422758f0" data-w="1400" alt="リフォーム後" loading="lazy">
+     <img src="images/2eb2-6.webp" alt="リフォーム前" loading="lazy">
+     <img class="after" src="images/2eb2-7.webp" alt="リフォーム後" loading="lazy">
      <span class="t b">BEFORE</span><span class="t a">AFTER</span><span class="knob"></span>
     </div>
    </div>
    <div>
-    <div class="ttl rv" style="margin-bottom:0"><span class="en">Renovation</span><h2>リフォーム・修繕</h2><p>築40年の家を、骨組みを残して住みやすく。網戸の張り替えのような小さな工事も受けています。写真のつまみを左右に動かすと、工事の前と後を比べられます。</p></div>
+    <div class="ttl rv" style="margin-bottom:0"><span class="en">Renovation</span><h2>リフォーム・修繕</h2><p>写真は和室を板張りの部屋に変える架空の改修例です（AI生成）。網戸の張り替えのような小さな工事も受けています。写真のつまみを左右に動かすと、工事の前と後を比べられます。</p></div>
     <ul class="rv d1">
      <li><span>キッチン入れ替え</span><b>¥800,000〜</b></li>
      <li><span>浴室・洗面</span><b>¥900,000〜</b></li>
@@ -349,7 +357,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  <!-- 職人 -->
  <section class="sec" id="crew" data-bg="#fffdf8">
   <div class="wrap crew">
-   <div class="ph rv"><img src="images/crew-1.jpg" data-u="1779031242528-da09f3af18c7" data-w="800" alt="木材を削る大工" loading="lazy"><img src="images/crew-2.jpg" data-u="1708409858829-7b5a062e2e6b" data-w="600" alt="大工道具" loading="lazy"></div>
+   <div class="ph rv"><img src="images/2eb2-8.webp" alt="木材に墨を付ける大工" loading="lazy"><img src="images/crew-2.jpg" data-u="1708409858829-7b5a062e2e6b" data-w="600" alt="大工道具" loading="lazy"></div>
    <div>
     <div class="ttl rv" style="margin-bottom:0"><span class="en">Craftsmen</span><h2>社員大工が、<br>最初から最後まで。</h2></div>
     <p class="rv d1">現場を担当するのは、うちの社員の大工です。下請けに任せないので、打ち合わせで話したことがそのまま現場に伝わります。若い大工も3人、いっしょに育てています。</p>
@@ -387,6 +395,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-koumuten">← 制作実績一覧に戻る</a></div>
 <footer>
  <a class="logo" href="#top"><span><b>なんじょう工務店</b><small>Nanjo Komuten</small></span></a>
  <nav><a href="#values">考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#company">会社案内</a></nav>
@@ -451,13 +460,15 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
  /* 4. ビフォーアフター: つまみを左右に動かす */
  const ba=document.getElementById('ba');
- const setX=cx=>{const r=ba.getBoundingClientRect();ba.style.setProperty('--x',Math.min(100,Math.max(0,(cx-r.left)/r.width*100))+'%')};
- let drag=false;
- ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);setX(e.clientX)});
+ const setX=cx=>{const r=ba.getBoundingClientRect();ba.setAttribute("aria-valuenow",Math.round(Math.min(100,Math.max(0,(cx-r.left)/r.width*100))));ba.style.setProperty('--x',Math.min(100,Math.max(0,(cx-r.left)/r.width*100))+'%')};
+ let drag=false,manual=false;
+ ba.tabIndex=0;ba.setAttribute('role','slider');ba.setAttribute('aria-label','改修の比較位置');ba.setAttribute('aria-valuenow','50');
+ ba.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();manual=true;let v=parseFloat(getComputedStyle(ba).getPropertyValue('--x'))||0;v=e.key==='Home'?0:e.key==='End'?100:Math.max(0,Math.min(100,v+(e.key==='ArrowLeft'?-10:10)));ba.style.setProperty('--x',v+'%');ba.setAttribute('aria-valuenow',v)});
+ ba.addEventListener('pointerdown',e=>{manual=true;drag=true;ba.setPointerCapture(e.pointerId);setX(e.clientX)});
  ba.addEventListener('pointermove',e=>{if(drag)setX(e.clientX)});
  ba.addEventListener('pointerup',()=>drag=false);
  /* 画面に入ったら一度だけ、つまみが動いて見本を見せる */
- const bo1=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!reduce){bo1.disconnect();let t=0;const a=setInterval(()=>{t+=.04;if(drag||t>Math.PI*2){clearInterval(a);return}ba.style.setProperty('--x',(50+Math.sin(t)*25)+'%')},30)}}),{threshold:.6});
+ const bo1=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!reduce){bo1.disconnect();let t=0;const a=setInterval(()=>{t+=.04;if(manual||drag||t>Math.PI*2){clearInterval(a);return}ba.style.setProperty('--x',(50+Math.sin(t)*25)+'%')},30)}}),{threshold:.6});
  bo1.observe(ba);
 
  /* 5. 背景色・ふわっと表示 */

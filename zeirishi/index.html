@@ -330,7 +330,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#eef4f5;color:#163849;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の税理士事務所のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -367,9 +374,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    </div>
   </div>
  </section>
-<div class="pf-path"><a href="#month"><img src="images/hero.jpg" alt="" loading="lazy" decoding="async">顧問先の1か月 →</a>
+<div class="pf-path"><a href="#month"><img src="images/hero.jpg" alt="" loading="lazy" decoding="async">毎月の資料と面談の流れ →</a>
 <a href="#fee"><img src="images/case-3.jpg" alt="" loading="lazy" decoding="async">費用の目安 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-zeirishi">← 制作実績一覧に戻る</a></div>
+</div>
 
 
  <div class="wrap rv">
@@ -393,7 +400,19 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
  </section>
 
- <section class="sec pol-s" id="policy">
+ <section class="sec" id="fee" data-bg="#f7f4ef">
+  <div class="wrap">
+   <div class="ttl rv"><span class="lb">Fee</span><h2>料金のめやす</h2><p>年商と、記帳をどこまでお任せいただくかで決まります。お見積りは無料相談のあとに書面でお出しし、追加の費用は事前にご相談します。</p></div>
+   <div class="fee">
+    <div class="plan rv"><small>個人事業主の方</small><h3>個人プラン</h3><div class="pr">15,000<span>円〜 / 月</span></div><div class="ad">確定申告料 月額の2か月分</div><ul><li>3か月に一度の面談</li><li>会計ソフトの入力チェック</li><li>確定申告・消費税申告</li><li>チャットでのご相談</li></ul></div>
+    <div class="plan rec rv d1"><span class="badge">ご依頼の多いプラン</span><small>法人・年商1億円まで</small><h3>法人スタンダード</h3><div class="pr">30,000<span>円〜 / 月</span></div><div class="ad">決算料 月額の4か月分</div><ul><li>毎月の面談(オンライン可)</li><li>月次試算表を15日までに</li><li>決算・法人税申告</li><li>年末調整・償却資産申告</li><li>融資の資料づくり</li></ul></div>
+    <div class="plan rv d2"><small>法人・年商1〜3億円</small><h3>経営サポート</h3><div class="pr">50,000<span>円〜 / 月</span></div><div class="ad">決算料 月額の4か月分</div><ul><li>スタンダードの内容すべて</li><li>部門別・店舗別の月次決算</li><li>資金繰り表の作成</li><li>金融機関との面談への同席</li></ul></div>
+   </div>
+   <div class="opt rv"><div><span>確定申告のみ(単発)</span><b>50,000円〜</b></div><div><span>会社設立の手続き</span><b>顧問契約で0円</b></div><div><span>記帳の代行 月100仕訳</span><b>10,000円〜</b></div></div>
+   <p class="fee-n">表示は税込です。サンプルのため実在の料金ではありません。</p>
+  </div>
+ </section>
+<section class="sec pol-s" id="policy">
   <div class="wrap">
    <div class="pol">
     <div class="ttl rv" style="grid-column:1/-1;margin-bottom:0"><span class="lb">Policy</span><h2>私たちが守っている、三つのこと</h2></div>
@@ -433,18 +452,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
  </section>
 
- <section class="sec" id="fee" data-bg="#f7f4ef">
-  <div class="wrap">
-   <div class="ttl rv"><span class="lb">Fee</span><h2>料金のめやす</h2><p>年商と、記帳をどこまでお任せいただくかで決まります。お見積りは無料相談のあとに書面でお出しし、追加の費用は事前にご相談します。</p></div>
-   <div class="fee">
-    <div class="plan rv"><small>個人事業主の方</small><h3>個人プラン</h3><div class="pr">15,000<span>円〜 / 月</span></div><div class="ad">確定申告料 月額の2か月分</div><ul><li>3か月に一度の面談</li><li>会計ソフトの入力チェック</li><li>確定申告・消費税申告</li><li>チャットでのご相談</li></ul></div>
-    <div class="plan rec rv d1"><span class="badge">ご依頼の多いプラン</span><small>法人・年商1億円まで</small><h3>法人スタンダード</h3><div class="pr">30,000<span>円〜 / 月</span></div><div class="ad">決算料 月額の4か月分</div><ul><li>毎月の面談(オンライン可)</li><li>月次試算表を15日までに</li><li>決算・法人税申告</li><li>年末調整・償却資産申告</li><li>融資の資料づくり</li></ul></div>
-    <div class="plan rv d2"><small>法人・年商1〜3億円</small><h3>経営サポート</h3><div class="pr">50,000<span>円〜 / 月</span></div><div class="ad">決算料 月額の4か月分</div><ul><li>スタンダードの内容すべて</li><li>部門別・店舗別の月次決算</li><li>資金繰り表の作成</li><li>金融機関との面談への同席</li></ul></div>
-   </div>
-   <div class="opt rv"><div><span>確定申告のみ(単発)</span><b>50,000円〜</b></div><div><span>会社設立の手続き</span><b>顧問契約で0円</b></div><div><span>記帳の代行 月100仕訳</span><b>10,000円〜</b></div></div>
-   <p class="fee-n">表示は税込です。サンプルのため実在の料金ではありません。</p>
-  </div>
- </section>
+ 
 
  <section class="sec" id="case" data-bg="#ece5d9">
   <div class="wrap">
@@ -554,6 +562,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-zeirishi">← 制作実績一覧に戻る</a></div>
 <footer>
  <div class="wrap">
   <div class="ft">

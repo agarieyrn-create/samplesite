@@ -316,7 +316,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#eef4f5;color:#163849;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空のクリニックのサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -352,9 +359,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
   <div class="hcap"><span class="num"><b id="hn">01</b> / 03</span><span class="t" id="cap">光が入る待合室</span><div class="dots" id="dots"></div></div>
  </section>
-<div class="pf-path"><a href="#fever"><img src="images/isolation.jpg" alt="" loading="lazy" decoding="async">発熱時の来院案内 →</a>
+<div class="pf-path"><a href="#fever"><img src="images/isolation.jpg" alt="" loading="lazy" decoding="async">熱がある方の待機場所 →</a>
 <a href="#first"><img src="images/dept-internal.jpg" alt="" loading="lazy" decoding="async">初めての受診 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-clinic">← 制作実績一覧に戻る</a></div>
+</div>
 
 
  <div class="wrap">
@@ -396,7 +403,27 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- スクロールで写真・時刻が切り替わる -->
- <section class="story" id="flow" aria-label="受診の流れ">
+ <section class="sec" id="first" data-bg="#f4f9fb">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">First visit</span><h2>はじめて受診される方へ</h2><p>予約なしでも受診できます。WEBで順番をとった方から先にお呼びするので、来院前の受付がおすすめです。</p></div>
+   <div class="fv">
+    <div class="rv">
+     <div class="bring">
+      <h3>お持ちいただくもの</h3>
+      <ul><li>マイナ保険証または保険証</li><li>こども医療費受給者証</li><li>母子手帳(お子さん)</li><li>おくすり手帳</li><li>紹介状(あれば)</li><li>検査結果(あれば)</li></ul>
+     </div>
+     <figure class="kids" data-slot><img src="images/kids.jpg" data-opt data-w="1200" alt="キッズスペース"><figcaption>靴をぬいで遊べるキッズスペース</figcaption></figure>
+    </div>
+    <div class="fvq rv d1">
+     <div><b>ご家族で一緒に受診できます</b><p>受付で「家族で受診」とお伝えいただくと、続けて診察します。WEB受付でも人数を選べます。</p></div>
+     <div><b>ベビーカーのまま入れます</b><p>入口に段差はありません。授乳室とおむつ交換台があります。</p></div>
+     <div><b>お支払いはキャッシュレスも</b><p>クレジットカード、交通系ICカード、QRコード決済が使えます。</p></div>
+     <a class="btn btn-a" href="#first" style="align-self:flex-start">WEBで順番をとる</a>
+    </div>
+   </div>
+  </div>
+ </section>
+<section class="story" id="flow" aria-label="受診の流れ">
   <div class="stage">
    <div class="bg on"><img src="images/reception.jpg" data-w="1920" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/first-visit.jpg" data-w="1920" alt="" loading="lazy"></div>
@@ -427,26 +454,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- はじめての方へ -->
- <section class="sec" id="first" data-bg="#f4f9fb">
-  <div class="wrap">
-   <div class="ttl rv"><span class="en">First visit</span><h2>はじめて受診される方へ</h2><p>予約なしでも受診できます。WEBで順番をとった方から先にお呼びするので、来院前の受付がおすすめです。</p></div>
-   <div class="fv">
-    <div class="rv">
-     <div class="bring">
-      <h3>お持ちいただくもの</h3>
-      <ul><li>マイナ保険証または保険証</li><li>こども医療費受給者証</li><li>母子手帳(お子さん)</li><li>おくすり手帳</li><li>紹介状(あれば)</li><li>検査結果(あれば)</li></ul>
-     </div>
-     <figure class="kids" data-slot><img src="images/kids.jpg" data-opt data-w="1200" alt="キッズスペース"><figcaption>靴をぬいで遊べるキッズスペース</figcaption></figure>
-    </div>
-    <div class="fvq rv d1">
-     <div><b>ご家族で一緒に受診できます</b><p>受付で「家族で受診」とお伝えいただくと、続けて診察します。WEB受付でも人数を選べます。</p></div>
-     <div><b>ベビーカーのまま入れます</b><p>入口に段差はありません。授乳室とおむつ交換台があります。</p></div>
-     <div><b>お支払いはキャッシュレスも</b><p>クレジットカード、交通系ICカード、QRコード決済が使えます。</p></div>
-     <a class="btn btn-a" href="#first" style="align-self:flex-start">WEBで順番をとる</a>
-    </div>
-   </div>
-  </div>
- </section>
+ 
 
  <!-- 診療案内 -->
  <section class="sec" id="dept" data-bg="#fbfaf7">
@@ -539,6 +547,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-clinic">← 制作実績一覧に戻る</a></div>
 <footer>
  <div class="wrap">
   <div class="ft">

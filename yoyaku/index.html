@@ -231,7 +231,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>.pick-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 26px;font-size:14px}.pick-list b{margin-right:12px}.pick-list button{font:inherit;color:#73431e;background:transparent;border:1px solid #73431e;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:0}.pick-list button[aria-pressed=true]{color:white;background:#73431e}.courses>article[hidden]{display:none!important}@media(max-width:600px){.pick-list b{width:100%}.pick-list button{padding:6px 12px}}</style><style>
+.pf-path{background:#35271e;color:#fff6e7;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);letter-spacing:.05em}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の和食店と予約システムのサンプルです（写真の一部はAI生成によるイメージです）</div>
 <header id="hd">
@@ -251,7 +258,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  <section class="hero" id="hero">
   <div class="sl on"><img src="images/exterior.jpg" data-u="1771877538970-a8273438df6b" data-w="1920" alt="夜の店先とのれん"></div>
   <div class="sl"><img src="images/chef-counter.jpg" data-u="1522701025355-3b334358d451" data-w="1920" alt="カウンターの向こうの板場" loading="lazy"></div>
-  <div class="sl"><img src="images/noren.jpg" data-u="1780110157539-bc0b9c12f17b" data-w="1920" alt="店の入口ののれん" loading="lazy"></div>
+  <div class="sl"><img src="images/afcc-0.webp" alt="店の入口ののれん" loading="lazy"></div>
   <div class="copy">
    <span class="en">Seasonal Japanese cuisine — Naha</span>
    <h1>季節を、<br>ひと皿ずつ。</h1>
@@ -261,12 +268,22 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="tonight" id="tonight" aria-live="polite"></div>
   <div class="bar"><span id="no">01</span><span class="ln"><i id="pg"></i></span><span>03</span></div>
  </section>
-<div class="pf-path"><a href="#vacancy"><img src="images/counter.jpg" alt="" loading="lazy" decoding="async">空席カレンダー →</a>
-<a href="#course"><img src="images/course-koyomi.jpg" alt="" loading="lazy" decoding="async">料理を選ぶ →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-yoyaku">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#vacancy"><img src="images/afcc-2.webp" alt="" loading="lazy" decoding="async">空席カレンダー →</a>
+<a href="#course"><img src="images/afcc-5.webp" alt="" loading="lazy" decoding="async">料理を選ぶ →</a>
+</div>
 
 
- <section class="sec" id="intro" data-bg="#f6f2ea">
+ <section class="sec" id="vacancy" data-bg="#efe8dc">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Availability</span><h2>空席カレンダー</h2><p>この先2週間の空き具合です。日付を押すと、その日の予約画面に進みます。</p></div>
+   <div class="vac rv" id="vac">
+    <div class="top"><b id="vacTtl"></b><div class="pp" id="pp" role="group" aria-label="人数"></div></div>
+    <div class="strip" id="strip"></div>
+    <div class="note"><span>○ 空席あり / △ 残りわずか / × 満席 / 休 定休日</span><a href="reserve.html">月ごとのカレンダーで見る →</a></div>
+   </div>
+  </div>
+ </section>
+<section class="sec" id="intro" data-bg="#f6f2ea">
   <div class="wrap intro">
    <h2 class="vt rv">台所から、<br>いちばん近い席。</h2>
    <div class="tx">
@@ -285,10 +302,10 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
  <section class="story" id="flow" data-bg="#24201c" aria-label="一夜の流れ">
   <div class="stage">
-   <div class="bg on"><img src="images/sake.jpg" data-u="1781000640723-8143b066f2cc" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/chef.jpg" data-u="1583394293211-45718f7eb6b0" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg on"><img src="images/afcc-8.webp" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/afcc-1.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/tempura.jpg" data-u="1570078362689-c57c33cca104" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/shime.jpg" data-u="1547559101-69ffc8762cb2" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/afcc-7.webp" alt="" loading="lazy"></div>
    <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
    <div class="tm"><b id="tmb">18:00</b><span id="tml">乾杯・先付</span></div>
   </div>
@@ -300,25 +317,16 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
  </section>
 
- <section class="sec" id="vacancy" data-bg="#efe8dc">
-  <div class="wrap">
-   <div class="ttl c rv"><span class="en">Availability</span><h2>空席カレンダー</h2><p>この先2週間の空き具合です。日付を押すと、その日の予約画面に進みます。</p></div>
-   <div class="vac rv" id="vac">
-    <div class="top"><b id="vacTtl"></b><div class="pp" id="pp" role="group" aria-label="人数"></div></div>
-    <div class="strip" id="strip"></div>
-    <div class="note"><span>○ 空席あり / △ 残りわずか / × 満席 / 休 定休日</span><a href="reserve.html">月ごとのカレンダーで見る →</a></div>
-   </div>
-  </div>
- </section>
+ 
 
  <section class="sec" id="course" data-bg="#f6f2ea">
   <div class="wrap">
    <div class="ttl c rv"><span class="en">Course</span><h2>お料理</h2><p>価格はすべて税込・お一人様です。お飲み物は別にいただきます。</p></div>
-   <div class="courses">
-    <article class="co rv"><div class="im"><img src="images/course-koyomi.jpg" data-u="1754291815869-6474f5b3c365" data-w="700" alt="季節のお造り" loading="lazy"></div><div><span class="en">Koyomi</span><h3>季節のおまかせ「暦」</h3><p class="pr">9,900円<small>全8品</small></p><p>先付から甘味まで、その月の献立をひと通り。初めての方にいちばんおすすめしています。</p><span class="dl">前日まで・ご滞在2時間半</span></div></article>
-    <article class="co rv d1"><div class="im"><img src="images/course-irodori.jpg" data-u="1740982931610-9309b6e88f30" data-w="700" alt="お造りの盛り合わせ" loading="lazy"></div><div><span class="en">Irodori</span><h3>旬菜コース「彩」</h3><p class="pr">6,600円<small>全6品</small></p><p>品数を少し抑えて、揚物を加えた献立です。お仕事帰りや、軽めに済ませたい日に。</p><span class="dl">前日まで・ご滞在2時間</span></div></article>
-    <article class="co rv d2"><div class="im"><img src="images/dessert.jpg" data-u="1783192485699-618ba677e671" data-w="700" alt="和菓子の甘味" loading="lazy"></div><div><span class="en">Anniversary</span><h3>記念日プラン</h3><p class="pr">12,100円<small>2名様から</small></p><p>「暦」に乾杯酒、お名前入りの甘味、記念写真のプリントをお付けします。</p><span class="dl">2日前まで・個室もご指定可</span></div></article>
-    <article class="co rv d3"><div class="im"><img src="images/lunch.jpg" data-u="1653220329192-ce4d725d352a" data-w="700" alt="焼魚の御膳" loading="lazy"></div><div><span class="en">Lunch</span><h3>昼の御膳</h3><p class="pr">3,300円<small>土日のみ</small></p><p>焼魚に小鉢二品、ご飯とお椀。昼は四回転だけの、ゆっくりした営業です。</p><span class="dl">当日も受付・ご滞在1時間半</span></div></article>
+   <div class="pick-list" role="group" aria-label="お食事の目的"><b>お食事の目的</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="01">夜のコース</button><button type="button" aria-pressed="false" data-items="2">記念日</button><button type="button" aria-pressed="false" data-items="3">土日の昼</button><span aria-live="polite"></span></div><div class="courses">
+    <article class="co rv"><div class="im"><img src="images/afcc-5.webp" alt="季節のお造り" loading="lazy"></div><div><span class="en">Koyomi</span><h3>季節のおまかせ「暦」</h3><p class="pr">9,900円<small>全8品</small></p><p>先付から甘味まで、その月の献立をひと通り。初めての方にいちばんおすすめしています。</p><span class="dl">前日まで・ご滞在2時間半</span></div></article>
+    <article class="co rv d1"><div class="im"><img src="images/tempura.jpg" data-u="1740982931610-9309b6e88f30" data-w="700" alt="旬菜コースの揚物" loading="lazy"></div><div><span class="en">Irodori</span><h3>旬菜コース「彩」</h3><p class="pr">6,600円<small>全6品</small></p><p>品数を少し抑えて、揚物を加えた献立です。お仕事帰りや、軽めに済ませたい日に。</p><span class="dl">前日まで・ご滞在2時間</span></div></article>
+    <article class="co rv d2"><div class="im"><img src="images/afcc-6.webp" alt="和菓子の甘味" loading="lazy"></div><div><span class="en">Anniversary</span><h3>記念日プラン</h3><p class="pr">12,100円<small>2名様から</small></p><p>「暦」に乾杯酒、お名前入りの甘味、記念写真のプリントをお付けします。</p><span class="dl">2日前まで・個室もご指定可</span></div></article>
+    <article class="co rv d3"><div class="im"><img src="images/afcc-7.webp" alt="焼魚の御膳" loading="lazy"></div><div><span class="en">Lunch</span><h3>昼の御膳</h3><p class="pr">3,300円<small>土日のみ</small></p><p>焼魚に小鉢二品、ご飯とお椀。昼は四回転だけの、ゆっくりした営業です。</p><span class="dl">当日も受付・ご滞在1時間半</span></div></article>
    </div>
    <p class="rv" style="text-align:center;font-size:13px;color:var(--sub);margin-top:28px">コースなしの「お席のみ」も、夜は当日までご予約いただけます。</p>
   </div>
@@ -328,9 +336,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="wrap">
    <div class="ttl rv"><span class="en">Seats</span><h2>お席</h2><p>ご予約のときに、空いているお席を選べます。</p></div>
    <div class="seats">
-    <figure class="st a rv" style="margin:0"><img src="images/counter.jpg" data-u="1783192485621-b62485f37c19" data-w="1200" alt="白木のカウンター" loading="lazy"><figcaption class="tx"><span class="en">Counter — 8 seats</span><h3>カウンター席</h3><p>一枚板の白木のカウンター。おひとり様や、お二人での記念日にもよくお使いいただいています。1〜3名様。</p></figcaption></figure>
-    <figure class="st rv d1" style="margin:0"><img src="images/room.jpg" data-u="1759310706794-b8a350561d93" data-w="1000" alt="庭の見える個室" loading="lazy"><figcaption class="tx"><span class="en">Private room — 2 rooms</span><h3>個室「松」「竹」</h3><p>庭の見える掘りごたつの個室。2〜6名様。個室料 2,200円/室。</p></figcaption></figure>
-    <figure class="st rv d2" style="margin:0"><img src="images/table.jpg" data-u="1635321594488-2d38af11ed03" data-w="1000" alt="テーブル席" loading="lazy"><figcaption class="tx"><span class="en">Table — 3 tables</span><h3>テーブル席</h3><p>1卓4名様まで。つなげて8名様までご用意します。</p></figcaption></figure>
+    <figure class="st a rv" style="margin:0"><img src="images/afcc-2.webp" alt="白木のカウンター" loading="lazy"><figcaption class="tx"><span class="en">Counter — 8 seats</span><h3>カウンター席</h3><p>一枚板の白木のカウンター。おひとり様や、お二人での記念日にもよくお使いいただいています。1〜3名様。</p></figcaption></figure>
+    <figure class="st rv d1" style="margin:0"><img src="images/afcc-3.webp" alt="庭の見える個室" loading="lazy"><figcaption class="tx"><span class="en">Private room — 2 rooms</span><h3>個室「松」「竹」</h3><p>庭の見える掘りごたつの個室。2〜6名様。個室料 2,200円/室。</p></figcaption></figure>
+    <figure class="st rv d2" style="margin:0"><img src="images/afcc-4.webp" alt="テーブル席" loading="lazy"><figcaption class="tx"><span class="en">Table — 3 tables</span><h3>テーブル席</h3><p>1卓4名様まで。つなげて8名様までご用意します。</p></figcaption></figure>
    </div>
   </div>
  </section>
@@ -376,6 +384,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   </div>
  </section>
 </main>
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-yoyaku">← 制作実績一覧に戻る</a></div>
 <footer>
  <a class="logo" href="#top"><b>こよみ</b><small>旬彩 こよみ</small></a>
  <nav><a href="#course">お料理</a><a href="#seats">お席</a><a href="reserve.html">Web予約</a><a href="reserve.html?check#check">予約の確認・キャンセル</a><a href="admin.html">店側の台帳(デモ)</a></nav>
@@ -456,5 +465,5 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  addEventListener('storage',e=>{if(e.key&&e.key.indexOf('koyomi')===0){st=K.load();strip();tonight()}});
 })();
 </script>
-</body>
+<script>(()=>{const bar=document.querySelector('.pick-list'),items=bar.nextElementSibling.querySelectorAll(':scope > article');bar.querySelectorAll('button').forEach(button=>button.onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let n=0;items.forEach((item,i)=>{item.hidden=button.dataset.items!=='*'&&!button.dataset.items.includes(String(i));if(!item.hidden){item.classList.add('in');n++}});bar.querySelector('span').textContent=n+'件'})})();</script></body>
 </html>

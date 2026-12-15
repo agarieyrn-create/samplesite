@@ -208,7 +208,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>.pick-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 26px;font-size:14px}.pick-list b{margin-right:12px}.pick-list button{font:inherit;color:#006174;background:transparent;border:1px solid #006174;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:24px}.pick-list button[aria-pressed=true]{color:white;background:#006174}.rooms>article[hidden]{display:none!important}@media(max-width:600px){.pick-list b{width:100%}.pick-list button{padding:6px 12px}}</style><style>
+.pf-path{background:#f2f6f2;color:#154e49;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-family:serif}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空のゲストハウスのサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -235,7 +242,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="copy">
    <span class="en">Small guesthouse in Motobu, Okinawa</span>
    <h1><span>なにもしない</span><span style="animation-delay:.5s">をしに、</span><br><span style="animation-delay:.9s">海辺の宿へ。</span></h1>
-   <p>本部町の海まで歩いて5分。一日3組だけの、小さな宿です。</p>
+   <p>本部町の海まで歩いて5分。一日3組だけの、朝食付きの宿です。</p>
   </div>
   <p class="where" id="where">Bise beach / 5 min walk</p>
   <div class="waves" aria-hidden="true">
@@ -243,14 +250,24 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <svg class="w2" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 62c120-22 240-22 360 0s240 22 360 0 240-22 360 0 240 22 360 0v28H0z" fill="#f2f7f6"/></svg>
   </div>
  </section>
-<div class="pf-path"><a href="#rooms"><img src="images/room-a1.jpg" alt="" loading="lazy" decoding="async">お部屋と料金 →</a>
-<a href="#food">宿の朝ごはん →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-guesthouse">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#rooms"><img src="images/b11f-0.webp" alt="" loading="lazy" decoding="async">3つの客室と1泊の料金 →</a>
+<a href="#food"><img src="images/b11f-6.webp" alt="" loading="lazy">島の朝ごはん →</a>
+</div>
 
 
- <section class="sec" id="about" data-bg="#f2f7f6">
+ <section class="sec" id="rooms" data-bg="#f2f7f6">
+  <div class="wrap">
+   <div class="ttl c rv"><span class="en">Rooms</span><h2>お部屋と料金</h2><p>1泊朝食付き・1室あたりの料金(税込)です。写真は自動で切り替わります。</p></div>
+   <div class="pick-list" role="group" aria-label="宿泊人数の目安"><b>宿泊人数の目安</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="012">2名まで</button><button type="button" aria-pressed="false" data-items="02">3〜4名</button><button type="button" aria-pressed="false" data-items="2">5〜6名</button><span aria-live="polite"></span></div><div class="rooms">
+    <article class="room rv"><div class="im"><img class="on" src="images/b11f-0.webp" alt="畳の和室" loading="lazy"><img src="images/b11f-1.webp" alt="引き戸のある和室" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>縁側のある和室</h3><p>庭の緑を眺めながら、畳でくつろげるお部屋。布団を敷いて最大4名まで。</p><div class="spec"><span>8畳+縁側</span><span>〜4名</span><span>バス・トイレ共用</span></div><div class="pr">¥16,500〜<small>/2名1室</small></div></div></article>
+    <article class="room rv d1"><div class="im"><img class="on" src="images/b11f-2.webp" alt="窓辺の机" loading="lazy"><img src="images/b11f-3.webp" alt="ベッドが2台並ぶ洋室" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>庭に面したツイン</h3><p>ベッド2台の洋室。窓の外は、ハイビスカスとバナナの木がある庭です。</p><div class="spec"><span>ベッド2台</span><span>〜2名</span><span>シャワー付き</span></div><div class="pr">¥14,300〜<small>/2名1室</small></div></div></article>
+    <article class="room rv d2"><div class="im"><img class="on" src="images/b11f-4.webp" alt="ソファのある離れ" loading="lazy"><img src="images/b11f-5.webp" alt="ダイニング" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>一棟貸しの離れ</h3><p>キッチン付きで、家族や友だち同士の連泊にぴったり。小さな子ども連れも歓迎です。</p><div class="spec"><span>2部屋+居間</span><span>〜6名</span><span>キッチン付き</span></div><div class="pr">¥28,600〜<small>/4名1棟</small></div></div></article>
+   </div>
+  </div>
+ </section>
+<section class="sec" id="about" data-bg="#f2f7f6">
   <div class="wrap about">
-   <div class="ph rv"><img src="images/about-1.jpg" data-u="1753552502151-93914d36ecf2" data-w="700" alt="宿の和室" loading="lazy"><img src="images/about-2.jpg" data-u="1610970182773-ea35a6ed6586" data-w="700" alt="海の近くのテーブル" loading="lazy"></div>
+   <div class="ph rv"><img src="images/about-1.jpg" data-u="1753552502151-93914d36ecf2" data-w="700" alt="宿の和室" loading="lazy"><img src="images/b11f-8.webp" alt="海の近くのテーブル" loading="lazy"></div>
    <div>
     <div class="ttl rv" style="margin-bottom:0"><span class="en">About</span><h2>「ゆくい」は、<br>沖縄の言葉で「ひと休み」。</h2></div>
     <p class="rv d1">祖母が住んでいた古い家を、夫婦で手直しして宿にしました。観光の予定をぎっしり入れるより、縁側で海風に当たって昼寝をする。そんな過ごし方をしてほしい宿です。</p>
@@ -272,12 +289,12 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
     <div class="bg"><img src="images/day-2.jpg" data-u="1633311765840-d2a5476f55a2" data-w="900" alt="" loading="lazy"></div>
     <div class="bg"><img src="images/day-3.jpg" data-u="1761141954529-54828386c768" data-w="900" alt="" loading="lazy"></div>
     <div class="bg"><img src="images/day-4.jpg" data-u="1722534644214-430b053a7921" data-w="900" alt="" loading="lazy"></div>
-    <div class="bg"><img src="images/day-5.jpg" data-u="1680137242594-851460c9170a" data-w="900" alt="" loading="lazy"></div>
+    <div class="bg"><img src="images/b11f-6.webp" alt="" loading="lazy"></div>
    </div>
   </div>
   <div class="ds">
    <div class="step on" data-t="15:00" data-sky="linear-gradient(180deg,#7cc8dc,#cdebf0)" data-sea="#2a9aa6" data-orb="#fff4c4" data-glow="0 0 60px 20px rgba(255,240,180,.8)" data-x="38%" data-y="16%" data-c="#1f3440"><div class="box"><span class="en">Check in</span><h3>冷たいさんぴん茶で、<br>おかえりなさい。</h3><p>チェックインは15時から。荷物を置いたら、サンダルを借りて海までどうぞ。</p></div></div>
-   <div class="step" data-t="16:30" data-sky="linear-gradient(180deg,#8fd3e6,#e6f5f0)" data-sea="#2fb0b5" data-orb="#fff8d8" data-glow="0 0 60px 20px rgba(255,240,180,.7)" data-x="45%" data-y="24%" data-c="#1f3440"><div class="box"><span class="en">Beach</span><h3>夕方の海は、<br>人が少なくて静か。</h3><p>波がおだやかな浜なので、小さなお子さんも安心です。シュノーケルセットも無料で貸し出しています。</p></div></div>
+   <div class="step" data-t="16:30" data-sky="linear-gradient(180deg,#8fd3e6,#e6f5f0)" data-sea="#2fb0b5" data-orb="#fff8d8" data-glow="0 0 60px 20px rgba(255,240,180,.7)" data-x="45%" data-y="24%" data-c="#1f3440"><div class="box"><span class="en">Beach</span><h3>夕方の海は、<br>人が少なくて静か。</h3><p>波や潮の様子を確かめながら、浜辺の散歩を楽しめます。シュノーケルセットも無料で貸し出しています。</p></div></div>
    <div class="step" data-t="18:40" data-sky="linear-gradient(180deg,#f4a46b,#f7d29a 60%,#f9e4c2)" data-sea="#c9765e" data-orb="#ffb36b" data-glow="0 0 80px 30px rgba(255,140,80,.7)" data-x="47%" data-y="69%" data-c="#3a2418"><div class="box"><span class="en">Sunset</span><h3>夕日は、<br>宿の前の桟橋から。</h3><p>晴れた日は、海に沈む夕日が見られます。日の入りの時間は、フロントの黒板に毎日書いておきます。</p></div></div>
    <div class="step" data-t="21:00" data-sky="linear-gradient(180deg,#0d1b2e,#1b3150)" data-sea="#0c1a28" data-orb="#f4f1e2" data-glow="0 0 40px 10px rgba(240,240,220,.35)" data-x="40%" data-y="14%" data-c="#e6eef2" data-star="1"><div class="box"><span class="en">Night</span><h3>電気を消すと、<br>星が近くなります。</h3><p>まわりに明かりが少ないので、天の川が見える日もあります。庭のハンモックから、のんびり眺めてください。</p></div></div>
    <div class="step" data-t="7:30" data-sky="linear-gradient(180deg,#bfe3ea,#f6efe0)" data-sea="#5fb7b8" data-orb="#fffbe8" data-glow="0 0 60px 20px rgba(255,250,220,.8)" data-x="48%" data-y="64%" data-c="#1f3440"><div class="box"><span class="en">Breakfast</span><h3>朝ごはんは、<br>島の野菜をたっぷり。</h3><p>ゆし豆腐、島野菜のおひたし、フーチバー(よもぎ)のじゅーしー。縁側で、ゆっくりどうぞ。</p></div></div>
@@ -285,21 +302,12 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- お部屋 -->
- <section class="sec" id="rooms" data-bg="#f2f7f6">
-  <div class="wrap">
-   <div class="ttl c rv"><span class="en">Rooms</span><h2>お部屋と料金</h2><p>1泊朝食付き・1室あたりの料金(税込)です。写真は自動で切り替わります。</p></div>
-   <div class="rooms">
-    <article class="room rv"><div class="im"><img class="on" src="images/room-a1.jpg" data-u="1496113329550-ce8886d06d54" data-w="800" alt="畳の和室" loading="lazy"><img src="images/room-a2.jpg" data-u="1712232907812-4bd219a99a49" data-w="800" alt="引き戸のある和室" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>海の見える和室</h3><p>縁側から海が見える、いちばん人気のお部屋。布団を敷いて最大4名まで。</p><div class="spec"><span>8畳+縁側</span><span>〜4名</span><span>バス・トイレ共用</span></div><div class="pr">¥16,500〜<small>/2名1室</small></div></div></article>
-    <article class="room rv d1"><div class="im"><img class="on" src="images/room-b1.jpg" data-u="1610375233775-6e0166927193" data-w="800" alt="窓辺の机" loading="lazy"><img src="images/room-b2.jpg" data-u="1698879837900-9dd9c4c2db80" data-w="800" alt="テーブルのある部屋" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>庭に面したツイン</h3><p>ベッド2台の洋室。窓の外は、ハイビスカスとバナナの木がある庭です。</p><div class="spec"><span>ベッド2台</span><span>〜2名</span><span>シャワー付き</span></div><div class="pr">¥14,300〜<small>/2名1室</small></div></div></article>
-    <article class="room rv d2"><div class="im"><img class="on" src="images/room-c1.jpg" data-u="1730787056513-66090abd076d" data-w="800" alt="ソファのある離れ" loading="lazy"><img src="images/room-c2.jpg" data-u="1771100888030-02662cf85bdc" data-w="800" alt="ダイニング" loading="lazy"><span class="dots"><i class="on"></i><i></i></span></div><div class="tx"><h3>一棟貸しの離れ</h3><p>キッチン付きで、家族や友だち同士の連泊にぴったり。小さな子ども連れも歓迎です。</p><div class="spec"><span>2部屋+居間</span><span>〜6名</span><span>キッチン付き</span></div><div class="pr">¥28,600〜<small>/4名1棟</small></div></div></article>
-   </div>
-  </div>
- </section>
+ 
 
  <!-- 朝ごはん -->
  <section class="sec" id="food" data-bg="#f3e9d6">
   <div class="wrap food">
-   <div class="ph rv"><img src="images/food-1.jpg" data-u="1680137242594-851460c9170a" data-w="1000" alt="木のテーブルに並んだ朝ごはん" loading="lazy"><img class="s" src="images/food-2.jpg" data-u="1680137248903-7af5d51a3350" data-w="500" alt="汁もの" loading="lazy"></div>
+   <div class="ph rv"><img src="images/b11f-6.webp" alt="木のテーブルに並んだ朝ごはん" loading="lazy"><img class="s" src="images/b11f-7.webp" alt="汁もの" loading="lazy"></div>
    <div>
     <div class="ttl rv" style="margin-bottom:0"><span class="en">Breakfast</span><h2>おかみの、<br>島の朝ごはん。</h2></div>
     <p class="rv d1">となりの畑の野菜と、近くの豆腐屋さんのゆし豆腐。品数は多くありませんが、毎朝ていねいに作っています。</p>
@@ -347,6 +355,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-guesthouse">← 制作実績一覧に戻る</a></div>
 <footer>
  <a class="logo" href="#top"><span><b>海辺の宿 ゆくい</b><small>Guesthouse Yukui</small></span></a>
  <nav><a href="#about">宿について</a><a href="#day">島での一日</a><a href="#rooms">お部屋</a><a href="#food">朝ごはん</a><a href="#access">アクセス</a></nav>
@@ -415,5 +424,5 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
 <script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
 document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
-</body>
+<script>(()=>{const bar=document.querySelector('.pick-list'),items=bar.nextElementSibling.querySelectorAll(':scope > article');bar.querySelectorAll('button').forEach(button=>button.onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let n=0;items.forEach((item,i)=>{item.hidden=button.dataset.items!=='*'&&!button.dataset.items.includes(String(i));if(!item.hidden){item.classList.add('in');n++}});bar.querySelector('span').textContent=n+'件'})})();</script></body>
 </html>

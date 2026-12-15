@@ -221,7 +221,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#fff3cf;color:#781e0d;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の大衆食堂のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -263,9 +270,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    </div>
   </div>
  </section>
-<div class="pf-path"><a href="#today">今日の日替わり →</a>
-<a href="#takeout"><img src="images/hero-2.jpg" alt="" loading="lazy" decoding="async">持ち帰りの注文 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-shokudo">← 制作実績一覧に戻る</a></div>
+<div class="pf-path"><a href="#today">日替わりと曜日別の献立 →</a>
+<a href="#takeout"><img src="images/hero-2.jpg" alt="" loading="lazy" decoding="async">持ち帰りの相談 →</a>
+</div>
 
 
  <div class="ticker" aria-hidden="true"><div class="t" id="tk"><span>ご飯大盛り無料</span><span>沖縄そば 650円</span><span>持ち帰りOK</span><span>朝10時半から</span><span>駐車場8台</span><span>おひとりさま大歓迎</span></div></div>
@@ -293,12 +300,12 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="ttl rv"><span class="en">MENU</span><h2>メニュー</h2><p>価格はすべて税込です。</p></div>
    <div class="tabs rv" id="tabs"><button class="on" data-f="all">ぜんぶ</button><button data-f="soba">そば</button><button data-f="teishoku">定食</button><button data-f="side">おつまみ・小鉢</button></div>
    <div class="items" id="items">
-    <article class="item" data-c="soba"><div class="im"><img src="images/menu-1.jpg" data-u="1785912082782-ae86e518a830" data-w="700" alt="沖縄そば" loading="lazy"><span class="tag">一番人気</span></div><div class="tx"><div><h3>沖縄そば</h3><p>三枚肉とかまぼこ。かつおと豚骨のスープ</p></div><span class="pr">¥650</span></div></article>
-    <article class="item" data-c="soba"><div class="im"><img src="images/menu-2.jpg" data-u="1568096889942-6eedde686635" data-w="700" alt="ソーキそば" loading="lazy"></div><div class="tx"><div><h3>ソーキそば</h3><p>やわらかく煮込んだ骨付き肉がふたつ</p></div><span class="pr">¥800</span></div></article>
-    <article class="item" data-c="teishoku"><div class="im"><img src="images/menu-3.jpg" data-u="1547559101-69ffc8762cb2" data-w="700" alt="ゆし豆腐定食" loading="lazy"></div><div class="tx"><div><h3>ゆし豆腐定食</h3><p>朝作るふわふわの豆腐。胃にやさしい</p></div><span class="pr">¥700</span></div></article>
-    <article class="item" data-c="teishoku"><div class="im"><img src="images/menu-4.jpg" data-u="1776145674807-7b1558e760ed" data-w="700" alt="天ぷら定食" loading="lazy"><span class="tag">ボリューム</span></div><div class="tx"><div><h3>まんぷく定食</h3><p>魚の天ぷら、ポーク卵、汁もの。ご飯は丼で</p></div><span class="pr">¥980</span></div></article>
-    <article class="item" data-c="teishoku"><div class="im"><img src="images/menu-5.jpg" data-u="1569912629764-4e94377c56f4" data-w="700" alt="煮付け定食" loading="lazy"></div><div class="tx"><div><h3>魚の煮付け定食</h3><p>糸満の港で揚がった魚を甘辛く</p></div><span class="pr">¥900</span></div></article>
-    <article class="item" data-c="side"><div class="im"><img src="images/menu-6.jpg" data-u="1565941072372-0f0f10c8b7dd" data-w="700" alt="小鉢" loading="lazy"></div><div class="tx"><div><h3>小鉢いろいろ</h3><p>もずく酢、島らっきょう、ジーマーミ豆腐</p></div><span class="pr">¥200〜</span></div></article>
+    <article class="item" data-c="soba"><div class="im"><img src="images/dcd5-0.webp" alt="沖縄そば" loading="lazy"><span class="tag">一番人気</span></div><div class="tx"><div><h3>沖縄そば</h3><p>三枚肉とかまぼこ。かつおと豚骨のスープ</p></div><span class="pr">¥650</span></div></article>
+    <article class="item" data-c="soba"><div class="im"><img src="images/dcd5-1.webp" alt="ソーキそば" loading="lazy"></div><div class="tx"><div><h3>ソーキそば</h3><p>やわらかく煮込んだ骨付き肉をたっぷり</p></div><span class="pr">¥800</span></div></article>
+    <article class="item" data-c="teishoku"><div class="im"><img src="images/dcd5-2.webp" alt="ゆし豆腐定食" loading="lazy"></div><div class="tx"><div><h3>ゆし豆腐定食</h3><p>朝作るふわふわの豆腐。胃にやさしい</p></div><span class="pr">¥700</span></div></article>
+    <article class="item" data-c="teishoku"><div class="im"><img src="images/dcd5-3.webp" alt="天ぷら定食" loading="lazy"><span class="tag">ボリューム</span></div><div class="tx"><div><h3>まんぷく定食</h3><p>白身魚の天ぷらに小鉢と汁もの。ご飯は丼で</p></div><span class="pr">¥980</span></div></article>
+    <article class="item" data-c="teishoku"><div class="im"><img src="images/dcd5-4.webp" alt="豚三枚肉と大根の煮付け定食" loading="lazy"></div><div class="tx"><div><h3>豚三枚肉と大根の煮付け</h3><p>昆布と大根に、三枚肉の煮汁をじっくり含ませました</p></div><span class="pr">¥900</span></div></article>
+    <article class="item" data-c="side"><div class="im"><img src="images/dcd5-5.webp" alt="小鉢" loading="lazy"></div><div class="tx"><div><h3>小鉢いろいろ</h3><p>もずく酢、島らっきょう、ジーマーミ豆腐</p></div><span class="pr">¥200〜</span></div></article>
    </div>
   </div>
  </section>
@@ -306,10 +313,10 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  <!-- 食堂の一日: 時計の針が回る -->
  <section class="story" id="day" data-bg="#2a2118" aria-label="食堂の一日">
   <div class="stage">
-   <div class="bg on"><img src="images/day-1.jpg" data-u="1758957097741-fea28cb227b4" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/day-2.jpg" data-u="1686063448920-b0b2ce738609" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/day-3.jpg" data-u="1760539929403-085d5155c948" data-w="1920" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/day-4.jpg" data-u="1781440298737-442b32d4a96f" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg on"><img src="images/dcd5-6.webp" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/dcd5-7.webp" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/dcd5-8.webp" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/hero-5.jpg" data-u="1781440298737-442b32d4a96f" data-w="1920" alt="" loading="lazy"></div>
    <div class="clock" aria-hidden="true"><i class="h" id="hh"></i><i class="m" id="mm"></i><b id="ct">6:00</b></div>
   </div>
   <div class="steps">
@@ -359,6 +366,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-shokudo">← 制作実績一覧に戻る</a></div>
 <footer>
  <a class="logo" href="#top"><span class="mk">福</span><span><b>まんぷく食堂</b></span></a>
  <nav><a href="#today">日替わり</a><a href="#menu">メニュー</a><a href="#day">食堂の一日</a><a href="#takeout">持ち帰り</a><a href="#access">アクセス</a></nav>

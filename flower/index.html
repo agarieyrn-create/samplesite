@@ -231,7 +231,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>.pick-list{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 26px;font-size:14px}.pick-list b{margin-right:12px}.pick-list button{font:inherit;color:#8a4158;background:transparent;border:1px solid #8a4158;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:24px}.pick-list button[aria-pressed=true]{color:white;background:#8a4158}.scenes>article[hidden]{display:none!important}@media(max-width:600px){.pick-list b{width:100%}.pick-list button{padding:6px 12px}}</style><style>
+.pf-path{background:#fff9f5;color:#713e37;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-family:serif}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);border-radius:50%;aspect-ratio:1;width:84px}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の花屋のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -277,7 +284,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 <div class="pf-path"><a href="#scene"><img src="images/about-sub.jpg" alt="" loading="lazy" decoding="async">贈る場面から選ぶ →</a>
 <a href="#order"><img src="images/hero-1.jpg" alt="" loading="lazy" decoding="async">花束の注文・相談 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-flower">← 制作実績一覧に戻る</a></div>
+</div>
 
 
  <!-- 写真が流れる帯 -->
@@ -309,7 +316,20 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- スクロールで写真と背景色が変わる -->
- <section class="story" id="story" aria-label="花束ができるまで">
+ <section class="sec" id="scene" data-bg="#fffaf7">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Scene</span><h2>シーンで選ぶ</h2><p>価格は目安です。ご予算に合わせてお作りします。</p></div>
+   <div class="pick-list" role="group" aria-label="贈る目的"><b>贈る目的</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="01">誕生日・お礼</button><button type="button" aria-pressed="false" data-items="2">自宅用</button><button type="button" aria-pressed="false" data-items="34">開店・結婚</button><button type="button" aria-pressed="false" data-items="5">配送</button><span aria-live="polite"></span></div><div class="scenes">
+    <article class="scene rv"><div class="im"><img src="images/scene-1.jpg" data-u="1644248423441-bc7c5dcebeb6" data-w="700" alt="ピンクの花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--pink)">誕生日</span><h3>お誕生日の花束</h3><p>相手の好きな色を中心に。メッセージカードは無料でお付けします。</p><div class="pr">¥3,300〜<small>税込</small></div></div></article>
+    <article class="scene rv d1"><div class="im"><img src="images/scene-2.jpg" data-u="1621581314652-06a9fe9d4db6" data-w="700" alt="白とピンクと黄色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--butter)">送別・お礼</span><h3>ありがとうの花束</h3><p>職場の送別会や発表会に。持ち帰りやすい大きさにまとめます。</p><div class="pr">¥5,500〜<small>税込</small></div></div></article>
+    <article class="scene rv d2"><div class="im"><img src="images/scene-3.jpg" data-u="1435783459217-ee7fe5414abe" data-w="700" alt="花瓶に生けたピンクの花" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--mint)">自分に</span><h3>小さなブーケ</h3><p>なんでもない日に、テーブルに飾る一束を。税込550円から。</p><div class="pr">¥550〜<small>税込</small></div></div></article>
+    <article class="scene rv"><div class="im"><img src="images/scene-4.jpg" data-u="1778330453223-e4d30934e0ab" data-w="700" alt="ばらとあじさいのアレンジメント" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--lav)">開店祝い</span><h3>アレンジメント</h3><p>そのまま飾れるかご入りのアレンジ。立て札も無料でお作りします。</p><div class="pr">¥8,800〜<small>税込</small></div></div></article>
+    <article class="scene rv d1"><div class="im"><img src="images/scene-5.jpg" data-u="1623406795110-99f1c4325084" data-w="700" alt="淡い色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--sky)">ウェディング</span><h3>ブーケ・会場装花</h3><p>ドレスの色や会場の雰囲気に合わせて。打ち合わせは2回からお受けします。</p><div class="pr">¥22,000〜<small>税込</small></div></div></article>
+    <article class="scene rv d2"><div class="im"><img src="images/scene-6.jpg" data-u="1652346107876-58d7354ce9b8" data-w="700" alt="グレーの紙で包んだ花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:#f1ece8">配達</span><h3>配達・発送</h3><p>宜野湾市内は1,100円で配達。県外へはクール便で発送します。</p><div class="pr">¥1,100〜<small>配達料</small></div></div></article>
+   </div>
+  </div>
+ </section>
+<section class="story" id="story" aria-label="花束ができるまで">
   <div class="wrap g">
    <div class="stick">
     <div class="pic">
@@ -331,19 +351,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- シーンで選ぶ -->
- <section class="sec" id="scene" data-bg="#fffaf7">
-  <div class="wrap">
-   <div class="ttl rv"><span class="en">Scene</span><h2>シーンで選ぶ</h2><p>価格は目安です。ご予算に合わせてお作りします。</p></div>
-   <div class="scenes">
-    <article class="scene rv"><div class="im"><img src="images/scene-1.jpg" data-u="1644248423441-bc7c5dcebeb6" data-w="700" alt="ピンクの花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--pink)">誕生日</span><h3>お誕生日の花束</h3><p>相手の好きな色を中心に。メッセージカードは無料でお付けします。</p><div class="pr">¥3,300〜<small>税込</small></div></div></article>
-    <article class="scene rv d1"><div class="im"><img src="images/scene-2.jpg" data-u="1621581314652-06a9fe9d4db6" data-w="700" alt="白とピンクと黄色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--butter)">送別・お礼</span><h3>ありがとうの花束</h3><p>職場の送別会や発表会に。持ち帰りやすい大きさにまとめます。</p><div class="pr">¥5,500〜<small>税込</small></div></div></article>
-    <article class="scene rv d2"><div class="im"><img src="images/scene-3.jpg" data-u="1435783459217-ee7fe5414abe" data-w="700" alt="花瓶に生けたピンクの花" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--mint)">自分に</span><h3>小さなブーケ</h3><p>なんでもない日に、テーブルに飾る一束を。ワンコインからどうぞ。</p><div class="pr">¥550〜<small>税込</small></div></div></article>
-    <article class="scene rv"><div class="im"><img src="images/scene-4.jpg" data-u="1778330453223-e4d30934e0ab" data-w="700" alt="ばらとあじさいのアレンジメント" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--lav)">開店祝い</span><h3>アレンジメント</h3><p>そのまま飾れるかご入りのアレンジ。立て札も無料でお作りします。</p><div class="pr">¥8,800〜<small>税込</small></div></div></article>
-    <article class="scene rv d1"><div class="im"><img src="images/scene-5.jpg" data-u="1623406795110-99f1c4325084" data-w="700" alt="淡い色の花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:var(--sky)">ウェディング</span><h3>ブーケ・会場装花</h3><p>ドレスの色や会場の雰囲気に合わせて。打ち合わせは2回からお受けします。</p><div class="pr">¥22,000〜<small>税込</small></div></div></article>
-    <article class="scene rv d2"><div class="im"><img src="images/scene-6.jpg" data-u="1652346107876-58d7354ce9b8" data-w="700" alt="グレーの紙で包んだ花束" loading="lazy"></div><div class="tx"><span class="lb" style="background:#f1ece8">配達</span><h3>配達・発送</h3><p>宜野湾市内は1,100円で配達。県外へはクール便で発送します。</p><div class="pr">¥1,100〜<small>配達料</small></div></div></article>
-   </div>
-  </div>
- </section>
+ 
 
  <!-- 定期便 -->
  <section class="sec" id="subscription" data-bg="#f3effd" style="padding-top:0">
@@ -412,6 +420,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-flower">← 制作実績一覧に戻る</a></div>
 <footer>
  <a class="logo" href="#top" style="justify-content:center"><span><b>ことりフラワー</b><small>kotori flowers</small></span></a>
  <nav><a href="#story">花束ができるまで</a><a href="#scene">シーンで選ぶ</a><a href="#subscription">定期便</a><a href="#lesson">レッスン</a><a href="#access">アクセス</a></nav>
@@ -478,5 +487,5 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <style>.demo-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#222;color:#fff;font-size:14px;line-height:1.6;padding:12px 18px;border-radius:4px;max-width:calc(100% - 32px);text-align:center}</style>
 <script>/* デモ用：リンク先が未設定のボタンは、押してもページ先頭に戻らず案内を出す */
 document.querySelectorAll('a[data-demo-link]').forEach(function(a){a.setAttribute('aria-disabled','true');a.addEventListener('click',function(e){e.preventDefault();if(document.querySelector('.demo-toast'))return;var t=document.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.textContent='サンプルサイトのため、リンク先は設定していません';document.body.appendChild(t);setTimeout(function(){t.remove()},2600)})});</script>
-</body>
+<script>(()=>{const bar=document.querySelector('.pick-list'),items=bar.nextElementSibling.querySelectorAll(':scope > article');bar.querySelectorAll('button').forEach(button=>button.onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let n=0;items.forEach((item,i)=>{item.hidden=button.dataset.items!=='*'&&!button.dataset.items.includes(String(i));if(!item.hidden){item.classList.add('in');n++}});bar.querySelector('span').textContent=n+'件'})})();</script></body>
 </html>

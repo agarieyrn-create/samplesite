@@ -266,7 +266,14 @@ h1,h2,h3{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
 a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:720px){.pf-path{justify-content:flex-start;gap:5px 16px;font-size:14px}.pf-path a:has(img){width:100%}.pf-path a img{width:25%;max-width:100px}h1,h2,h3{word-break:normal}html{scroll-padding-top:80px}}
 </style>
-</head>
+<style>
+.pf-path{background:#eef4f5;color:#163849;padding:clamp(18px,3vw,38px) 5%;gap:10px clamp(22px,5vw,90px);font-weight:700}
+.pf-path a:not(.pf-home){font-size:clamp(14px,1.35vw,18px);min-height:48px;line-height:1.6;letter-spacing:.025em}
+.pf-path a img{width:clamp(90px,11vw,160px);}
+.pf-path a:focus-visible,.pf-home:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:720px){.pf-path{gap:6px 18px}.pf-path a img{width:23%;max-width:78px}.pf-path a:not(.pf-home){font-size:14px}.pf-path a:has(img)+a:has(img){padding-top:8px;border-top:1px solid #8884}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+</style></head>
 <body>
 <div class="sample">架空の会社のサンプルサイトです（写真の一部はAI生成によるイメージです）</div>
 
@@ -293,7 +300,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="sl" data-cap="移転後のオフィス"><img src="images/hero-5.jpg" alt="広々としたオフィス" loading="lazy"></div>
   <div class="hcopy">
    <span class="en">Office solutions for Okinawa</span>
-   <h1><span>オフィスのこと、</span><br><span><em>ぜんぶ</em>まとめて</span><br><span>相談できる会社です。</span></h1>
+   <h1><span>移転も、機器の不調も、</span><br><span><em>ぜんぶ</em>まとめて</span><br><span>相談できる会社です。</span></h1>
    <p class="lead">複合機・電話・ネットワークから、レイアウト変更や移転まで。社員10〜100名の会社のオフィスを、那覇から支えています。</p>
    <div class="cta"><a class="btn btn-t" href="#contact">無料で相談する</a><a class="btn btn-o" href="#service">事業内容を見る</a></div>
   </div>
@@ -301,7 +308,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 <div class="pf-path"><a href="#flow"><img src="images/hero-2.jpg" alt="" loading="lazy" decoding="async">オフィス移転の手順 →</a>
 <a href="#service"><img src="images/svc-2.jpg" alt="" loading="lazy" decoding="async">機器・設備の相談 →</a>
-<a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-office">← 制作実績一覧に戻る</a></div>
+</div>
 
 
  <!-- 悩み -->
@@ -342,7 +349,17 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- スクロールで背景が切り替わる -->
- <section class="story" id="flow" aria-label="オフィス移転の流れ">
+ <section class="sec" id="cases" data-bg="#f5f7f8">
+  <div class="wrap">
+   <div class="ttl rv"><span class="en">Case study</span><h2>導入事例</h2><p>お客さまの声と、導入して変わったことをご紹介します。</p></div>
+   <div class="cases">
+    <article class="case rv"><div class="im"><img src="images/case-1.jpg" data-u="1768836180167-6d4a25c421b2" data-w="800" alt="木目の明るいオフィス" loading="lazy"></div><div class="tx"><small>設計事務所(社員18名)・浦添市</small><h3>移転と同時に、紙の図面を半分に</h3><dl class="ba"><dt>前</dt><dd>大判プリンターが古く、待ち時間が長い</dd><dt>後</dt><dd class="a">印刷待ちがなくなり、図面の共有はクラウドに</dd></dl></div></article>
+    <article class="case rv d1"><div class="im"><img src="images/case-2.jpg" data-u="1531539427495-97c44a449837" data-w="800" alt="笑顔で話す社員" loading="lazy"></div><div class="tx"><small>介護事業所(職員45名)・那覇市</small><h3>3拠点の電話をひとつの番号に</h3><dl class="ba"><dt>前</dt><dd>拠点ごとに番号が違い、取り次ぎが大変</dd><dt>後</dt><dd class="a">代表番号ひとつで、どの拠点でも受けられる</dd></dl></div></article>
+    <article class="case rv d2"><div class="im"><img src="images/case-3.jpg" data-u="1758691737278-3af15b37af48" data-w="800" alt="打ち合わせ" loading="lazy"></div><div class="tx"><small>不動産会社(社員12名)・宜野湾市</small><h3>Wi-Fiが途切れるストレスを解消</h3><dl class="ba"><dt>前</dt><dd>午後になるとネットが遅く、商談中に止まる</dd><dt>後</dt><dd class="a">機器と配置を見直し、オンライン商談も安定</dd></dl></div></article>
+   </div>
+  </div>
+ </section>
+<section class="story" id="flow" aria-label="オフィス移転の流れ">
   <div class="stage">
    <div class="bg on"><img src="images/flow-1.jpg" data-u="1531538512164-e6c51ea63d20" data-w="1920" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/flow-2.jpg" data-u="1497366811353-6870744d04b2" data-w="1920" alt="" loading="lazy"></div>
@@ -373,16 +390,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 
  <!-- 事例 -->
- <section class="sec" id="cases" data-bg="#f5f7f8">
-  <div class="wrap">
-   <div class="ttl rv"><span class="en">Case study</span><h2>導入事例</h2><p>お客さまの声と、導入して変わったことをご紹介します。</p></div>
-   <div class="cases">
-    <article class="case rv"><div class="im"><img src="images/case-1.jpg" data-u="1768836180167-6d4a25c421b2" data-w="800" alt="木目の明るいオフィス" loading="lazy"></div><div class="tx"><small>設計事務所(社員18名)・浦添市</small><h3>移転と同時に、紙の図面を半分に</h3><dl class="ba"><dt>前</dt><dd>大判プリンターが古く、待ち時間が長い</dd><dt>後</dt><dd class="a">印刷待ちがなくなり、図面の共有はクラウドに</dd></dl></div></article>
-    <article class="case rv d1"><div class="im"><img src="images/case-2.jpg" data-u="1531539427495-97c44a449837" data-w="800" alt="笑顔で話す社員" loading="lazy"></div><div class="tx"><small>介護事業所(職員45名)・那覇市</small><h3>3拠点の電話をひとつの番号に</h3><dl class="ba"><dt>前</dt><dd>拠点ごとに番号が違い、取り次ぎが大変</dd><dt>後</dt><dd class="a">代表番号ひとつで、どの拠点でも受けられる</dd></dl></div></article>
-    <article class="case rv d2"><div class="im"><img src="images/case-3.jpg" data-u="1758691737278-3af15b37af48" data-w="800" alt="打ち合わせ" loading="lazy"></div><div class="tx"><small>不動産会社(社員12名)・宜野湾市</small><h3>Wi-Fiが途切れるストレスを解消</h3><dl class="ba"><dt>前</dt><dd>午後になるとネットが遅く、商談中に止まる</dd><dt>後</dt><dd class="a">機器と配置を見直し、オンライン商談も安定</dd></dl></div></article>
-   </div>
-  </div>
- </section>
+ 
 
  <!-- 会社案内 -->
  <section class="sec" id="company" data-bg="#eef4f5">
@@ -455,6 +463,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 </main>
 
+<div style="padding:18px 5%;text-align:center;background:#f6f4ef;color:#4b463f"><a class="pf-home" href="https://agarieyrn-create.github.io/#work-samplesite-office">← 制作実績一覧に戻る</a></div>
 <footer>
  <div class="wrap">
   <div class="ft">
