@@ -62,10 +62,10 @@ body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
 body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* hero (自動で切り替わる写真) */
-.hero{position:relative;height:100svh;min-height:580px;overflow:hidden;color:#fff;background:var(--deep)}
+.hero{position:relative;height:calc(100svh - var(--sb,0px));min-height:580px;overflow:hidden;color:#fff;background:var(--deep)}
 .hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .hero .sl.on{opacity:1;z-index:1}
-.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .sl img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform-origin:var(--pos,50% 50%);transform:scale(1.08);transition:transform 9s linear}
 .hero .sl.on img{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,40,60,.45) 0%,rgba(8,40,60,0) 28%,rgba(8,40,60,0) 42%,rgba(8,40,60,.72) 100%)}
 .hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));right:24px;bottom:clamp(110px,15vh,160px)}
@@ -281,9 +281,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  <section class="hero" aria-label="ゆいまーるレンタカー">
   <div class="sl on" data-cap="海を渡る橋" data-sub="北部・小さな島へ渡るドライブ"><img src="images/hero-1.jpg" fetchpriority="high" alt="海にかかる長い橋と小島"></div>
   <div class="sl" data-cap="海沿いの一本道" data-sub="東海岸・窓の外はずっと海"><img src="images/hero-2.jpg" loading="lazy" alt="海沿いのカーブした道路"></div>
-  <div class="sl" data-cap="白い砂浜のビーチ" data-sub="西海岸・泳げる浜へ寄り道"><img src="images/hero-6.jpg" loading="lazy" alt="白い砂浜とエメラルドグリーンの海、浜に置かれたカヌー"></div>
-  <div class="sl" data-cap="高台からの眺め" data-sub="展望台から海と町を見下ろす"><img src="images/hero-7.jpg" loading="lazy" alt="高台から見渡す青い海と海沿いの町"></div>
-  <div class="sl" data-cap="赤瓦の集落" data-sub="石垣と赤瓦の家並みを歩いて散策"><img src="images/hero-8.jpg" loading="lazy" alt="珊瑚の石垣と赤瓦の家が並ぶ白い道"></div>
+  <div class="sl" style="--pos:50% 92%" data-cap="白い砂浜のビーチ" data-sub="西海岸・泳げる浜へ寄り道"><img src="images/hero-6.jpg" loading="lazy" alt="白い砂浜とエメラルドグリーンの海、浜に置かれたカヌー"></div>
+  <div class="sl" style="--pos:70% 95%" data-cap="高台からの眺め" data-sub="展望台から海と町を見下ろす"><img src="images/hero-7.jpg" loading="lazy" alt="高台から見渡す青い海と海沿いの町"></div>
+  <div class="sl" style="--pos:40% 60%" data-cap="赤瓦の集落" data-sub="石垣と赤瓦の家並みを歩いて散策"><img src="images/hero-8.jpg" loading="lazy" alt="珊瑚の石垣と赤瓦の家が並ぶ白い道"></div>
   <div class="sl" data-cap="畑の向こうに海が見える道" data-sub="南部・さとうきび畑を抜けて"><img src="images/hero-4.jpg" loading="lazy" alt="さとうきび畑のあいだの道と遠くの海"></div>
   <div class="sl" data-cap="木々に囲まれた道" data-sub="やんばる・森のトンネルを走る"><img src="images/hero-5.jpg" loading="lazy" alt="木々に囲まれた道路"></div>
   <div class="hcopy">
@@ -451,7 +451,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
  /* ヘッダーとスマホ下部ボタン */
  const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),hero=document.querySelector('.hero');
- const sh=document.querySelector('.sample').offsetHeight;
+ const sh=document.querySelector('.sample').offsetHeight;document.documentElement.style.setProperty('--sb',sh+'px');
  const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';hd.classList.toggle('on',y>hero.offsetHeight-90);mb.classList.toggle('show',y>500)};
  addEventListener('scroll',onS,{passive:true});onS();
  const m=document.querySelector('.menu'),d=document.getElementById('drawer');
