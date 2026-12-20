@@ -59,27 +59,23 @@ body.dopen header{color:#fff;background:none;box-shadow:none}
 body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
 body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
-/* ===== スクロールで子犬が走るコマ送り ===== */
-.seq{position:relative;height:440vh;background:#7fb2e2}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#7fb2e2 url(frames/poster.jpg) 72% 50%/cover no-repeat}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,50,80,.38),rgba(20,50,80,.12) 42%,transparent 60%)}
-.cap{position:absolute;z-index:2;left:max(6vw,24px);top:50%;width:min(520px,44vw);color:#fff;text-shadow:0 2px 18px rgba(10,30,60,.35);opacity:0;transform:translateY(calc(-50% + 22px));transition:opacity .22s ease,transform .3s ease;pointer-events:none}
-.cap.on{opacity:1;transform:translateY(-50%);pointer-events:auto;transition:opacity .6s ease .2s,transform .8s cubic-bezier(.2,.7,.2,1) .2s}
+/* ===== 子犬が走り続けるコマ送り(自動再生・ループ) ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#7fb2e2 url(frames/poster.jpg) 70% 50%/cover no-repeat}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,50,80,.38),rgba(20,50,80,.12) 42%,transparent 60%)}
+.cap{position:absolute;z-index:2;left:max(6vw,24px);top:50%;transform:translateY(-50%);width:min(520px,44vw);color:#fff;text-shadow:0 2px 18px rgba(10,30,60,.35)}
 .cap .en{font-size:12px;display:block;margin-bottom:14px;opacity:.95}
 .cap h1{font-size:clamp(34px,4.6vw,60px);line-height:1.4}
-.cap h2{font-size:clamp(28px,3.4vw,44px);line-height:1.45}
 .cap p{margin-top:16px;font-size:16.5px;line-height:1.95;font-weight:500}
 .cap .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;text-shadow:none}
-.hint{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.12em;text-align:center;background:rgba(25,45,60,.55);backdrop-filter:blur(4px);padding:7px 18px 6px;border-radius:99px;line-height:1.6;transition:opacity .5s;white-space:nowrap}
-.hint i{display:inline-block;vertical-align:middle;width:1.5px;height:16px;margin:0 0 2px 10px;background:#fff;animation:drip 1.8s ease-in-out infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.hint.off{opacity:0}
-.meter{position:absolute;z-index:2;right:max(4vw,20px);bottom:30px;display:flex;align-items:center;gap:12px;color:#fff;font-family:var(--fz-en);font-size:11px;letter-spacing:.2em;background:rgba(25,45,60,.55);backdrop-filter:blur(4px);padding:6px 14px;border-radius:99px;line-height:1.5}
-.meter .bar{width:100px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
-.meter .bar b{display:block;height:100%;width:0;background:#fff}
+.cap>*{opacity:0;transform:translateY(18px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.cap>:nth-child(2){animation-delay:.15s}.cap>:nth-child(3){animation-delay:.3s}.cap>:nth-child(4){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+.pp{position:absolute;z-index:3;right:max(4vw,18px);bottom:26px;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font:500 12.5px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.08em;background:rgba(25,45,60,.55);backdrop-filter:blur(4px);padding:9px 14px;border-radius:99px}
+.pp svg{width:12px;height:12px}
+.pp .play{display:none}.pp.paused .play{display:block}.pp.paused .pause{display:none}
 .load{position:absolute;z-index:3;left:50%;top:calc(72px + 18px);transform:translateX(-50%);background:rgba(20,40,60,.55);color:#fff;font-size:12.5px;padding:5px 14px;border-radius:99px;letter-spacing:.08em;transition:opacity .5s;backdrop-filter:blur(4px)}
-.load.done{opacity:0}
+.load.done{opacity:0;pointer-events:none}
 
 /* section */
 .sec{padding:clamp(80px,11vw,140px) 0}
@@ -200,35 +196,27 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
   .mbar{display:grid}
 }
 @media(max-width:700px){
-  .seq{height:400vh}
-  .stage{background-position:68% 30%}
-  .stage::after{display:none}
-  .cap{left:22px;right:22px;width:auto;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));color:var(--ink);text-shadow:none;transform:translateY(16px)}
-  .cap.on{transform:none}
+  .hero{background:#efe5d3}
+  .hero::after{display:none}
+  .cap{left:22px;right:22px;width:auto;top:auto;bottom:calc(30px + env(safe-area-inset-bottom));transform:none;color:var(--ink);text-shadow:none}
   .cap .en{font-size:11px;margin-bottom:8px;color:var(--sea-d)}
   .cap h1{font-size:31px}
-  .cap h2{font-size:25px}
   .cap p{font-size:14.5px;margin-top:10px;line-height:1.85}
   .cap .acts{margin-top:18px}
   .cap .acts .btn{padding:11px 18px;font-size:13.5px}
-  .hint{bottom:auto;top:136px;font-size:12px;padding:5px 14px 4px}
-  .load{top:88px;left:auto;right:16px;transform:none}
-  .meter{top:88px;bottom:auto;left:16px;right:auto}
-  .meter .bar{width:70px}
+  .load{top:88px}
+  .pp{bottom:auto;top:calc(var(--imgb,62%) - 46px);right:14px;padding:7px 12px}
   .collage{grid-template-rows:150px 150px}
   .info{grid-template-columns:84px 1fr}
 }
-/* 動きを減らす設定・確認用(?shot)では、コマ送りを止めて1枚の写真として見せる */
-.static .seq{height:auto}
-.static .stage{position:relative;height:auto;min-height:100svh;padding:120px 0 80px}
-.static .cap{position:relative;opacity:1;transform:none;top:auto;left:auto;right:auto;bottom:auto;margin:0 0 40px max(6vw,24px)}
-.static .cap:not(:first-of-type){display:none}
-.static .hint,.static .meter,.static .load{display:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+/* 動きを減らす設定・確認用(?shot)では、止めた1枚を見せる */
+.static .pp,.static .load{display:none}
+.static .cap>*,.shot .cap>*{opacity:1;transform:none;animation:none}
+@media(prefers-reduced-motion:reduce){.cap>*{opacity:1!important;transform:none!important;animation:none!important}.rv{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sample">これは架空のお店のサンプルサイトです。トップの子犬は、動画から切り出した48枚の写真をスクロールに合わせて切り替えて動かしています。</div>
+<div class="sample">これは架空のお店のサンプルサイトです。トップの子犬は、動画から切り出した36枚の写真を順番に切り替えて、くり返し動かしています。</div>
 
 <header id="hd">
  <div class="hd">
@@ -248,35 +236,17 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
 </nav>
 
 <main id="top">
-<!-- スクロールで子犬が走る(連番画像のコマ送り) -->
-<section class="seq" id="seq" aria-label="海沿いを走る子犬">
- <div class="stage" id="stage">
-  <canvas id="cv" aria-hidden="true"></canvas>
-  <div class="cap on" data-from="0" data-to=".22">
-   <span class="en">Dog cafe &amp; terrace / Chatan</span>
-   <h1>海まで、30秒。<br>今日も、走ろう。</h1>
-   <p>北谷の海沿いにある、犬と一緒に入れるカフェです。</p>
-  </div>
-  <div class="cap" data-from=".25" data-to=".48">
-   <span class="en">Morning walk</span>
-   <h2>朝の遊歩道は、<br>わんこの時間。</h2>
-   <p>開店は朝8時。涼しいうちにひと走りしてから、モーニングをどうぞ。</p>
-  </div>
-  <div class="cap" data-from=".51" data-to=".73">
-   <span class="en">Terrace seats</span>
-   <h2>リードのまま、<br>テラス席へ。</h2>
-   <p>テラス12席は大型犬も一緒に座れます。お水とタオルはお店で用意しています。</p>
-  </div>
-  <div class="cap" data-from=".76" data-to="1.01">
-   <span class="en">Take a break</span>
-   <h2>走ったあとは、<br>ひと休み。</h2>
-   <p>わんこ用のおやつは、お店で焼いた無添加の手づくり。</p>
-   <div class="acts"><a class="btn btn-o" href="#book">席を予約する</a><a class="btn btn-w" href="#menu">メニューを見る</a></div>
-  </div>
-  <div class="hint" id="hint">スクロールすると子犬が走ります<i></i></div>
-  <div class="meter" aria-hidden="true"><span id="fno">01 / 48</span><span class="bar"><b id="fbar"></b></span></div>
-  <div class="load" id="load">写真を読み込み中 0%</div>
+<!-- 子犬が走り続けるコマ送り(36枚の連番画像を自動でくり返し再生) -->
+<section class="hero" id="hero" aria-label="海沿いを走る子犬">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <div class="cap">
+  <span class="en">Dog cafe &amp; terrace / Chatan</span>
+  <h1>海まで、30秒。<br>今日も、走ろう。</h1>
+  <p>北谷の海沿いにある、犬と一緒に入れるカフェです。</p>
+  <div class="acts"><a class="btn btn-o" href="#book">席を予約する</a><a class="btn btn-w" href="#menu">メニューを見る</a></div>
  </div>
+ <button class="pp" id="pp" type="button" aria-label="動きを止める"><svg class="pause" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg><svg class="play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><span>一時停止</span></button>
+ <div class="load" id="load">読み込み中 0%</div>
 </section>
 
 <section class="sec" id="about" data-bg="#f6f1e8">
@@ -446,56 +416,60 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const shot=location.search.includes('shot');
- const hd=document.getElementById('hd'),mb=document.getElementById('mbar'),seq=document.getElementById('seq');
+ const hd=document.getElementById('hd'),mb=document.getElementById('mbar');
  const sh=document.querySelector('.sample').offsetHeight;
 
- /* ===== 1. スクロールで子犬が走る(48枚の連番画像を canvas に描く) ===== */
- const N=48,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp';
- const cv=document.getElementById('cv'),ctx=cv.getContext&&cv.getContext('2d');
- const caps=[...document.querySelectorAll('.cap')],hint=document.getElementById('hint');
- const fno=document.getElementById('fno'),fbar=document.getElementById('fbar'),load=document.getElementById('load');
- const imgs=new Array(N);let loaded=0,failed=0,cur=-1,want=0,edge=null;
+ /* ===== 1. 子犬が走り続けるコマ送り(36枚を自動でくり返し再生) ===== */
+ const N=36,FPS=30,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp';
+ const hero=document.getElementById('hero'),cv=document.getElementById('cv'),ctx=cv.getContext&&cv.getContext('2d');
+ const load=document.getElementById('load'),pp=document.getElementById('pp');
+ const imgs=new Array(N);let loaded=0,failed=0,frame=0,edge=null,playing=false,visible=true,userPaused=false,last=0,raf=0;
  const staticMode=reduce||shot||!ctx;
+ if(shot)document.body.classList.add('shot');
  if(staticMode){document.body.classList.add('static');load.remove()}
  else{
-  /* 先に1・8・4コマおきに読み込み、途中でもおおまかに動くようにする */
-  const order=[];const seen=new Set();[8,4,2,1].forEach(st=>{for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);order.push(i)}});
-  if(!seen.has(N-1))order.push(N-1);
   let qi=0,active=0;const MAX=6;
-  const next=()=>{while(active<MAX&&qi<order.length){const i=order[qi++];active++;const im=new Image();im.decoding='async';
-    im.onload=()=>{imgs[i]=im;loaded++;active--;if(i===0){sampleEdge(im);}tick();next()};
+  const next=()=>{while(active<MAX&&qi<N){const i=qi++;active++;const im=new Image();im.decoding='async';
+    im.onload=()=>{imgs[i]=im;loaded++;active--;if(i===0){sampleEdge(im);size()}tick();next()};
     im.onerror=()=>{failed++;active--;tick();next()};im.src=PATH(i)}};
   next();
-  function tick(){const p=Math.round((loaded+failed)/N*100);load.textContent='写真を読み込み中 '+p+'%';if(loaded+failed>=N){load.classList.add('done');if(failed>N/2){document.body.classList.add('static')}}draw(true)}
  }
- /* スマホ縦長では、子犬が切れないよう少し引いて描き、上下は空と地面の色でつなぐ */
+ /* 全部そろってから再生する(途中で止まって見えないように) */
+ function tick(){load.textContent='読み込み中 '+Math.round((loaded+failed)/N*100)+'%';
+  if(loaded+failed<N)return;load.classList.add('done');
+  if(failed){document.body.classList.add('static');return}   /* 1枚でも欠けたら止めた写真のまま */
+  update()}
  function sampleEdge(im){try{const c=document.createElement('canvas');c.width=48;c.height=27;const x=c.getContext('2d');x.drawImage(im,0,0,48,27);
   const avg=y=>{const d=x.getImageData(0,y,48,1).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;return`rgb(${r/n|0},${g/n|0},${b/n|0})`};
-  edge={top:avg(0),bottom:avg(26)}}catch(e){edge=null}}
- function size(){const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cur=-1;draw(true)}
- function nearest(i){if(imgs[i])return imgs[i];for(let d=1;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null}
- function draw(force){if(staticMode)return;const im=nearest(want);if(!im||(!force&&want===cur))return;cur=want;
-  const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
-  let s=Math.max(W/iw,H/ih);const portrait=W/H<1;
-  if(portrait)s=Math.min(s,W/(iw*.56));            /* 横幅の56%(子犬と少しの余白)は必ず入れる */
-  const dw=iw*s,dh=ih*s,fx=.70;                     /* 子犬は画面の右寄り(70%)にいる */
-  let dx=W/2-fx*dw;dx=Math.min(0,Math.max(W-dw,dx));
-  let dy=portrait?Math.max(0,(H*.42)-dh*.55):(H-dh)/2;
-  if(portrait&&edge){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,edge.top);g.addColorStop(Math.max(.01,dy/H),edge.top);g.addColorStop(Math.min(.99,(dy+dh)/H),'#efe5d3');g.addColorStop(1,'#efe5d3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  edge={top:avg(0)}}catch(e){edge=null}}
+ function size(){const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw()}
+ function draw(){if(staticMode)return;const im=imgs[frame]||imgs[0];if(!im)return;
+  const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,portrait=W/H<1;
+  let s=Math.max(W/iw,H/ih);
+  if(portrait)s=Math.min(s,W/(iw*.56));             /* スマホ縦長: 横幅の56%(子犬と少しの余白)は必ず入れる */
+  const dw=iw*s,dh=ih*s,fx=.70;                      /* 子犬は写真の右寄り(70%)にいる */
+  let dx=Math.min(0,Math.max(W-dw,W/2-fx*dw));
+  let dy=portrait?Math.max(0,H*.36-dh*.55):(H-dh)/2;
+  if(portrait){const SAND='#efe5d3';ctx.fillStyle=SAND;ctx.fillRect(0,0,W,H);
+   if(edge){const g=ctx.createLinearGradient(0,0,0,dy+2);g.addColorStop(0,edge.top);g.addColorStop(1,edge.top);ctx.fillStyle=g;ctx.fillRect(0,0,W,dy+2)}}
   ctx.drawImage(im,dx,dy,dw,dh);
-  if(portrait&&edge){const SAND='#efe5d3',fh=dh*.16,g2=ctx.createLinearGradient(0,dy+dh-fh,0,dy+dh+2);g2.addColorStop(0,'rgba(239,229,211,0)');g2.addColorStop(1,SAND);ctx.fillStyle=g2;ctx.fillRect(0,dy+dh-fh,W,fh+2);ctx.fillStyle=SAND;ctx.fillRect(0,dy+dh,W,H-dy-dh)}
+  if(portrait){const SAND='#efe5d3',fh=dh*.16,g2=ctx.createLinearGradient(0,dy+dh-fh,0,dy+dh+2);g2.addColorStop(0,'rgba(239,229,211,0)');g2.addColorStop(1,SAND);ctx.fillStyle=g2;ctx.fillRect(0,dy+dh-fh,W,fh+2);
+   hero.style.setProperty('--imgb',((dy+dh)/H*100)+'%')}
  }
- let raf=0;
- function onSeq(){raf=0;const r=seq.getBoundingClientRect(),total=seq.offsetHeight-innerHeight;
-  const p=Math.min(1,Math.max(0,-r.top/total));
-  want=Math.min(N-1,Math.round(p*(N-1)));draw(false);
-  fno.textContent=String(want+1).padStart(2,'0')+' / '+N;fbar.style.width=(p*100)+'%';
-  caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.from&&p<+c.dataset.to));
-  hint.classList.toggle('off',p>.03)}
- if(!staticMode){addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onSeq)},{passive:true});addEventListener('resize',()=>{size();onSeq()});size();onSeq()}
+ function loop(t){raf=requestAnimationFrame(loop);if(t-last<1000/FPS-2)return;last=t;frame=(frame+1)%N;draw()}
+ function update(){if(staticMode||loaded<N)return;const want=visible&&!userPaused&&!document.hidden;
+  if(want&&!playing){playing=true;last=performance.now();raf=requestAnimationFrame(loop)}
+  else if(!want&&playing){playing=false;cancelAnimationFrame(raf)}}
+ if(!staticMode){
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;update()},{threshold:0}).observe(hero);   /* 画面の外では止める */
+  document.addEventListener('visibilitychange',update);
+  addEventListener('resize',size);
+  pp.addEventListener('click',()=>{userPaused=!userPaused;pp.classList.toggle('paused',userPaused);pp.querySelector('span').textContent=userPaused?'再生':'一時停止';pp.setAttribute('aria-label',userPaused?'動きを再生する':'動きを止める');update()});
+  size();
+ }
 
  /* ===== 2. ヘッダー・下部ボタン ===== */
- const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';const end=seq.offsetTop+seq.offsetHeight-innerHeight*.3;
+ const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';const end=hero.offsetHeight*.7;
   hd.classList.toggle('on',y>end);mb.classList.toggle('show',y>end)};
  addEventListener('scroll',onS,{passive:true});onS();
  const m=document.querySelector('.menu'),d=document.getElementById('drawer');
