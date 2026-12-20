@@ -78,9 +78,11 @@ body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 .hero-photo-note{position:absolute;z-index:3;left:14px;bottom:10px;padding:3px 8px;border-radius:3px;background:rgba(11,58,82,.82);color:#fff;font-size:11px;line-height:1.5}
-.hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:40px;display:flex;align-items:center;gap:16px;font-size:13px}
-.hcap .t{display:flex;align-items:center;gap:6px;transition:opacity .6s}
-.hcap .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:40px;display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.hcap .t{display:grid;justify-items:end;gap:2px;transition:opacity .6s}
+.hcap .no{font-size:12px;letter-spacing:.12em;opacity:.85}
+.hcap b{font-family:var(--fz-h);font-size:18px;line-height:1.4}
+.hcap small{font-size:13px;opacity:.92}
 .dots{display:flex;gap:8px}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid #fff;background:transparent;cursor:pointer;transition:background .4s,transform .4s}
 .dots button.on{background:#fff;transform:scale(1.15)}
@@ -213,7 +215,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
   .spots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .spots figure.a{grid-column:span 2;grid-row:auto;min-height:320px}
   .access{grid-template-columns:1fr}
-  .hcap .t{display:none}
+  .hcap{bottom:34px;gap:8px}.hcap b{font-size:15px}.hcap small{display:none}
   .stage::after{background:linear-gradient(0deg,rgba(8,40,60,.9) 0%,rgba(8,40,60,.45) 55%,rgba(8,40,60,.2) 100%)}
   .step{align-items:flex-end;padding-bottom:20svh}
   .stage .head{top:96px}.clock{top:150px}
@@ -277,19 +279,21 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
 <main id="top">
  <section class="hero" aria-label="ゆいまーるレンタカー">
-  <div class="sl on" data-cap="海を渡る橋（イメージ）"><img src="images/hero-1.jpg" fetchpriority="high" alt="海にかかる長い橋と小島"></div>
-  <div class="sl" data-cap="海沿いの一本道（イメージ）"><img src="images/hero-2.jpg" alt="海へ続く道路" loading="lazy"></div>
-  <div class="sl" data-cap="青い海の入り江（イメージ）"><img src="images/hero-3.jpg" alt="青い海の入り江" loading="lazy"></div>
-  <div class="sl" data-cap="畑の向こうに海が見える道（イメージ）"><img src="images/hero-4.jpg" alt="畑のあいだの道と海" loading="lazy"></div>
-  <div class="sl" data-cap="木々に囲まれた道（イメージ）"><img src="images/hero-5.jpg" alt="木々に囲まれた道路" loading="lazy"></div>
+  <div class="sl on" data-cap="海を渡る橋" data-sub="北部・小さな島へ渡るドライブ"><img src="images/hero-1.jpg" fetchpriority="high" alt="海にかかる長い橋と小島"></div>
+  <div class="sl" data-cap="海沿いの一本道" data-sub="東海岸・窓の外はずっと海"><img src="images/hero-2.jpg" loading="lazy" alt="海沿いのカーブした道路"></div>
+  <div class="sl" data-cap="白い砂浜のビーチ" data-sub="西海岸・泳げる浜へ寄り道"><img src="images/hero-6.jpg" loading="lazy" alt="白い砂浜とエメラルドグリーンの海、浜に置かれたカヌー"></div>
+  <div class="sl" data-cap="高台からの眺め" data-sub="展望台から海と町を見下ろす"><img src="images/hero-7.jpg" loading="lazy" alt="高台から見渡す青い海と海沿いの町"></div>
+  <div class="sl" data-cap="赤瓦の集落" data-sub="石垣と赤瓦の家並みを歩いて散策"><img src="images/hero-8.jpg" loading="lazy" alt="珊瑚の石垣と赤瓦の家が並ぶ白い道"></div>
+  <div class="sl" data-cap="畑の向こうに海が見える道" data-sub="南部・さとうきび畑を抜けて"><img src="images/hero-4.jpg" loading="lazy" alt="さとうきび畑のあいだの道と遠くの海"></div>
+  <div class="sl" data-cap="木々に囲まれた道" data-sub="やんばる・森のトンネルを走る"><img src="images/hero-5.jpg" loading="lazy" alt="木々に囲まれた道路"></div>
   <div class="hcopy">
    <span class="badge">那覇空港から車で10分・無料送迎</span>
    <h1><span>那覇空港から、</span><br><span>家族で島の旅へ。</span></h1>
    <p class="lead">保険もチャイルドシートも込みの料金。到着ロビーでお待ちしています。</p>
    <div class="cta"><a class="btn btn-c" href="#reserve">空き状況を確認する</a><a class="btn btn-o" href="#cars">車種と料金を見る</a></div>
   </div>
-  <span class="hero-photo-note">写真はAI生成イメージ</span>
-  <div class="hcap"><span class="t" id="cap">海を渡る橋（イメージ）</span><div class="dots" id="dots"></div></div>
+  <span class="hero-photo-note">写真はイメージです（AI生成と、ぱくたその素材）</span>
+  <div class="hcap"><div class="t" id="cap"><span class="no">01 / 07</span><b>海を渡る橋</b><small>北部・小さな島へ渡るドライブ</small></div><div class="dots" id="dots"></div></div>
  </section>
 <div class="pf-path"><a href="#cars"><img src="images/fleet-compact.webp" alt="" loading="lazy" decoding="async">車種と料金 →</a>
 <a href="#flow"><img src="images/owner.jpg" alt="" loading="lazy" decoding="async">空港から出発まで →</a>
@@ -434,7 +438,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <a class="logo" href="#top" style="color:#fff"><span><b>ゆいまーるレンタカー</b><small>YUIMAARU RENT-A-CAR</small></span></a>
    <nav><a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">ドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
   </div>
-  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</span></div>
+  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。写真はAI生成イメージと、ぱくたそ・Unsplashの参考素材です。</span></div>
  </div>
 </footer>
 
@@ -457,14 +461,14 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  /* 1. トップの写真を一定時間で自動切り替え */
  const DUR=6000,sl=[...document.querySelectorAll('.hero .sl')],dots=document.getElementById('dots'),cap=document.getElementById('cap');
  let cur=0,timer;
- sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=()=>go(i);dots.appendChild(b)});
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目：'+s.dataset.cap);b.onclick=()=>go(i);dots.appendChild(b)});
  const bs=[...dots.children];
  function go(n){
   sl[cur].classList.remove('on');bs[cur].classList.remove('on');
   cur=(n+sl.length)%sl.length;
   sl[cur].querySelector('img').loading='eager';
   sl[cur].classList.add('on');bs[cur].classList.add('on');
-  cap.style.opacity=0;setTimeout(()=>{cap.textContent=sl[cur].dataset.cap;cap.style.opacity=1},400);
+  cap.style.opacity=0;setTimeout(()=>{const d=sl[cur].dataset,p=x=>String(x).padStart(2,'0');cap.querySelector('.no').textContent=p(cur+1)+' / '+p(sl.length);cap.querySelector('b').textContent=d.cap;cap.querySelector('small').textContent=d.sub;cap.style.opacity=1},400);
   sl[(cur+1)%sl.length].querySelector('img').loading='eager';
   clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
  }

@@ -1,5 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>cap</title>
-<style>html,body{margin:0;background:#000;color:#fff;font:12px monospace}#b{width:1440px;height:810px;overflow:hidden}#b img{width:100%;height:100%;object-fit:cover;display:block}</style></head>
-<body><div id="b"><img id="i"></div><div id="s">loading</div>
-<script>const q=new URLSearchParams(location.search),i=document.getElementById('i');i.style.objectPosition=q.get('pos')||'50% 50%';
-i.onload=()=>{document.title='READY';document.getElementById('s').textContent='READY '+i.naturalWidth+'x'+i.naturalHeight};i.onerror=()=>{document.getElementById('s').textContent='ERROR'};i.src=q.get('src');</script></body></html>

@@ -18,12 +18,30 @@
 **English**: Photorealistic photo in Okinawa, Japan. Bright sunshine, clear blue sky, emerald-green sea, tropical plants. All people are Japanese. Shot on a full-frame camera. No readable license plates, no logos, no text, no signage.
 
 ## トップの自動切り替え写真(横長 16:9、1920×1080)
-下側に文字が重なるので、空や海を上半分に入れてください。
+ドライブで行ける場所の違いが分かるように、7枚を6秒ずつ切り替えています。右下に「01 / 07」と場所の名前・ひとことが出ます。
+下側に文字が重なるので、空や海を上半分に入れてください。人物を入れるなら日本人で。
+
+| 順番 | ファイル | 場所 | いまの写真 |
+|---|---|---|---|
+| 1 | `hero-1.jpg` | 海を渡る橋 | AI生成 |
+| 2 | `hero-2.jpg` | 海沿いの一本道 | AI生成 |
+| 3 | `hero-6.jpg` | 白い砂浜のビーチ | ぱくたそ(撮影 tkcymd) |
+| 4 | `hero-7.jpg` | 高台からの眺め(展望台) | ぱくたそ(撮影 tkcymd) |
+| 5 | `hero-8.jpg` | 赤瓦の集落 | ぱくたそ(撮影 x-urara-x、竹富島) |
+| 6 | `hero-4.jpg` | 畑の向こうに海が見える道 | AI生成 |
+| 7 | `hero-5.jpg` | 木々に囲まれた道(やんばる) | AI生成 |
+
+ぱくたその写真は、商用利用可・クレジット表記不要のフリー素材です(2026-12-20 に配布ページで確認)。仮の写真なので、自分で生成した写真やお店で撮った写真に差し替えてかまいません。
+
 - `hero-1.jpg`: A long bridge over turquoise sea leading to a small island, a white compact car driving on it, seen from a beach.
 - `hero-2.jpg`: A straight coastal road with the ocean on one side, a white rental car driving away, summer afternoon.
-- `hero-3.jpg`: A small cove with clear turquoise water and rocky cliffs in northern Okinawa.
+- `hero-6.jpg`: A white sand beach with emerald-green shallow water and a few kayaks on the sand, wide view, big blue sky.
+- `hero-7.jpg`: A panoramic view from a hilltop lookout over a wide turquoise bay and a small seaside town, wide blue sky.
+- `hero-8.jpg`: A quiet village lane with coral-stone walls and red-tiled Okinawan houses, white sand road, blue sky.
 - `hero-4.jpg`: A rural road between sugarcane fields with the ocean in the distance.
 - `hero-5.jpg`: A road lined with palm trees and fukugi trees, dappled sunlight.
+
+`hero-3.jpg`(入り江)はいまは使っていません。切り替えに戻すときは index.html の `.hero .sl` を1行増やしてください。
 
 ## 特長・店主
 - `owner.jpg`(正方形): A smiling Japanese couple in their 50s wearing polo shirts, the owners of a small rental car shop, standing in front of a white car.
