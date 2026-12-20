@@ -61,11 +61,14 @@ body.dopen header{color:var(--ink)}
 body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
 body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
-/* hero (海沿いを走る車のコマ送り。48枚を自動でくり返し再生) */
-.hero{position:relative;height:calc(100svh - var(--sb,0px));min-height:580px;overflow:hidden;color:#fff;background:#083f77 url(frames/poster.jpg) center bottom/cover no-repeat}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,32,52,.55) 0%,rgba(6,32,52,.42) 42%,rgba(6,32,52,.1) 64%,rgba(6,32,52,0) 78%,rgba(6,32,52,.2) 100%)}
-.hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));right:24px;top:clamp(104px,16vh,170px)}
+/* hero (自動で切り替わる写真) */
+.hero{position:relative;height:100svh;min-height:580px;overflow:hidden;color:#fff;background:var(--deep)}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .sl.on{opacity:1;z-index:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,40,60,.45) 0%,rgba(8,40,60,0) 28%,rgba(8,40,60,0) 42%,rgba(8,40,60,.72) 100%)}
+.hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));right:24px;bottom:clamp(110px,15vh,160px)}
 .hcopy .badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--deep);font-family:var(--fz-h);font-weight:700;font-size:14px;border-radius:999px;padding:4px 16px;opacity:0;animation:fade 1s .2s forwards}
 .hcopy h1{font-size:clamp(30px,4.6vw,56px);margin-top:16px;line-height:1.45;text-shadow:0 2px 20px rgba(0,0,0,.25)}
 .hcopy h1 span{display:inline-block;opacity:0;transform:translateY(20px);animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
@@ -75,10 +78,12 @@ body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes fade{to{opacity:1}}
 .hero-photo-note{position:absolute;z-index:3;left:14px;bottom:10px;padding:3px 8px;border-radius:3px;background:rgba(11,58,82,.82);color:#fff;font-size:11px;line-height:1.5}
-.pp{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:34px;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;color:#fff;font-size:12.5px;line-height:1;letter-spacing:.06em;background:rgba(8,40,60,.6);backdrop-filter:blur(4px);padding:9px 14px;border-radius:99px}
-.pp svg{width:12px;height:12px}
-.pp .play{display:none}.pp.paused .play{display:block}.pp.paused .pause{display:none}
-.static .pp{display:none}
+.hcap{position:absolute;z-index:3;right:max(24px,calc((100% - 1160px)/2));bottom:40px;display:flex;align-items:center;gap:16px;font-size:13px}
+.hcap .t{display:flex;align-items:center;gap:6px;transition:opacity .6s}
+.hcap .t::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid #fff;background:transparent;cursor:pointer;transition:background .4s,transform .4s}
+.dots button.on{background:#fff;transform:scale(1.15)}
 
 /* 共通 */
 .sec{padding:clamp(84px,10vw,128px) 0}
@@ -208,7 +213,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
   .spots{grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .spots figure.a{grid-column:span 2;grid-row:auto;min-height:320px}
   .access{grid-template-columns:1fr}
-  .pp{bottom:24px;right:14px;padding:7px 12px}
+  .hcap .t{display:none}
   .stage::after{background:linear-gradient(0deg,rgba(8,40,60,.9) 0%,rgba(8,40,60,.45) 55%,rgba(8,40,60,.2) 100%)}
   .step{align-items:flex-end;padding-bottom:20svh}
   .stage .head{top:96px}.clock{top:150px}
@@ -230,7 +235,7 @@ footer .copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .stage .bg img{transform:none!important;transition:none!important}
+  .hero .sl img,.stage .bg img{transform:none!important;transition:none!important}
   .hcopy *{animation:none!important;opacity:1!important;transform:none!important}
   .rv,.step .box{opacity:1;transform:none;transition:none}
   .route .car-ic{transition:none}
@@ -272,15 +277,19 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
 <main id="top">
  <section class="hero" aria-label="ゆいまーるレンタカー">
-  <canvas id="cv" role="img" aria-label="海沿いの道を走る車を上空から見た映像"></canvas>
+  <div class="sl on" data-cap="海を渡る橋（イメージ）"><img src="images/hero-1.jpg" fetchpriority="high" alt="海にかかる長い橋と小島"></div>
+  <div class="sl" data-cap="海沿いの一本道（イメージ）"><img src="images/hero-2.jpg" alt="海へ続く道路" loading="lazy"></div>
+  <div class="sl" data-cap="青い海の入り江（イメージ）"><img src="images/hero-3.jpg" alt="青い海の入り江" loading="lazy"></div>
+  <div class="sl" data-cap="畑の向こうに海が見える道（イメージ）"><img src="images/hero-4.jpg" alt="畑のあいだの道と海" loading="lazy"></div>
+  <div class="sl" data-cap="木々に囲まれた道（イメージ）"><img src="images/hero-5.jpg" alt="木々に囲まれた道路" loading="lazy"></div>
   <div class="hcopy">
    <span class="badge">那覇空港から車で10分・無料送迎</span>
    <h1><span>那覇空港から、</span><br><span>家族で島の旅へ。</span></h1>
    <p class="lead">保険もチャイルドシートも込みの料金。到着ロビーでお待ちしています。</p>
    <div class="cta"><a class="btn btn-c" href="#reserve">空き状況を確認する</a><a class="btn btn-o" href="#cars">車種と料金を見る</a></div>
   </div>
-  <span class="hero-photo-note">映像はイメージです（Pexelsの素材）</span>
-  <button class="pp" id="pp" type="button" aria-label="動きを止める"><svg class="pause" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg><svg class="play" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg><span>一時停止</span></button>
+  <span class="hero-photo-note">写真はAI生成イメージ</span>
+  <div class="hcap"><span class="t" id="cap">海を渡る橋（イメージ）</span><div class="dots" id="dots"></div></div>
  </section>
 <div class="pf-path"><a href="#cars"><img src="images/fleet-compact.webp" alt="" loading="lazy" decoding="async">車種と料金 →</a>
 <a href="#flow"><img src="images/owner.jpg" alt="" loading="lazy" decoding="async">空港から出発まで →</a>
@@ -425,7 +434,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <a class="logo" href="#top" style="color:#fff"><span><b>ゆいまーるレンタカー</b><small>YUIMAARU RENT-A-CAR</small></span></a>
    <nav><a href="#cars">車種と料金</a><a href="#flow">ご利用の流れ</a><a href="#drive">ドライブコース</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
   </div>
-  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。トップの映像はPexelsの素材です。</span></div>
+  <div class="copy"><span>© YUIMAARU RENT-A-CAR (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・料金は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</span></div>
  </div>
 </footer>
 
@@ -445,39 +454,22 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  m.addEventListener('click',()=>{const o=d.classList.toggle('open');document.body.classList.toggle('dopen',o);m.setAttribute('aria-expanded',o)});
  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');document.body.classList.remove('dopen');m.setAttribute('aria-expanded',false)}));
 
- /* 1. トップ: 海沿いを走る車のコマ送り(48枚を自動でくり返し再生。最後の数枚と最初の数枚をなじませてあるので、つなぎ目が分からない) */
- document.documentElement.style.setProperty('--sb',sh+'px');
- const N=48,FPS=25,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp',SEA='#083f77';
- const cv=document.getElementById('cv'),ctx=cv.getContext&&cv.getContext('2d'),pp=document.getElementById('pp');
- const imgs=new Array(N);let loaded=0,failed=0,frame=0,playing=false,visible=true,userPaused=false,last=0,raf=0;
- const staticMode=reduce||shot||!ctx;
- if(staticMode)document.body.classList.add('static');
- const one=(i,cb)=>{const im=new Image();im.decoding='async';im.onload=()=>{imgs[i]=im;cb(true)};im.onerror=()=>cb(false);im.src=PATH(i)};
- one(0,ok=>{if(ok){loaded++;size()}else failed++;
-  if(staticMode)return;                                   /* 動きを減らす設定では1枚目だけを止めて表示 */
-  let qi=1,active=0;const MAX=6;
-  const next=()=>{while(active<MAX&&qi<N){const i=qi++;active++;one(i,ok=>{ok?loaded++:failed++;active--;tick();next()})}};
-  next();tick()});
- /* 全部そろってから再生する(途中で止まって見えないように) */
- function tick(){if(loaded+failed<N)return;if(failed){document.body.classList.add('static');return}update()}
- function size(){const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw()}
- function draw(){const im=imgs[frame]||imgs[0];if(!im)return;
-  const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
-  let s=Math.max(W/iw,H/ih);
-  s=Math.min(s,Math.max(W/(iw*.6),H/ih*.5));           /* 縦長の画面では拡大しすぎない(車と海が入る幅を残す) */
-  const dw=iw*s,dh=ih*s,dx=(W-dw)/2,dy=H-dh;            /* 車は写真の下の方にいるので、下をそろえる */
-  if(dy>0){ctx.fillStyle=SEA;ctx.fillRect(0,0,W,dy+2)}
-  ctx.drawImage(im,dx,dy,dw,dh);
-  if(dy>0){const fh=dh*.14,g=ctx.createLinearGradient(0,dy,0,dy+fh);g.addColorStop(0,SEA);g.addColorStop(1,'rgba(8,63,119,0)');ctx.fillStyle=g;ctx.fillRect(0,dy-1,W,fh+1)}
+ /* 1. トップの写真を一定時間で自動切り替え */
+ const DUR=6000,sl=[...document.querySelectorAll('.hero .sl')],dots=document.getElementById('dots'),cap=document.getElementById('cap');
+ let cur=0,timer;
+ sl.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'枚目');b.onclick=()=>go(i);dots.appendChild(b)});
+ const bs=[...dots.children];
+ function go(n){
+  sl[cur].classList.remove('on');bs[cur].classList.remove('on');
+  cur=(n+sl.length)%sl.length;
+  sl[cur].querySelector('img').loading='eager';
+  sl[cur].classList.add('on');bs[cur].classList.add('on');
+  cap.style.opacity=0;setTimeout(()=>{cap.textContent=sl[cur].dataset.cap;cap.style.opacity=1},400);
+  sl[(cur+1)%sl.length].querySelector('img').loading='eager';
+  clearTimeout(timer);if(!reduce&&!shot)timer=setTimeout(()=>go(cur+1),DUR);
  }
- function loop(t){raf=requestAnimationFrame(loop);if(t-last<1000/FPS-2)return;last=t;frame=(frame+1)%N;draw()}
- function update(){if(staticMode||loaded<N)return;const want=visible&&!userPaused&&!document.hidden;
-  if(want&&!playing){playing=true;last=performance.now();raf=requestAnimationFrame(loop)}
-  else if(!want&&playing){playing=false;cancelAnimationFrame(raf)}}
- new IntersectionObserver(es=>{visible=es[0].isIntersecting;update()},{threshold:0}).observe(hero);   /* 画面の外では止める */
- document.addEventListener('visibilitychange',update);
- addEventListener('resize',size);
- pp.addEventListener('click',()=>{userPaused=!userPaused;pp.classList.toggle('paused',userPaused);pp.querySelector('span').textContent=userPaused?'再生':'一時停止';pp.setAttribute('aria-label',userPaused?'動きを再生する':'動きを止める');update()});
+ go(0);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else if(!reduce)timer=setTimeout(()=>go(cur+1),DUR)});
 
  /* 季節で料金を切り替え */
  const sb=[...document.querySelectorAll('#season button')],prs=[...document.querySelectorAll('.car .pr b')];
