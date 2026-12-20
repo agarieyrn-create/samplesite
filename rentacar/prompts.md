@@ -17,13 +17,21 @@
 
 **English**: Photorealistic photo in Okinawa, Japan. Bright sunshine, clear blue sky, emerald-green sea, tropical plants. All people are Japanese. Shot on a full-frame camera. No readable license plates, no logos, no text, no signage.
 
-## トップの自動切り替え写真(横長 16:9、1920×1080)
-下側に文字が重なるので、空や海を上半分に入れてください。
-- `hero-1.jpg`: A long bridge over turquoise sea leading to a small island, a white compact car driving on it, seen from a beach.
-- `hero-2.jpg`: A straight coastal road with the ocean on one side, a white rental car driving away, summer afternoon.
-- `hero-3.jpg`: A small cove with clear turquoise water and rocky cliffs in northern Okinawa.
-- `hero-4.jpg`: A rural road between sugarcane fields with the ocean in the distance.
-- `hero-5.jpg`: A road lined with palm trees and fukugi trees, dappled sunlight.
+## トップの動く映像(コマ送りのループ)
+トップは写真の切り替えをやめて、海沿いの道を走る車を上空から撮った映像を、48枚のコマ送りで自動でくり返す形にしました(2026-12-20)。
+- 中身: `frames/f000.webp`〜`f047.webp`(800×450、合計約1.6MB)と、読み込み前に出す `frames/poster.jpg`
+- 1秒25コマで約2秒のループ。最後の24コマと最初の24コマを少しずつ重ねてあるので、つなぎ目で景色が跳ねません。車の位置もそろえてあります
+- 元の映像: Pexels の動画 ID 4115657(海沿いの道路を走る黒い車をドローンで横から追った映像)の 12.6〜15.4秒あたり。沖縄と同じ左側通行に見えるよう、左右を反転しています
+- ライセンス: Pexels License(商用利用可・クレジット表記不要・加工可。素材のまま再販売すること、写っている人や物が商品を推薦しているように見せることは不可)。2026-12-20 に確認
+- 画面の外に出たとき・タブを切り替えたときは止まります。右下の「一時停止」ボタンでも止められます。「動きを減らす」設定の端末では1枚目の静止画だけを表示します
+- 文字は海の上(画面の上側)に置き、車が隠れないようにしています
+
+### 映像を差し替えるとき
+1. 横から車を追いかけた、カメラがあまり揺れない映像を選ぶ(車が画面の下の方にいるもの)
+2. 2〜3秒分を1コマずつ書き出し、最後の数コマと最初の数コマを重ねてなじませる(この作業はClaudeに頼めます)
+3. `frames/` のファイルを同じ名前で置き換える。枚数が変わるときは index.html の `const N=48` を合わせる
+
+もとの `images/hero-1.jpg`〜`hero-5.jpg` は残してありますが、いまは使っていません。
 
 ## 特長・店主
 - `owner.jpg`(正方形): A smiling Japanese couple in their 50s wearing polo shirts, the owners of a small rental car shop, standing in front of a white car.
