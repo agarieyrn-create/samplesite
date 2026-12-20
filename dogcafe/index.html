@@ -60,7 +60,7 @@ body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
 body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* ===== 子犬が走り続けるコマ送り(自動再生・ループ) ===== */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#7fb2e2 url(frames/poster.jpg) 70% 50%/cover no-repeat}
+.hero{position:relative;height:calc(100vh - var(--sb,0px));height:calc(100svh - var(--sb,0px));min-height:560px;overflow:hidden;background:#7fb2e2 url(frames/poster.jpg) 70% 50%/cover no-repeat}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,50,80,.38),rgba(20,50,80,.12) 42%,transparent 60%)}
 .cap{position:absolute;z-index:2;left:max(6vw,24px);top:50%;transform:translateY(-50%);width:min(520px,44vw);color:#fff;text-shadow:0 2px 18px rgba(10,30,60,.35)}
@@ -417,7 +417,7 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const shot=location.search.includes('shot');
  const hd=document.getElementById('hd'),mb=document.getElementById('mbar');
- const sh=document.querySelector('.sample').offsetHeight;
+ const sh=document.querySelector('.sample').offsetHeight;document.documentElement.style.setProperty('--sb',sh+'px');
 
  /* ===== 1. 子犬が走り続けるコマ送り(36枚を自動でくり返し再生) ===== */
  const N=36,FPS=30,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp';
