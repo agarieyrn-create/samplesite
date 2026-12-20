@@ -40,7 +40,7 @@
 ### 仮写真の注意点
 - `birthday.jpg`: 犬がかぶっている飾りに英語の文字があります。
 - `seat-terrace.jpg`: 後ろに人の脚が少し写っています(顔は写っていません)。
-- `entrance.jpg`: 扉の横に小さな番号の札があります。
+- `entrance.jpg`: 入口の足元に玄関マットがあります(文字はありません)。
 - 人物の顔が写った写真は使っていません。人物を入れるときは日本人のモデル写真にしてください。
 
 ### 写真の一覧と生成プロンプト(GPT Image など)
@@ -48,7 +48,7 @@
 
 | ファイル名 | 比率 | 内容 | プロンプト |
 |---|---|---|---|
-| entrance.jpg | 3:4 | 入口 | 水色の木の扉が開いた白い壁のカフェの入口、足洗い場とリード用フック、扉からのぞく柴犬 / light blue wooden door of a white cafe, dog foot-wash station, shiba inu peeking out |
+| entrance.jpg | 3:4 | 入口 | 白い板張りの壁と赤い木の扉のカフェの入口、足洗い場とリード用フック、入口で寝そべる柴犬 / cafe entrance with white wooden walls and a red door, dog foot-wash station, shiba inu lying at the doorway |
 | view.jpg | 4:3 | 海が見える席 | 窓の外に青い海が見えるカウンター席、木の椅子 / counter seats facing the blue ocean through large windows |
 | deck.jpg | 4:3 | テラス | 屋根つきの木のデッキのテラス席、ヤシの木と海 / covered wooden deck terrace with palm trees and sea |
 | seat-terrace.jpg | 4:3 | テラス席 | テラスのテーブルの横で伏せるゴールデンレトリバー / golden retriever lying beside a terrace table |
@@ -64,4 +64,4 @@
 | rule.jpg | 4:5 | ご利用ルール | こちらを見上げる小型犬、明るい背景 / small dog looking up, bright background |
 
 ### 仮写真の出典(Pexels の写真ID)
-entrance 30044236 / view 18946629 / deck 6567347 / seat-terrace 15175097 / seat-counter 10114820 / seat-inside 21782909 / menu-iced 40461783 / menu-latte 12670701 / menu-dogbowl 8434637 / menu-cookie 13419673 / birthday 26866239 / walk-morning 24860710 / walk-evening 1509237 / rule 24014245
+entrance 16664939 / view 18946629 / deck 6567347 / seat-terrace 15175097 / seat-counter 10114820 / seat-inside 21782909 / menu-iced 40461783 / menu-latte 12670701 / menu-dogbowl 8434637 / menu-cookie 13419673 / birthday 26866239 / walk-morning 24860710 / walk-evening 1509237 / rule 24014245
