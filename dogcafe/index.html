@@ -211,8 +211,9 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
   .cap p{font-size:14.5px;margin-top:10px;line-height:1.85}
   .cap .acts{margin-top:18px}
   .cap .acts .btn{padding:11px 18px;font-size:13.5px}
-  .hint{bottom:14px;font-size:12px;padding:5px 14px 4px}
-  .meter{top:calc(72px + 50px);bottom:auto;right:16px}
+  .hint{bottom:auto;top:136px;font-size:12px;padding:5px 14px 4px}
+  .load{top:88px;left:auto;right:16px;transform:none}
+  .meter{top:88px;bottom:auto;left:16px;right:auto}
   .meter .bar{width:70px}
   .collage{grid-template-rows:150px 150px}
   .info{grid-template-columns:84px 1fr}
@@ -480,10 +481,9 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
   const dw=iw*s,dh=ih*s,fx=.70;                     /* 子犬は画面の右寄り(70%)にいる */
   let dx=W/2-fx*dw;dx=Math.min(0,Math.max(W-dw,dx));
   let dy=portrait?Math.max(0,(H*.42)-dh*.55):(H-dh)/2;
-  if(portrait&&edge){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,edge.top);g.addColorStop(Math.max(.01,dy/H),edge.top);g.addColorStop(Math.min(.99,(dy+dh)/H),edge.bottom);g.addColorStop(1,'#efe5d3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  if(portrait&&edge){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,edge.top);g.addColorStop(Math.max(.01,dy/H),edge.top);g.addColorStop(Math.min(.99,(dy+dh)/H),'#efe5d3');g.addColorStop(1,'#efe5d3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   ctx.drawImage(im,dx,dy,dw,dh);
-  if(portrait&&edge){const fh=Math.min(90*Math.min(devicePixelRatio||1,2),dh*.25),g2=ctx.createLinearGradient(0,dy+dh-fh,0,dy+dh+2);g2.addColorStop(0,'rgba(239,229,211,0)');g2.addColorStop(1,edge.bottom);ctx.fillStyle=g2;ctx.fillRect(0,dy+dh-fh,W,fh+2);
-   const k=Math.min(1,(140*Math.min(devicePixelRatio||1,2))/Math.max(1,H-dy-dh)),g3=ctx.createLinearGradient(0,dy+dh,0,H);g3.addColorStop(0,edge.bottom);g3.addColorStop(k,'#efe5d3');g3.addColorStop(1,'#f3ebdd');ctx.fillStyle=g3;ctx.fillRect(0,dy+dh,W,H-dy-dh)}
+  if(portrait&&edge){const SAND='#efe5d3',fh=dh*.16,g2=ctx.createLinearGradient(0,dy+dh-fh,0,dy+dh+2);g2.addColorStop(0,'rgba(239,229,211,0)');g2.addColorStop(1,SAND);ctx.fillStyle=g2;ctx.fillRect(0,dy+dh-fh,W,fh+2);ctx.fillStyle=SAND;ctx.fillRect(0,dy+dh,W,H-dy-dh)}
  }
  let raf=0;
  function onSeq(){raf=0;const r=seq.getBoundingClientRect(),total=seq.offsetHeight-innerHeight;
