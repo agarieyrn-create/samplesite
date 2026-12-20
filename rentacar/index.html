@@ -62,9 +62,9 @@ body.dopen .menu i:first-child{transform:translateY(4px) rotate(45deg)}
 body.dopen .menu i:last-child{transform:translateY(-4px) rotate(-45deg)}
 
 /* hero (海沿いを走る車のコマ送り。48枚を自動でくり返し再生) */
-.hero{position:relative;height:calc(100svh - var(--sb,0px));min-height:580px;overflow:hidden;color:#fff;background:#0d335c url(frames/poster.jpg) center bottom/cover no-repeat}
+.hero{position:relative;height:calc(100svh - var(--sb,0px));min-height:580px;overflow:hidden;color:#fff;background:#083f77 url(frames/poster.jpg) center bottom/cover no-repeat}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,32,52,.62) 0%,rgba(6,32,52,.5) 40%,rgba(6,32,52,.16) 66%,rgba(6,32,52,0) 80%,rgba(6,32,52,.22) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(6,32,52,.55) 0%,rgba(6,32,52,.42) 42%,rgba(6,32,52,.1) 64%,rgba(6,32,52,0) 78%,rgba(6,32,52,.2) 100%)}
 .hcopy{position:absolute;z-index:3;left:max(24px,calc((100% - 1160px)/2));right:24px;top:clamp(104px,16vh,170px)}
 .hcopy .badge{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--deep);font-family:var(--fz-h);font-weight:700;font-size:14px;border-radius:999px;padding:4px 16px;opacity:0;animation:fade 1s .2s forwards}
 .hcopy h1{font-size:clamp(30px,4.6vw,56px);margin-top:16px;line-height:1.45;text-shadow:0 2px 20px rgba(0,0,0,.25)}
@@ -447,7 +447,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 
  /* 1. トップ: 海沿いを走る車のコマ送り(48枚を自動でくり返し再生。最後の数枚と最初の数枚をなじませてあるので、つなぎ目が分からない) */
  document.documentElement.style.setProperty('--sb',sh+'px');
- const N=48,FPS=25,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp',SEA='#0d335c';
+ const N=48,FPS=25,PATH=i=>'frames/f'+String(i).padStart(3,'0')+'.webp',SEA='#083f77';
  const cv=document.getElementById('cv'),ctx=cv.getContext&&cv.getContext('2d'),pp=document.getElementById('pp');
  const imgs=new Array(N);let loaded=0,failed=0,frame=0,playing=false,visible=true,userPaused=false,last=0,raf=0;
  const staticMode=reduce||shot||!ctx;
@@ -468,7 +468,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   const dw=iw*s,dh=ih*s,dx=(W-dw)/2,dy=H-dh;            /* 車は写真の下の方にいるので、下をそろえる */
   if(dy>0){ctx.fillStyle=SEA;ctx.fillRect(0,0,W,dy+2)}
   ctx.drawImage(im,dx,dy,dw,dh);
-  if(dy>0){const fh=dh*.14,g=ctx.createLinearGradient(0,dy,0,dy+fh);g.addColorStop(0,SEA);g.addColorStop(1,'rgba(13,51,92,0)');ctx.fillStyle=g;ctx.fillRect(0,dy-1,W,fh+1)}
+  if(dy>0){const fh=dh*.14,g=ctx.createLinearGradient(0,dy,0,dy+fh);g.addColorStop(0,SEA);g.addColorStop(1,'rgba(8,63,119,0)');ctx.fillStyle=g;ctx.fillRect(0,dy-1,W,fh+1)}
  }
  function loop(t){raf=requestAnimationFrame(loop);if(t-last<1000/FPS-2)return;last=t;frame=(frame+1)%N;draw()}
  function update(){if(staticMode||loaded<N)return;const want=visible&&!userPaused&&!document.hidden;
