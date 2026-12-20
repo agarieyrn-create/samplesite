@@ -426,7 +426,8 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
  const imgs=new Array(N);let loaded=0,failed=0,frame=0,edge=null,playing=false,visible=true,userPaused=false,last=0,raf=0;
  const staticMode=reduce||shot||!ctx;
  if(shot)document.body.classList.add('shot');
- if(staticMode){document.body.classList.add('static');load.remove()}
+ if(staticMode){document.body.classList.add('static');load.remove();
+  if(ctx){const im=new Image();im.onload=()=>{imgs[0]=im;sampleEdge(im);size()};im.src=PATH(0)}}   /* 止めた1枚だけ描く */
  else{
   let qi=0,active=0;const MAX=6;
   const next=()=>{while(active<MAX&&qi<N){const i=qi++;active++;const im=new Image();im.decoding='async';
@@ -443,7 +444,7 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
   const avg=y=>{const d=x.getImageData(0,y,48,1).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;return`rgb(${r/n|0},${g/n|0},${b/n|0})`};
   edge={top:avg(0)}}catch(e){edge=null}}
  function size(){const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);draw()}
- function draw(){if(staticMode)return;const im=imgs[frame]||imgs[0];if(!im)return;
+ function draw(){const im=imgs[frame]||imgs[0];if(!im)return;
   const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,portrait=W/H<1;
   let s=Math.max(W/iw,H/ih);
   if(portrait)s=Math.min(s,W/(iw*.56));             /* スマホ縦長: 横幅の56%(子犬と少しの余白)は必ず入れる */
@@ -467,6 +468,7 @@ footer .copy{font-size:12px;color:#7d8d95;margin-top:10px}
   pp.addEventListener('click',()=>{userPaused=!userPaused;pp.classList.toggle('paused',userPaused);pp.querySelector('span').textContent=userPaused?'再生':'一時停止';pp.setAttribute('aria-label',userPaused?'動きを再生する':'動きを止める');update()});
   size();
  }
+ addEventListener('resize',()=>{if(staticMode)size()});
 
  /* ===== 2. ヘッダー・下部ボタン ===== */
  const onS=()=>{const y=scrollY;hd.style.top=Math.max(0,sh-y)+'px';const end=hero.offsetHeight*.7;
