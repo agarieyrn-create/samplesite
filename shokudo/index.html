@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
 </script>
 <style>
 :root{
@@ -263,7 +261,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
      <div class="sl" data-cap="日替わり定食" data-p="¥800"><img src="images/hero-2.jpg" alt="お盆にのった定食" loading="lazy"></div>
      <div class="sl" data-cap="カウンター席" data-p="おひとりでも"><img src="images/hero-3.jpg" alt="木のカウンターと器" loading="lazy"></div>
      <div class="sl" data-cap="おかずいろいろ" data-p="¥200〜"><img src="images/hero-4.jpg" alt="テーブルに並んだ料理" loading="lazy"></div>
-     <div class="sl" data-cap="夜は一杯も" data-p="〜20:00"><img src="images/hero-5.jpg" alt="提灯のある店内" loading="lazy"></div>
+     <div class="sl" data-cap="夜は一杯も" data-p="〜20:00"><img src="images/manpuku-evening.webp" alt="提灯のある店内" loading="lazy"></div>
      <div class="cap" id="cap">沖縄そば<small>¥650</small></div>
     </div>
     <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -316,7 +314,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="bg on"><img src="images/dcd5-6.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/dcd5-7.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/dcd5-8.webp" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/hero-5.jpg" data-u="1781440298737-442b32d4a96f" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/manpuku-dinner.webp" alt="" loading="lazy"></div>
    <div class="clock" aria-hidden="true"><i class="h" id="hh"></i><i class="m" id="mm"></i><b id="ct">6:00</b></div>
   </div>
   <div class="steps">
@@ -330,7 +328,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  <!-- 店主 -->
  <section class="sec" data-bg="#fbf3e4">
   <div class="wrap owner">
-   <div class="ph rv"><img src="images/owner.jpg" data-u="1758957097741-fea28cb227b4" data-w="1000" alt="厨房に立つ店主" loading="lazy"></div>
+   <div class="ph rv"><img src="images/manpuku-owner.webp" alt="厨房に立つ店主" loading="lazy"></div>
    <div>
     <div class="ttl rv" style="text-align:left;margin-bottom:0"><span class="en">OWNER</span><h2>母の味を、<br>そのまま続けています。</h2></div>
     <p class="rv d1">母がはじめたこの食堂を、20年前に継ぎました。味つけは、母が書いていたノートのとおりです。変えたのは、ご飯の大盛りを無料にしたことくらいです。</p>
@@ -350,7 +348,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    </div>
 
    <div class="access" id="access">
-    <div class="rv"><div class="ph"><img src="images/exterior.jpg" data-u="1780535029077-5e2c12d66550" data-w="1000" alt="お店の外観" loading="lazy"></div><div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E7%B3%B8%E6%BA%80%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div></div>
+    <div class="rv"><div class="ph"><img src="images/manpuku-exterior.webp" alt="お店の外観" loading="lazy"></div><div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E7%B3%B8%E6%BA%80%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div></div>
     <dl class="rv d1">
      <dt>店名</dt><dd>まんぷく食堂</dd>
      <dt>住所</dt><dd>沖縄県糸満市西崎 1-23（架空）</dd>
@@ -370,7 +368,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <footer>
  <a class="logo" href="#top"><span class="mk">福</span><span><b>まんぷく食堂</b></span></a>
  <nav><a href="#today">日替わり</a><a href="#menu">メニュー</a><a href="#day">食堂の一日</a><a href="#takeout">持ち帰り</a><a href="#access">アクセス</a></nav>
- <p class="copy">© manpuku shokudo (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
+ <p class="copy">© manpuku shokudo (sample)　このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真は架空の店舗や料理を表現したイメージです。一部にAI生成画像を使用しています。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-y" href="tel:0980000000">電話する</a><a class="btn btn-r" href="#menu">メニュー</a></div>
