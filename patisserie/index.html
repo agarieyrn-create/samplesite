@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <script>
-/* 写真の読み込み: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
 </script>
 <style>
 :root{
@@ -295,7 +293,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="wrap intro">
    <div class="ph rv">
     <img src="images/intro.jpg?v=20261215" alt="朝届いたいちご" loading="lazy">
-    <img class="sub" src="images/intro-sub.jpg" data-u="1627308595171-d1b5d67129c4" data-w="500" alt="いちごのケーキ" loading="lazy">
+    <img class="sub" src="images/komorebi-strawberry-prep.webp" alt="いちごのケーキ" loading="lazy">
    </div>
    <div>
     <span class="en rv" style="color:var(--berry);font-size:18px">About</span>
@@ -324,9 +322,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
  </section>
 <section class="story" id="story" aria-label="お菓子ができるまで">
   <div class="stage">
-   <div class="bg on"><img src="images/story-1.jpg" data-u="1519733870-f96bef9bc85f" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg on"><img src="images/komorebi-morning-batter.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/fbf1-8.webp" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/hero-1.jpg" data-u="1762117863153-6db91d93eb66" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/komorebi-open-counter.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/fbf1-7.webp" alt="" loading="lazy"></div>
    <div class="clock"><b id="clk">5:30</b><small id="clkl">仕込み</small></div>
    <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
@@ -381,8 +379,8 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="ttl rv"><span class="en">Eat in</span><h2>窓際で、焼きたてを。</h2><p>店内には8席のイートインがあります。</p></div>
    <div class="gal">
     <figure class="a rv"><img src="images/cafe-1.jpg" alt="窓際の席でくつろぐお客さま" loading="lazy"><figcaption>午後の窓際の席</figcaption></figure>
-    <figure class="rv d1"><img src="images/cafe-2.jpg" data-u="1769655103034-6a8abfa7523b" data-w="800" alt="皿にのったショートケーキ" loading="lazy" style="aspect-ratio:3/2"><figcaption>イートインはお皿でお出しします</figcaption></figure>
-    <figure class="rv d2"><img src="images/cafe-3.jpg" data-u="1495147466023-ac5c588e2e94" data-w="800" alt="色とりどりのタルト" loading="lazy" style="aspect-ratio:3/2"><figcaption>小さなタルトは5種類から</figcaption></figure>
+    <figure class="rv d1"><img src="images/komorebi-cafe-shortcake.webp" alt="皿にのったショートケーキ" loading="lazy" style="aspect-ratio:3/2"><figcaption>イートインはお皿でお出しします</figcaption></figure>
+    <figure class="rv d2"><img src="images/komorebi-cafe-tarts.webp" alt="色とりどりのタルト" loading="lazy" style="aspect-ratio:3/2"><figcaption>小さなタルトは5種類から</figcaption></figure>
    </div>
    <div class="eat">
     <div class="rv"><b>ドリンクセット</b><p>お好きなケーキに、コーヒーか紅茶を付けて +¥400。</p></div>
@@ -398,7 +396,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="ttl rv"><span class="en">Access</span><h2>営業時間・アクセス</h2></div>
    <div class="access">
     <div class="rv">
-     <div class="ph"><img src="images/exterior.jpg" data-u="1743512948548-1d80e5edf654" data-w="1000" alt="お店の外観" loading="lazy"></div>
+     <div class="ph"><img src="images/komorebi-storefront.webp" alt="お店の外観" loading="lazy"></div>
      <div class="map"><iframe title="地図" loading="lazy" src="https://maps.google.com/maps?q=%E6%B5%A6%E6%B7%BB%E5%B8%82%E5%BD%B9%E6%89%80&z=15&output=embed"></iframe></div>
     </div>
     <div class="rv d1">
@@ -425,7 +423,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <a class="logo" href="#top" style="color:#fff"><span><b>こもれび菓子店</b><small>Pâtisserie Komorebi</small></span></a>
    <nav><a href="#story">お菓子ができるまで</a><a href="#cakes">今日のケーキ</a><a href="#order">ホールケーキ</a><a href="#cafe">イートイン</a><a href="#access">アクセス</a></nav>
   </div>
-  <div class="copy"><span>© KOMOREBI (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</span></div>
+  <div class="copy"><span>© KOMOREBI (sample)</span><span>このサイトは制作サンプルです。店名・人物・住所・価格は架空です。写真は架空の店舗やお菓子を表現したイメージです。一部にAI生成画像を使用しています。</span></div>
  </div>
 </footer>
 
