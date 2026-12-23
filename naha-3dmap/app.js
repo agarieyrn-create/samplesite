@@ -15,6 +15,18 @@ const ORTHO = "https://api.plateauview.mlit.go.jp/tiles/plateau-ortho-2023/{z}/{
 // 標高(海抜)と、建物データの高さ(楕円体高)の差。429棟の足元と標高タイルを比べた中央値は31.24m
 const GEOID = 31.2;
 
+// 表示されないときの調べもの用：アドレスの最後に ?check を付けて開くと、3Dを使わずに各配信元につながるかだけを試す
+if (location.search === "?check") {
+  const img = u => new Promise((ok, ng) => { const m = new Image(); m.crossOrigin = "anonymous"; m.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 1; const g = c.getContext("2d"); g.drawImage(m, 0, 0); g.getImageData(0, 0, 1, 1); ok(); }; m.onerror = () => ng(Error("読めません")); m.src = u; });
+  const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(r.status); return r; };
+  const tile = async base => { const t = await (await get(base + "tileset.json")).json(); let u; (function w(n) { if (n.content && !(n.children || []).length) u ||= n.content.uri || n.content.url; (n.children || []).forEach(w); })(t.root); await (await get(base + u)).arrayBuffer(); };
+  const worker = () => new Promise((ok, ng) => { const w = new Worker(URL.createObjectURL(new Blob([`import("${window.CESIUM_BASE_URL}Workers/createVerticesFromHeightmap.js").then(()=>postMessage(1),()=>postMessage(0))`], { type: "text/javascript" })), { type: "module" }); w.onmessage = e => e.data ? ok() : ng(Error("読めません")); w.onerror = () => ng(Error("動きません")); });
+  const jobs = { "建物（箱型）": tile(LOD1), "建物（写真つき）": tile(LOD2), "地面の写真（高精細）": img(ORTHO.replace("{z}/{x}/{y}", "16/56012/27819")), "地面の写真（新しい）": img(GSI + "seamlessphoto/16/56012/27819.jpg"), "標準地図": img(GSI + "std/16/56012/27819.png"), "標高（細かい）": img(GSI + "dem5a_png/15/28006/13909.png"), "標高（広い）": img(GSI + "dem_png/14/14003/6954.png"), "地図の部品": worker(), "3D表示": (async () => { if (!document.createElement("canvas").getContext("webgl2")) throw Error("この端末では使えません"); })() };
+  document.body.innerHTML = "<h1 style='font-size:18px;margin:20px'>つながり具合の確認</h1><ul id='check' style='margin:20px;line-height:2'></ul>";
+  for (const [n, j] of Object.entries(jobs)) { const li = document.createElement("li"); li.textContent = n + "：確認中"; $("check").append(li); j.then(() => li.textContent = n + "：OK", e => li.textContent = n + "：だめ（" + e.message + "）"); }
+  return;
+}
+
 const phone = matchMedia("(max-width:720px),(max-height:480px)").matches || (matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 820);
 const D2R = Math.PI / 180;
 
