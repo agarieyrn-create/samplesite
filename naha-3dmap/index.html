@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>那覇市 3Dマップ</title>
+<meta name="description" content="国土交通省PLATEAUの建物データ約6万3千棟と国土地理院の航空写真・標高で作った、那覇市の3Dマップです。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d2b33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2b33'/%3E%3Cpath d='M5 26V14h7v12zM13 26V6h7v20zM21 26V17h6v9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="那覇市の3D地図"></div>
+
+<div id="progress" role="status"><i></i><span>地図を準備しています</span></div>
+
+<section id="side" class="panel">
+  <header>
+    <h1>那覇市 3Dマップ</h1>
+    <button id="about-open" type="button">このマップについて</button>
+  </header>
+  <div class="search">
+    <input id="q" type="search" placeholder="駅・学校・施設をさがす" autocomplete="off" enterkeyhint="search" aria-label="駅・学校・施設をさがす">
+    <ul id="hits" hidden></ul>
+  </div>
+  <div id="places-box">
+    <h2>行ってみる</h2>
+    <ul id="places"></ul>
+  </div>
+</section>
+
+<nav id="nav" aria-label="視点の操作">
+  <button id="n-north" type="button" title="北を上にする" aria-label="北を上にする"><svg viewBox="0 0 40 40" id="needle"><path d="M20 5l6 15H14z" fill="#c2452d"/><path d="M20 35l6-15H14z" fill="#8a979e"/></svg></button>
+  <button id="n-in" type="button" title="近づく" aria-label="近づく">＋</button>
+  <button id="n-out" type="button" title="遠ざかる" aria-label="遠ざかる">−</button>
+  <button id="n-tilt" type="button" class="txt">真上</button>
+  <button id="n-orbit" type="button" class="txt">回る</button>
+  <button id="n-home" type="button" class="txt">全体</button>
+</nav>
+
+<section id="tools" class="panel">
+  <div class="tool">
+    <label for="sun">太陽 <output id="sun-t"></output></label>
+    <input id="sun" type="range" step="5">
+    <label class="chk"><input id="shadow" type="checkbox">影</label>
+  </div>
+  <div class="tool">
+    <span class="cap">建物</span>
+    <div class="seg" id="mode" role="radiogroup" aria-label="建物の色">
+      <button type="button" data-v="photo" aria-pressed="true">写真</button>
+      <button type="button" data-v="height" aria-pressed="false">高さ</button>
+      <button type="button" data-v="lod" aria-pressed="false">細かさ</button>
+    </div>
+  </div>
+  <div class="tool">
+    <span class="cap">地面</span>
+    <div class="seg" id="ground" role="radiogroup" aria-label="地面の写真">
+      <button type="button" data-v="plateau" aria-pressed="true">高精細</button>
+      <button type="button" data-v="gsi" aria-pressed="false">新しい</button>
+      <button type="button" data-v="map" aria-pressed="false">地図</button>
+    </div>
+  </div>
+  <label class="chk"><input id="labels" type="checkbox" checked>地名</label>
+</section>
+
+<div id="legend" class="panel" hidden></div>
+
+<section id="info" class="panel" hidden>
+  <button id="info-x" type="button" aria-label="閉じる">×</button>
+  <h2></h2>
+  <dl></dl>
+</section>
+
+<div id="hint" hidden></div>
+
+<div id="tabs">
+  <button type="button" data-t="side">場所をさがす</button>
+  <button type="button" data-t="tools">太陽と表示</button>
+</div>
+
+<footer id="credit"><a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 PLATEAU</a>（那覇市 2020年度）を加工して作成・<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル</a><span id="cesium-credit"></span></footer>
+
+<dialog id="about">
+  <h2>このマップについて</h2>
+  <p>国土交通省のPLATEAU（プラトー）が公開している那覇市の3D都市モデルを、開くたびに読み込んで表示しています。建物は市全体で63,198棟です。</p>
+  <h3>場所によって細かさが違います</h3>
+  <dl>
+    <dt>国際通り・久茂地・県庁のまわりなど 4,919棟</dt>
+    <dd>屋根の形まで再現され、空から撮った写真が壁と屋根に貼られています。</dd>
+    <dt>それ以外の 58,279棟</dt>
+    <dd>土地の形をそのまま上に伸ばした箱型です。高さは航空測量の値、屋根の色は航空写真です。壁の写真はないので、屋根の写真から色を補っています。</dd>
+  </dl>
+  <p>「建物」を「細かさ」に切り替えると、どこが細かいモデルか色で分かります。</p>
+  <h3>気をつけること</h3>
+  <p>建物は2020年度に整備されたデータです。その後に建った建物や、取り壊された建物は反映されていません。橋・木・電線・モノレールの線路は立体になっていません。</p>
+  <p>地面の写真は2種類あります。「高精細」は細かく写っていますが、首里城は2019年の火災の前の姿です。「新しい」はそのあとに撮られた写真ですが、少しぼやけます。</p>
+  <h3>データの出どころ</h3>
+  <ul>
+    <li><a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">国土交通省 Project PLATEAU</a> 3D都市モデル（那覇市・2020年度）、航空写真（地面の「高精細」と屋根の色）。加工して作成</li>
+    <li><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院 地理院タイル</a> 全国最新写真（地面の「新しい」）、標高タイル、標準地図。標高は加工して利用</li>
+    <li>地図の表示：CesiumJS</li>
+  </ul>
+  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+
+<script>window.CESIUM_BASE_URL="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<script src="places.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
