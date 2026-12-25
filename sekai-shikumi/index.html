@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>世界のしくみ図解</title>
+<meta name="claude:search" content="漫画「ワンピース」の世界のつくりを、回して見られる3Dの図と短い文章で説明する非公式の解説ページ。4つの海、大陸、航路、風のない帯、航海のしくみ、空と海の底を10枚の図で順に読める。主な島を名前や海からさがせて、ネタバレの範囲を3段階で選べる。黄色い背景に青い地球儀の、明るい図鑑のような見た目。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--sun:#ffd23f;--ink:#17233b;--sub:#4a5670;--paper:#fff;--tint:#eef5ff;--line:#c9d5e8;--hot:#d9402b;--sea:#1769c2;--sb:env(safe-area-inset-bottom,0px);--w:min(410px,38vw)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sun);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(circle at 60% 40%,#fff3b8 0,#ffe173 34%,#ffd23f 70%)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul{margin:0;padding:0}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels>*{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;will-change:transform}
+.big{font-size:18px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 0 3px var(--ink),0 0 3px var(--ink),1.5px 1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px -1.5px 0 var(--ink)}
+.big small{display:block;font-size:13px}
+.pin{pointer-events:auto;display:flex;align-items:center;gap:5px;font-size:14px;line-height:1.2;color:var(--ink);padding:8px 6px;touch-action:none;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+.pin i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
+.pin.g i{background:#fff;border:3.5px solid var(--ink);box-shadow:0 0 0 1.5px #fff}
+.pin.mini span{visibility:hidden}
+.pin.on{z-index:3}.pin.on span{background:var(--ink);color:#fff;text-shadow:none;padding:3px 9px;border-radius:7px}.pin.on i{background:var(--hot);border-color:#fff}
+header{position:fixed;left:0;right:0;top:0;padding:10px 24px;background:var(--sun);border-bottom:2.5px solid var(--ink);display:flex;gap:12px;align-items:center;justify-content:space-between}
+h1{word-break:keep-all;font-size:clamp(21px,2.6vw,34px);line-height:1.15;font-weight:900}
+header p{font-size:13px;font-weight:700;line-height:1.4;margin-top:3px}
+#lvb{flex:none;min-height:44px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:4px 12px;font-size:13px;line-height:1.3;text-align:left}
+#lvb b{display:block;font-size:14px}
+#zoom{position:fixed;right:14px;top:92px;display:grid;gap:8px}
+#zoom button{width:44px;height:44px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;font-weight:900;font-size:22px;line-height:1;display:grid;place-items:center}
+#zoom svg{width:20px;height:20px}
+#card{position:fixed;left:24px;bottom:96px;width:var(--w);max-height:calc(100% - 210px);background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+#body{padding:16px 20px 4px;overflow-y:auto;overscroll-behavior:contain}
+#kind{font-size:13px;font-weight:700;color:var(--sub);line-height:1.4}
+#card h2{font-size:22px;line-height:1.3;font-weight:900;margin:2px 0 6px;text-wrap:balance}
+#more{padding:10px 0 6px}#more p{margin-bottom:9px}
+#more dl{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}#more dt{font-weight:700;color:var(--sub);font-size:14px;line-height:1.85}#more dd{margin:0}
+#nav{display:flex;align-items:center;gap:8px;padding:8px 12px 12px}
+#nav button{min-height:44px;border-radius:9px;font-weight:700;padding:0 14px}
+#next{background:var(--ink);color:#fff;margin-left:auto}#prev{border:2px solid var(--ink)}
+#prev:disabled{opacity:.3}#open{color:var(--sea);text-decoration:underline;text-underline-offset:3px;display:none}
+#dots{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+#tabs{position:fixed;left:24px;bottom:calc(24px + var(--sb));width:var(--w);display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);border-radius:12px;padding:4px;gap:4px}
+#tabs button{min-height:48px;color:#fff;font-weight:700;border-radius:9px;font-size:15px}
+#tabs [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+dialog{border:2.5px solid var(--ink);border-radius:16px;padding:0;color:var(--ink);background:var(--paper);width:min(620px,calc(100vw - 24px));max-height:min(780px,calc(100% - 40px));overflow:hidden}
+dialog::backdrop{background:rgba(23,35,59,.5)}
+.dlg{display:flex;flex-direction:column;max-height:min(775px,calc(100dvh - 46px))}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px 10px 20px;border-bottom:1.5px solid var(--line)}
+.dh h2{font-size:20px;font-weight:900;line-height:1.3}.dh button{min-width:64px;min-height:44px;font-weight:700;border:2px solid var(--ink);border-radius:9px}
+.db{padding:14px 20px 22px;overflow-y:auto;overscroll-behavior:contain}.db h3{font-size:17px;margin:20px 0 4px}.db h3:first-child{margin-top:0}.db li{margin:0 0 4px 1.2em}.db a{color:var(--sea);overflow-wrap:anywhere}.db p+p{margin-top:8px}
+.lv{display:grid;gap:10px;margin-top:12px}.lv button{border:2px solid var(--line);border-radius:12px;padding:12px 16px;text-align:left}.lv b{display:block;font-size:17px}.lv [aria-pressed=true]{border-color:var(--ink);background:#fff3b8}
+#q{width:100%;height:48px;border:2px solid var(--ink);border-radius:10px;padding:0 14px;font-size:16px;background:#fff}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}#chips button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);font-size:14px;font-weight:700}#chips [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#list{display:grid;gap:0}#list button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;padding:10px 4px;border-bottom:1.5px solid var(--line)}#list small{font-size:13px;color:var(--sub);align-self:center}#list span{grid-column:1/-1;font-size:14px;color:var(--sub);line-height:1.5}
+#hid{font-size:14px;color:var(--sub);padding:14px 4px 0}
+#no3d{position:fixed;inset:0 0 0 calc(var(--w) + 40px);display:grid;place-items:center;text-align:center;font-weight:700;padding:24px;pointer-events:none}
+@media(max-width:760px){
+ :root{--w:auto}
+ header{padding:7px 12px}h1{font-size:18px}header p{margin-top:1px}header p span{display:none}
+ #lvb{padding:3px 9px}#zoom{right:12px;top:84px}
+ #card{left:10px;right:10px;width:auto;bottom:calc(68px + var(--sb));max-height:62%;border-radius:14px}
+ #body{padding:10px 14px 0}#card h2{font-size:18px;margin:0 0 2px}#body>p{font-size:15px;line-height:1.55}#kind{display:none}
+ #card:not(.full) #more{display:none}#open{display:block}#nav{padding:4px 8px 8px}#nav button{padding:0 11px}
+ #tabs{left:10px;right:10px;width:auto;bottom:calc(8px + var(--sb))}
+ .big{font-size:16px}.pin{font-size:13px}
+ #no3d{inset:80px 16px 45%}
+ dialog{margin-bottom:10px}}
+@media(max-height:480px) and (orientation:landscape){:root{--w:44vw}header p{display:none}#card{left:10px;right:auto;width:44vw;bottom:66px;max-height:calc(100% - 118px)}#card:not(.full) #more{display:none}#open{display:block}#tabs{left:10px;right:auto;width:44vw;bottom:8px}#zoom{top:70px;grid-auto-flow:column}}
+</style></head><body>
+<canvas id="cv" aria-label="回して見られる世界の図"></canvas><div id="labels"></div>
+<header><div><h1>ワンピースの<wbr>世界のしくみ</h1><p>非公式の解説図<span>です。指やマウスで回せます。</span></p></div>
+<button id="lvb"><span>ネタバレ範囲</span><b id="lvt"></b></button></header>
+<div id="zoom"><button id="zi" aria-label="拡大">＋</button><button id="zo" aria-label="縮小">－</button><button id="zh" aria-label="見え方を元にもどす"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 2-4.5M6 1.5v4.2h4.2"/></svg></button></div>
+<p id="no3d">3Dの図を準備しています。説明は先に読めます。</p>
+<section id="card" aria-live="polite"><div id="body"><div id="kind">世界のしくみ</div><h2 id="ttl">帯が2本、世界を一周している</h2><p id="sum">縦の帯は大陸、横の帯は航路です。この2本が直角に交わり、残りの海を4つに分けます。</p><div id="more"></div></div>
+<div id="nav"><button id="prev">前へ</button><span id="dots"></span><button id="open" aria-expanded="false">くわしく</button><button id="next">次へ</button></div></section>
+<nav id="tabs"><button id="t1" aria-pressed="true">しくみ</button><button id="t2" aria-pressed="false">島をさがす</button><button id="t3" aria-pressed="false">資料</button></nav>
+<dialog id="dl" aria-label="ネタバレの範囲"><div class="dlg"><div class="dh"><h2>どこまで知っていますか？</h2><button data-x>閉じる</button></div><div class="db"><p>選んだ範囲より先に出てくる場所や説明は、隠しておきます。</p><div class="lv" id="lv"></div></div></div></dialog>
+<dialog id="di" aria-label="島をさがす"><div class="dlg"><div class="dh"><h2>島をさがす</h2><button data-x>閉じる</button></div><div class="db"><input id="q" type="search" placeholder="名前や特徴で検索（例：砂漠）" aria-label="島の検索" autocomplete="off"><div id="chips"></div><div id="list"></div><p id="hid"></p></div></div></dialog>
+<dialog id="ds" aria-label="資料"><div class="dlg"><div class="dh"><h2>この図について</h2><button data-x>閉じる</button></div><div class="db"><h3>非公式の解説です</h3><p>漫画「ONE PIECE」（作者：尾田栄一郎）の世界のつくりを、公開されている資料をもとに短くまとめました。作者、出版社、アニメの制作会社とは関係ありません。図は自作の簡単な形だけで、公式の地図や絵は使っていません。</p>
+<h3>点の見かた</h3><p>黒い点は、並び順や位置関係が資料にある場所です。白い輪は、どの海にあるかだけがわかる場所で、図の中の位置は推測です。黒い点も、細かい距離は目安です。</p>
+<h3>資料で食いちがう所、わからない所</h3><div id="diff"></div><h3>参考にした資料</h3><p>どれもファンや記事による二次資料です。原作の本文では確かめていません。先の話の内容が書かれているページもあります。</p><ul id="src" style="margin-top:8px"></ul></div></div></dialog>
+<style>@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=18bfc892) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-la-400.woff2?v=b89e5555) format("woff2");unicode-range:U+0-FF}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=8146f551) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-la-700.woff2?v=03116c61) format("woff2");unicode-range:U+0-FF}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=b7747bb2) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-la-900.woff2?v=81d5c076) format("woff2");unicode-range:U+0-FF}
+</style>
+<script src="three.min.js?v=128"></script>
+<script>
+// 解説の文章。lv = どこまで話を知っている人に見せるか (1:シャボンディ諸島まで 2:ワノ国まで 3:それ以降も)
+const LEVELS=[['シャボンディまで','航路の前半の終わり、シャボンディ諸島まで。はじめての人はここから。'],['ワノ国まで','後半の海の島も出します。'],['それ以降も','最近の話に出てくる場所も出します。']];
+const SEAS={east:'東の海',south:'南の海',north:'北の海',west:'西の海',first:'航路の前半',second:'航路の後半（新世界）',calm:'凪の帯',red:'赤い大陸',sky:'空の海',deep:'海の底'};
+// view: [経度, 緯度, 近さ]。hi: 明るく残す区画
+const STEPS=[
+{id:'shape',t:'帯が2本、世界を一周している',view:[-28,20,1],hi:null,
+ s:'縦の帯は大陸、横の帯は航路です。この2本が直角に交わり、残りの海を4つに分けます。',
+ d:['縦の帯は「赤い土の大陸（レッドライン）」。世界をぐるりと囲む、ただ1つの大陸です。','横の帯は「偉大なる航路（グランドライン）」。こちらも世界を一周する海の道です。','図は上下をまっすぐにそろえています。資料によっては、2本とも実際の北と南に対して斜めだとされています。帯の幅も、見やすいように太くしました。']},
+{id:'seas',t:'海は4つに分かれる',view:[-20,18,1],hi:['east','south','north','west'],
+ s:'東・西・南・北の海があり、名前は方角ですが、場所は4等分した1区画ずつです。',
+ d:['航路の前半をはさむのが東の海と南の海、後半をはさむのが北の海と西の海です。','となりの海へ行くにも、大陸か航路のどちらかが立ちふさがります。そのため人の行き来は少なく、海ごとに別の地域のようになっています。','東の海は、4つの中でいちばん穏やかで「最弱の海」と呼ばれています。']},
+{id:'halves',t:'航路は、前半と後半で別の海',view:[2,16,1],hi:['first','second'],arrows:'halves',
+ s:'大陸が航路を2か所で横切るので、航路は前半と後半に分かれます。後半が「新世界」です。',
+ d:['船は一方向に進みます。入り口から東へ進んで前半を抜け、大陸を越えて後半に入ります。','後半は、天気も海流も磁気も、前半よりさらに荒れるとされています。','回して裏側を見ると、大陸を越えるもう1つの場所が見えます。']},
+{id:'calm',t:'航路の両わきには風がない',view:[40,24,.86],hi:['calm'],
+ s:'航路をはさむ「凪の帯（カームベルト）」には風も海流もなく、帆船は動けなくなります。',
+ d:['しかも巨大な海の生き物「海王類」の巣なので、横から航路に入るのはとても危険です。','特別な石を船底に張って気配を消した船など、渡れるのは限られた人たちだけです。','つまりこの帯が、航路を守る壁の役目をしています。']},
+{id:'entry',t:'入り口は、山をのぼる海流',view:[8,10,.66],hi:['first','east','south','north','west'],arrows:'entry',
+ s:'4つの海の流れが「リヴァース・マウンテン」に集まり、山をのぼって航路へ流れ落ちます。',
+ d:['場所は、大陸と航路が交わる2か所のうちの片方です。','山には海ごとの水路があり、船は流れに乗って頂上まで運ばれ、下りの水路で航路の前半に出ます。','凪の帯を通らずに航路へ入れる、ほぼ唯一の道です。']},
+{id:'log',t:'ふつうの羅針盤は使えない',view:[72,12,.6],hi:['first'],arrows:'log',
+ s:'島がそれぞれ強い磁気を出すので、次の島の磁気を覚える「記録指針（ログポース）」で進みます。',
+ d:['島にしばらくいると、その島の磁気がたまり、針が次の島を指します。半日ほどの島もあれば、1年かかる島もあります。','1つの島だけを指し続ける「永久指針（エターナルポース）」もあり、行き先が決まっているときに使います。',{lv:2,t:'後半の海では磁気そのものが変わるため、針が3本ある指針を使い、どの島へ向かうかを選びます。'}]},
+{id:'routes',t:'道すじは7本ある',view:[88,12,1],hi:['first'],arrows:'routes',
+ s:'入り口から最初に選べる島は7つ。どれを選ぶかで、前半の旅の道すじが決まります。',
+ d:['針が島から島へつながっていくので、途中で別の道すじへ移るのは簡単ではありません。','7本は、前半の終わりで大陸の手前に集まるとされています。すべての道が1つになる場所を、後半の最後のほうとする資料もあります。','図の線の並びは、本数を示すための見本です。']},
+{id:'climate',t:'島ごとに、季節がちがう',view:[60,12,.7],hi:['first'],arrows:'climate',
+ s:'島は大きく春島・夏島・秋島・冬島の4種類。となりの島が真冬ということもあります。',
+ d:['それぞれの島の中にも四季があるので、組み合わせは16通りになります。','島の近くは天気が安定しますが、島と島の間では天気も風も読めません。','4種類に当てはまらない島もあります。']},
+{id:'cross',t:'大陸を越える道は2つ',view:[182,12,.66],hi:['first','second'],arrows:'cross',
+ s:'後半へ進むには、許可をもらって大陸の上を越えるか、海の底をくぐります。',
+ d:['上の道は、世界政府の許可が必要です。船は持って行けないので、反対側で別の船を用意します。','下の道は、船を特別な樹脂のまくで包んでもぐります。準備ができるのがシャボンディ諸島です。',{lv:2,t:'大陸の真下には魚人島があり、もぐる船はここを通って後半の海へ出ます。'}]},
+{id:'height',t:'世界は、空と海の底にも続く',cut:1,view:[-22,10,1],
+ s:'上空には雲の海が2段、海の底には深さ1万メートルの場所があります。横から切った図です。',
+ d:['7,000メートルの高さに「白海」、10,000メートルに「白々海」という雲の海があります。船で走れる雲と、歩ける雲があります。','空へ行く方法で実際に描かれたのは、海が柱のように吹き上がる「突き上げる海流」です。ほかの道もあると語られています。','大陸の高さは資料で確かめられなかったので、図の高さは目安です。',{lv:2,t:'海の底の魚人島は泡に包まれ、地上の大きな木の根が光と空気を届けています。'}]}];
+// p: 2=並び順や位置関係が資料にある 1=海だけわかる(位置は推測) 
+const ISLES=[
+['reverse','リヴァース・マウンテン','red',0,2,1,2,'','4つの海の流れが集まる山。航路の入り口です。'],
+['mary','マリージョア','red',180,5,1,2,'','大陸の上にある、世界政府の中心地。許可があれば、ここを通って後半へ越えられます。'],
+['dawn','ドーン島','east',52,50,1,1,'','東の海にある島。ゴア王国と、風車のある小さな村があります。'],
+['shells','シェルズタウン','east',34,40,1,1,'','海軍の支部が置かれた町です。'],
+['orange','オレンジの町','east',62,34,1,1,'','オルガン諸島にある港町です。'],
+['syrup','シロップ村','east',80,44,1,1,'','ゲッコー諸島にある、のどかな村です。'],
+['cocoyasi','ココヤシ村','east',100,33,1,1,'','コノミ諸島の村。みかん畑があります。'],
+['logue','ローグタウン','east',16,27,1,2,'','航路の入り口に近い大きな町。東の海から旅立つ船が立ち寄ります。'],
+['ohara','オハラ','west',318,-38,1,1,'','考古学の研究で知られた島です。'],
+['kano','花ノ国','west',286,-44,2,1,'','世界政府に加わっている、西の海の国です。'],
+['lvneel','ルブニール王国','north',310,42,1,1,'','探検家の出身地として伝わる国です。'],
+['flevance','フレバンス','north',276,36,2,1,'','白い鉱石を掘っていた国です。'],
+['torino','トリノ王国','south',112,-42,2,1,'','鳥と人が暮らす国。とても高い木があります。'],
+['baterilla','バテリラ','south',60,-36,2,1,'南国のように暖か','白い砂浜のある島です。'],
+['cactus','サボテン島','first',18,1,1,2,'','7本の道すじのうち、1本の最初の島。ウイスキーピークという町があります。'],
+['little','リトルガーデン','first',32,-3,1,2,'密林','大昔の生き物が残る島。指針がたまるまで1年かかるとされています。'],
+['drum','ドラム島','first',47,3,1,2,'冬島','一年を通して雪におおわれた島です。'],
+['sandy','サンディ島','first',62,-2,1,2,'夏島','ほとんどが砂漠の大きな島。アラバスタ王国があります。'],
+['jaya','ジャヤ','first',78,3,1,2,'春島','気候は穏やかですが、町は荒くれ者の集まる無法地帯です。'],
+['skypiea','スカイピア','sky',84,-1,1,2,'','高さ1万メートルの雲の海に浮かぶ国。歩ける雲の上に町があります。'],
+['long','ロングリングロングランド','first',99,-4,1,2,'','いくつもの島に見えて、海の下では1つにつながっています。'],
+['water7','ウォーターセブン','first',116,3,1,2,'','水路がめぐる、船づくりの町です。'],
+['enies','エニエス・ロビー','first',129,-4,1,2,'夜がない','裁判所のある政府の島。一日中明るいままです。'],
+['triangle','魔の三角地帯','first',144,2,1,2,'深い霧','島ではなく、いつも霧に包まれた海域です。'],
+['sabaody','シャボンディ諸島','first',163,-3,1,2,'','巨大な木々の集まりでできた諸島。海の底へもぐる船の準備をする場所です。'],
+['amazon','アマゾン・リリー','calm',138,-13,2,1,'','女性だけが暮らす島。凪の帯の中にあります。'],
+['impel','インペルダウン','calm',152,13,2,1,'','海の中へ深くのびる、政府の監獄です。'],
+['fishman','魚人島','deep',180,-6,2,2,'','大陸の真下、深さ1万メートルにある、泡に包まれた島です。'],
+['punk','パンクハザード','second',198,3,2,2,'炎と氷に二分','燃える土地と凍った土地が、1つの島に同居しています。'],
+['dress','ドレスローザ','second',214,-3,2,2,'','高い岩の壁に囲まれた王国です。'],
+['zou','ゾウ','second',230,3,2,2,'','巨大な象の背中にある国。動き続けるので指針では着けません。図の位置は一例です。'],
+['cake','ホールケーキアイランド','second',248,-4,2,1,'','お菓子にあふれた国の、中心の島です。'],
+['wano','ワノ国','second',270,2,2,2,'地域ごとにちがう','高いがけに囲まれ、長く外との行き来を閉ざしてきた国です。'],
+['egg','エッグヘッド','second',285,-5,3,2,'冬島（中は暖かい）','ワノ国の南東。研究所のある島で、設備で島の中を暖めています。'],
+['elbaf','エルバフ','second',298,1,3,2,'場所ごとにちがう','ワノ国の東。巨大な木の上に、巨人族の国があります。'],
+['hachi','ハチノス','second',256,5,3,1,'','「海賊島」とも呼ばれる、海賊たちの拠点です。'],
+['lode','水先星島','second',326,4,3,2,'','記録指針でたどれる最後の島。ワノ国の北東の方角です。'],
+['laugh','ラフテル','second',341,-2,3,1,'','航路の果ての島。指針をたどるだけでは着けません。']
+].map(a=>({id:a[0],n:a[1],sea:a[2],lon:a[3],lat:a[4],lv:a[5],p:a[6],c:a[7],s:a[8]}));
+const DIFF=[
+['2本の帯の向き','赤道と子午線に沿うと説明する資料と、実際の北と南に対して斜めだとする資料があります。この図は見やすさを優先し、まっすぐに描きました。'],
+['7本の道すじが集まる所','前半の終わりとする資料と、後半の終わり近くの島とする資料があります。前半の終わりで集まる形で描きました。'],
+['空への道','吹き上がる海流のほかに、高い山を通る道などが語られています。実際に描かれたのは海流だけとされています。'],
+['大陸の高さ','はっきりした数字を見つけられませんでした。断面図の高さは目安です。'],
+['最後の島の位置','後半の海にあると見られていますが、確かな位置は不明です。図の点は推測です。']];
+const SRC=[
+['Grand Line（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Grand_Line'],['Blue Planet（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Blue_Planet'],['New World（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/New_World'],['Fish-Man Island（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Fish-Man_Island'],['地理（One Piece Wiki、日本語）','https://onepiece.fandom.com/ja/wiki/%E5%9C%B0%E7%90%86'],['ONE PIECE世界の地理（アニヲタWiki）','https://w.atwiki.jp/aniwotawiki/pages/54303.html'],['ONE PIECEの地理（Weblio）','https://www.weblio.jp/content/ONE+PIECE%E3%81%AE%E5%9C%B0%E7%90%86'],['グランドラインの解説（ciatr）','https://ciatr.jp/topics/316010'],['ワンピースの地理（RENOTE）','https://renote.net/articles/18495'],['気象・自然現象まとめ（RENOTE）','https://renote.net/articles/323699'],['海（ワンピース wiki）','https://wikiwiki.jp/one-piece/%E6%B5%B7'],['Sky Ocean（Sportskeeda、英語）','https://wiki.sportskeeda.com/one-piece/sky-ocean-one-piece'],['The World Map of One Piece（MyAnimeList、英語）','https://myanimelist.net/featured/805/The_World_Map_of_One_Piece'],['One Piece Map Explained（Otakus Notes、英語）','https://otakusnotes.com/one-piece-map-explained/'],['Grand Line（Wikipedia、英語）','https://en.wikipedia.org/wiki/Grand_Line']];
+
+{
+const $=i=>document.getElementById(i),T=window.THREE,D=Math.PI/180,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const calmMo=matchMedia('(prefers-reduced-motion: reduce)');
+let lv=1,mode='step',si=0,cur=null,full=false;
+try{lv=Math.min(3,Math.max(1,+localStorage.getItem('sekai.lv')||1))}catch(e){}
+const shown=()=>ISLES.filter(i=>i.lv<=lv);
+const pos=(lat,lon,r=1)=>new T.Vector3(Math.cos(lat*D)*Math.sin(lon*D)*r,Math.sin(lat*D)*r,Math.cos(lat*D)*Math.cos(lon*D)*r);
+
+/* ---------- 3D ---------- */
+let G=null;
+function start3d(){
+ const gl=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true,powerPreference:'high-performance'});
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,40),globe=new T.Group(),cut=new T.Group();scene.add(globe,cut);
+ const INK=0x17233b,uT={value:0},hi=Array(7).fill(1),uH={value:hi.slice()};
+ const CEL=`vec3 cel(vec3 c,vec3 n){float l=dot(n,normalize(vec3(-.5,.75,.6)));return mix(c*vec3(.66,.72,.9),mix(c,min(c*1.08+.05,1.),smoothstep(.72,.75,l)),smoothstep(.02,.06,l));}`;
+ const VS=`varying vec3 N,P;varying vec2 U;void main(){U=uv;P=position;N=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+ // 区画: 0東 1南 2北 3西 4前半 5後半 6凪
+ const seaM=new T.ShaderMaterial({uniforms:{uT,uH},vertexShader:VS,fragmentShader:CEL+`varying vec3 N,P;uniform float uT;uniform float uH[7];
+ void main(){vec3 p=normalize(P);float la=degrees(asin(clamp(p.y,-1.,1.))),lo=degrees(atan(p.x,p.z)),a=abs(la);float e=step(0.,lo),n=step(0.,la);
+ vec3 c;float h;if(a<9.){c=mix(vec3(.36,.30,.74),vec3(1.,.97,.86),e);h=e>.5?uH[4]:uH[5];float w=sin(lo*1.1-uT*2.2+sin(la*.9)*1.2)*sin(la*1.7+lo*.13);c=mix(c,mix(c*1.35,vec3(.98,.80,.42),e),step(.72,w));}
+ else if(a<17.){c=vec3(.70,.90,.93);h=uH[6];}
+ else{if(e>.5){if(n>.5){c=vec3(.13,.62,.93);h=uH[0];}else{c=vec3(.06,.70,.63);h=uH[1];}}else{if(n>.5){c=vec3(.22,.42,.86);h=uH[2];}else{c=vec3(.10,.50,.62);h=uH[3];}}
+  float w=sin(la*2.6+sin(lo*.35+la*.2)*1.6+uT*.35)*sin(lo*.42+la*1.3);c=mix(c,c*1.18+.05,step(.86,w));}
+ float b=min(abs(a-9.),abs(a-17.));c=mix(vec3(.09,.14,.23),c,smoothstep(.12,.42,b));
+ c=mix(mix(vec3(dot(c,vec3(.3,.5,.2))),c,.6)*.5+vec3(.40,.43,.47),c,h);gl_FragColor=vec4(cel(c,normalize(N)),1.);}`});
+ const sg=new T.SphereGeometry(1,96,64);globe.add(new T.Mesh(sg,seaM));
+ const inkM=new T.MeshBasicMaterial({color:INK,side:T.BackSide}),o=new T.Mesh(sg,inkM);o.scale.setScalar(1.014);globe.add(o);
+ const flat=(c,op=1)=>new T.ShaderMaterial({uniforms:{c:{value:new T.Color(c)},op:{value:op}},transparent:op<1,depthWrite:op===1,vertexShader:VS,fragmentShader:CEL+`varying vec3 N,P;uniform vec3 c;uniform float op;void main(){gl_FragColor=vec4(cel(c,normalize(N)),op);}`});
+ // 大陸: 世界を一周する、無地の帯
+ function band(g,k){const n=220,P=[],I=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,q=.066+.010*Math.sin(t*7)+.006*Math.sin(t*17+1),y=Math.sin(t),z=Math.cos(t);for(const[x,r]of[[-q-k,.97],[-q-k,1.05+k],[q+k,1.05+k],[q+k,.97]])P.push(x,y*r,z*r);if(i<n)for(let j=0;j<3;j++){const a=i*4+j;I.push(a,a+1,a+4,a+1,a+5,a+4)}}const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(P,3));b.setIndex(I);const u=b.toNonIndexed();u.computeVertexNormals();return u}
+ const lm=flat(0xe8674a);globe.add(new T.Mesh(band(0,0),lm));
+ const lo=new T.Mesh(band(0,.011),inkM);globe.add(lo);
+ // 流れる矢印
+ const flows=[];
+ function flow(par,pts,c,r=.012,head=1){const cu=new T.CatmullRomCurve3(pts),m=new T.ShaderMaterial({uniforms:{uT,c:{value:new T.Color(c)},L:{value:cu.getLength()}},vertexShader:VS,fragmentShader:`varying vec2 U;varying vec3 N,P;uniform float uT,L;uniform vec3 c;void main(){float d=fract(U.x*L*7.-uT*.9);gl_FragColor=vec4(mix(c,vec3(1.),step(.72,d)),1.);}`});
+  par.add(new T.Mesh(new T.TubeGeometry(cu,Math.max(24,pts.length*8),r,8),m),new T.Mesh(new T.TubeGeometry(cu,Math.max(24,pts.length*8),r+.005,8),inkM));
+  if(head){const h=new T.Mesh(new T.ConeGeometry(r*3,r*7,14),flat(c)),h2=new T.Mesh(new T.ConeGeometry(r*3+.008,r*7+.02,14),inkM),e=cu.getPoint(1),d=cu.getTangent(1).normalize();for(const x of[h,h2]){x.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);x.position.copy(e).addScaledVector(d,r*2);par.add(x)}}}
+ const line=(la0,lo0,la1,lo1,r=1.03,up=0,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n;return pos(la0+(la1-la0)*t,lo0+(lo1-lo0)*t,r+up*Math.sin(t*Math.PI))});
+ const dot=(par,p,c,s=.024)=>{const g=new T.SphereGeometry(s,18,12),a=new T.Mesh(g,flat(c)),b=new T.Mesh(g,inkM);b.scale.setScalar(1.25);for(const m of[a,b]){m.position.copy(p);par.add(m)}};
+ const AR={};const grp=(k,f)=>{const g=new T.Group();f(g);g.visible=false;globe.add(g);AR[k]=g};
+ grp('halves',g=>{flow(g,line(0,12,0,166),0xd9402b,.016);flow(g,line(0,192,0,346),0xffb300,.016)});
+ grp('entry',g=>{for(const[a,b]of[[32,26],[-32,26],[32,-26],[-32,-26]])flow(g,[pos(a,b,1.02),pos(a*.66,b*.6,1.03),pos(a*.3,b*.24,1.09),pos(a*.12,b*.09,1.12)],0x36c5f4,.012);flow(g,[pos(0,3,1.12),pos(0,9,1.07),pos(0,18,1.03),pos(0,34,1.03)],0xd9402b,.017)});
+ grp('log',g=>{const P=[[1,42],[-3,60],[3,79],[-1,98]];P.forEach((p,i)=>{dot(g,pos(...p,1.015),0xffffff,.028);if(i<3){const a=P[i],b=P[i+1],d=2.4;flow(g,line(a[0],a[1]+d,b[0],b[1]-d,1.03,.07),0xd9402b,.009)}})});
+ const G2=new T.Group();{const s=[0,212];dot(G2,pos(...s,1.015),0xffffff,.028);for(const b of[[6,232],[0,240],[-6,230]]){dot(G2,pos(...b,1.015),0xffb300,.022);flow(G2,line(s[0],s[1]+3,b[0],b[1]-2.4,1.03,.06),0xffb300,.008)}}G2.visible=false;globe.add(G2);
+ const RC=[0xd9402b,0xef7d22,0x9a6a00,0x23934a,0x1769c2,0x5b45c0,0xb0368f];
+ grp('routes',g=>{for(let k=0;k<7;k++){const f=(k-3)*2.35,n=26,p=[];for(let i=0;i<=n;i++){const t=i/n;p.push(pos(f*Math.min(1,Math.sin(t*Math.PI)*1.9)+Math.sin(t*19+k)*.35,5+t*165,1.025))}flow(g,p,RC[k],.0065,0)}});
+ grp('climate',g=>{[[2,30,0xf58fb5],[-2,46,0xffffff],[2,62,0xffb300],[-2,78,0xd9702b]].forEach(([a,b,c])=>dot(g,pos(a,b,1.02),c,.045))});
+ grp('cross',g=>{flow(g,[pos(4,166,1.04),pos(4,172,1.11),pos(4,180,1.15),pos(4,188,1.11),pos(4,195,1.04)],0xffb300,.012);flow(g,[pos(-5,164,1.04),pos(-5,171,1.02),pos(-5,174.2,1.0)],0x36c5f4,.012,0);flow(g,[pos(-5,185.8,1.0),pos(-5,189,1.02),pos(-5,197,1.04)],0x36c5f4,.012)});
+ // 断面図 (高さ1万メートル = .62)
+ const H=.62;{const box=(w,h,d,x,y,z,m)=>{const g=new T.BoxGeometry(w,h,d),a=new T.Mesh(g,m);a.position.set(x,y,z);cut.add(a);const e=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:INK}));e.position.copy(a.position);cut.add(e);return a};
+  for(const s of[-1,1])box(.82,H,.6,s*.59,-H/2,0,flat(s<0?0x36a9e6:0x5b6fd8));
+  box(2,.13,.6,0,-H-.145,0,flat(0xc9a56a));
+  const sh=new T.Shape();sh.moveTo(-.18,-H+.12);sh.lineTo(.18,-H+.12);sh.lineTo(.12,.26);sh.lineTo(-.12,.26);const g=new T.ExtrudeGeometry(sh,{depth:.6,bevelEnabled:false});g.translate(0,0,-.3);cut.add(new T.Mesh(g,lm),new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:INK})));
+  const pill=(w,y,x)=>{const s=new T.Shape(),r=.035;s.moveTo(-w/2+r,-r);s.lineTo(w/2-r,-r);s.absarc(w/2-r,0,r,-Math.PI/2,Math.PI/2);s.lineTo(-w/2+r,r);s.absarc(-w/2+r,0,r,Math.PI/2,Math.PI*1.5);const g=new T.ExtrudeGeometry(s,{depth:.5,bevelEnabled:false,curveSegments:8});g.translate(x,y,-.25);cut.add(new T.Mesh(g,flat(0xffffff)),new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:INK})))};pill(.95,H*.7,-.42);pill(.8,H,-.55);
+  dot(cut,new T.Vector3(0,-H-.02,.2),0xffb300,.05);
+  flow(cut,[new T.Vector3(-.78,.02,.32),new T.Vector3(-.78,H*.35,.32),new T.Vector3(-.78,H*.56,.32)],0xd9402b,.016);
+  flow(cut,[new T.Vector3(-.5,.02,.33),new T.Vector3(-.46,-H*.5,.33),new T.Vector3(-.36,-H*.88,.33),new T.Vector3(-.18,-H*.98,.33)],0xffb300,.013);
+  flow(cut,[new T.Vector3(.1,-H*.98,.33),new T.Vector3(.3,-H*.92,.33),new T.Vector3(.46,-H*.5,.33),new T.Vector3(.5,-.04,.33)],0xffb300,.013);
+  cut.position.y=-.06}
+ cut.visible=false;
+
+ // 見る向き
+ const V={yaw:-.5,pit:.35,d:1},Q={yaw:-.5,pit:.35,d:1};let W=1,Hh=1,fit=5,cx=0,cy=0,dirty=true,moving=false,slow=0,pr=1;
+ function size(){W=innerWidth;Hh=innerHeight;pr=Math.min(devicePixelRatio||1,2,Math.sqrt(2600000/(W*Hh)))*(slow?.75:1);gl.setPixelRatio(pr);gl.setSize(W,Hh,false);cam.aspect=W/Hh;layout()}
+ function layout(){const c=$('card').getBoundingClientRect(),wide=c.right<W*.72;let x0=0,x1=W,y0=84,y1=c.top-6;if(wide){x0=c.right;y0=wide&&Hh<480?8:60;y1=Hh-20}if(full&&!wide)y1=Math.max(y1,y0+120);const w=x1-x0,h=Math.max(120,y1-y0);cx=(x0+x1)/2-W/2;cy=(y0+y1)/2-Hh/2;
+  const t=Math.tan(cam.fov*D/2),need=1.12;fit=Math.max(need/(t*h/Hh),need/(t*w/Hh));cam.setViewOffset(W,Hh,-cx,-cy,W,Hh);cam.updateProjectionMatrix();dirty=true}
+ const near=(a,b)=>{let d=(a-b)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return b+d};
+ function go(lon,lat,d){Q.yaw=near(lon*D,V.yaw);Q.pit=lat*D;Q.d=d;if(calmMo.matches)Object.assign(V,Q);dirty=true}
+ function scene_(st,island){const c=!!(st&&st.cut);if(c!==cut.visible){cut.visible=c;globe.visible=!c;V.yaw=(st?st.view[0]:0)*D*(c?1:1)}for(const k in AR)AR[k].visible=!!st&&st.arrows===k;G2.visible=!!st&&st.arrows==='log'&&lv>1;
+  const ord=['east','south','north','west','first','second','calm'];ord.forEach((k,i)=>hi[i]=!st||!st.hi||st.hi.includes(k)?1:0);if(calmMo.matches)uH.value=hi.slice();dirty=true}
+ // ラベル
+ const LB=$('labels');let items=[];
+ function add(txt,small,p,o={}){const e=o.isle?el('button','pin'+(o.isle.p<2?' g':'')):el('div','big');if(o.isle){e.append(el('i'),el('span','',txt));e.onclick=ev=>{if(!drag)pick(o.isle)};e.setAttribute('aria-label',txt)}else{e.append(document.createTextNode(txt));if(small)e.append(el('small','',small))}LB.append(e);items.push({e,p,o,w:0,h:0})}
+ function labels(st){LB.textContent='';items=[];const A=(t,s,la,lo,r=1.04)=>add(t,s,pos(la,lo,r),{});
+  if(mode==='isle'){for(const i of shown())add(i.n,'',pos(i.lat,i.lon,i.sea==='sky'?1.17:i.sea==='red'?1.06:1.012),{isle:i})}
+  else if(st.cut){const C=(t,s,x,y,z=.3)=>add(t,s,new T.Vector3(x,y-.06,z),{all:1});C('白々海','高さ 10,000m',.2,H+.02,.25);C('白海','高さ 7,000m',.42,H*.7+.02,.25);C('海面','0m',.66,.03);C('赤い大陸','高さは目安',0,.08);C('前半の海','',-.72,-H*.45);C('後半の海','',.72,-H*.45);C(lv>1?'魚人島':'海の底の道','深さ 10,000m',0,-H-.19)}
+  else{const q={shape:()=>{A('赤い大陸','レッドライン',52,0,1.07);A('偉大なる航路','グランドライン',0,-48);A('赤い大陸','',52,180,1.07);A('偉大なる航路','グランドライン',0,60);A('偉大なる航路','',0,150)},
+   seas:()=>{A('東の海','イーストブルー',42,44);A('南の海','サウスブルー',-42,44);A('北の海','ノースブルー',42,-44);A('西の海','ウエストブルー',-42,-44);A('東の海','',42,130);A('南の海','',-42,130);A('北の海','',42,-130);A('西の海','',-42,-130)},
+   halves:()=>{A('前半の海','東へ進む',13,40);A('新世界','航路の後半',13,-42);A('前半の海','',13,105);A('新世界','',13,-105);A('大陸を越える','',20,180,1.07);A('入り口','',24,0,1.07)},
+   calm:()=>{for(const l of[42,130,-50,-130]){A('凪の帯','風がない',13,l);A('凪の帯','風がない',-13,l);A('偉大なる航路','',0,l)}},
+   entry:()=>{A('リヴァース・マウンテン','航路の入り口',13,0,1.14);A('東の海','',36,30);A('南の海','',-36,30);A('北の海','',36,-30);A('西の海','',-36,-30);A('前半の海へ','',-7,33)},
+   log:()=>{A('いまの島','磁気をためる',-7,42);A('次の島','',9,60);A('その次の島','',-6,79);if(lv>1)A('後半は針が3本','',14,226)},
+   routes:()=>{A('7本の道すじ','',15,88);A('入り口','',14,4,1.07);A('大陸の手前','',14,172)},
+   climate:()=>{A('春島','',11,30);A('冬島','',-11,46);A('夏島','',11,62);A('秋島','',-11,78)},
+   cross:()=>{A('上を越える道','許可が必要',19,180,1.1);A('海の底をくぐる道',lv>1?'魚人島を通る':'船をまくで包む',-17,180,1.06);A('前半の海','',2,152);A('新世界','',2,208)}}[st.id];q&&q()}
+  for(const i of items){i.w=i.e.offsetWidth;i.h=i.e.offsetHeight}dirty=true}
+ const v3=new T.Vector3(),dir=new T.Vector3();
+ function place(){const zr=$('zoom').getBoundingClientRect(),boxes=[[zr.left-4,zr.top,zr.right,zr.bottom]];const L=items.map(i=>{v3.copy(i.p);let f=1;if(!i.o.all){dir.copy(cam.position).sub(v3).normalize();f=dir.dot(v3.clone().normalize())}v3.project(cam);return{i,f,x:(v3.x+1)/2*W,y:(1-v3.y)/2*Hh}});
+  L.sort((a,b)=>(b.i.o.isle===cur&&cur?1:0)-(a.i.o.isle===cur&&cur?1:0)||(b.i.o.isle?.p||0)-(a.i.o.isle?.p||0)||b.f-a.f);
+  for(const l of L){const{i,x,y}=l,e=i.e,isl=i.o.isle,vis=l.f>(isl?.12:.2);if(!vis){e.style.visibility='hidden';continue}e.style.visibility='visible';const X=isl?x-13:Math.max(6,Math.min(W-i.w-6,x-i.w/2)),Y=y-i.h/2;e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;const b=[X,Y+5,X+i.w,Y+i.h-5],hit=boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]),out=X+i.w>W||X<-4;
+   if(isl){const on=isl===cur;e.classList.toggle('on',on);e.classList.toggle('mini',!on&&(hit||out));boxes.push(hit&&!on?[x-9,y-9,x+9,y+9]:b)}else{if(hit)e.style.visibility='hidden';else boxes.push(b)}}}
+ let last=0,acc=0,cnt=0;
+ function frame(t){requestAnimationFrame(frame);if(document.hidden)return;const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;const k=1-Math.exp(-dt*6);let mv=false;for(const a in V){const d=Q[a]-V[a];if(Math.abs(d)>.0004){V[a]+=d*k;mv=true}else V[a]=Q[a]}
+  for(let i=0;i<7;i++){const d=hi[i]-uH.value[i];if(Math.abs(d)>.004){uH.value[i]+=d*k;mv=true}else uH.value[i]=hi[i]}
+  const an=!calmMo.matches;if(an)uT.value+=dt;if(!mv&&!dirty&&!an)return;
+  if(!slow&&raw<.5){acc+=raw;if(++cnt>90){if(acc/cnt>.04){slow=1;size()}acc=cnt=0}}
+  const r=fit*V.d;cam.position.set(Math.sin(V.yaw)*Math.cos(V.pit),Math.sin(V.pit),Math.cos(V.yaw)*Math.cos(V.pit)).multiplyScalar(r+(cut.visible?0:.0));cam.lookAt(0,0,0);o.scale.setScalar(1+.012*Math.pow(Math.min(1.1,V.d),2.6));cam.updateMatrixWorld();gl.render(scene,cam);if(mv||dirty)place();dirty=false}
+ // 指とマウス
+ const cv=$('cv'),pt=new Map();let drag=false,pd=0,sx=0,sy=0;
+ const dn=e=>{if(e.isPrimary)pt.clear();pt.set(e.pointerId,[e.clientX,e.clientY]);drag=false;sx=e.clientX;sy=e.clientY;pd=0;if(e.currentTarget===cv)cv.setPointerCapture(e.pointerId)};
+ const mvv=e=>{const p=pt.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)drag=true;
+  if(pt.size>=2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d;return}if(!drag)return;const s=.0052*Math.min(1,V.d+.1);Q.yaw-=dx*s;Q.pit=Math.max(-1.35,Math.min(1.35,Q.pit+dy*s));if(cut.visible){Q.yaw=Math.max(-.85,Math.min(.85,Q.yaw));Q.pit=Math.max(-.1,Math.min(.6,Q.pit))}V.yaw=Q.yaw;V.pit=Q.pit;dirty=true};
+ const upp=e=>{pt.delete(e.pointerId);pd=0};
+ const zoom=f=>{Q.d=Math.max(.42,Math.min(1.35,Q.d*f));dirty=true};
+ cv.addEventListener('pointerdown',dn);LB.addEventListener('pointerdown',dn);addEventListener('pointermove',mvv);addEventListener('pointerup',upp);addEventListener('pointercancel',upp);
+ for(const x of[cv,LB])x.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0016))},{passive:false});
+ cv.addEventListener('webglcontextlost',e=>{e.preventDefault();$('no3d').hidden=false});cv.addEventListener('webglcontextrestored',()=>{$('no3d').hidden=true;size()});
+ addEventListener('resize',size);new ResizeObserver(()=>layout()).observe($('card'));size();requestAnimationFrame(frame);
+ document.fonts&&document.fonts.ready.then(()=>{for(const i of items){i.w=i.e.offsetWidth;i.h=i.e.offsetHeight}dirty=true});
+ return{go,zoom,scene:scene_,labels,V,Q,info:()=>gl.info.render}}
+
+/* ---------- 文章と画面 ---------- */
+const st=()=>STEPS[si];
+function text(){const M=$('more');M.textContent='';let n,i;
+ if(mode==='step'){const s=st();$('kind').textContent='世界のしくみ';$('ttl').textContent=s.t;$('sum').textContent=s.s;for(const x of s.d){if(x.lv&&x.lv>lv)continue;M.append(el('p','',x.t||x))}n=STEPS.length;i=si}
+ else{const L=shown();if(!L.includes(cur))cur=L[0];$('kind').textContent=SEAS[cur.sea];$('ttl').textContent=cur.n;$('sum').textContent=cur.s;const d=el('dl');for(const[a,b]of[['場所',SEAS[cur.sea]],['気候',cur.c||'資料では確かめられませんでした'],['図の位置',cur.p>1?'並び順や位置関係が資料にあります':'どの海かだけが資料にあり、位置は推測です']])d.append(el('dt','',a),el('dd','',b));M.append(d);n=L.length;i=L.indexOf(cur)}
+ $('dots').textContent=(i+1)+' / '+n;$('prev').disabled=i===0&&mode==='step';$('next').textContent=mode==='step'&&i===n-1?'島を見る':'次へ';$('body').scrollTop=0;$('t1').setAttribute('aria-pressed',mode==='step');$('t2').setAttribute('aria-pressed',mode==='isle')}
+function show(){text();if(!G)return;const s=mode==='step'?st():null;G.scene(s);G.labels(s);if(s)G.go(s.view[0],s.view[1],s.view[2]);else G.go(cur.lon+(cur.sea==='red'?10:0),Math.max(-50,Math.min(50,cur.lat*.8+8)),['east','west','north','south'].includes(cur.sea)?.8:.62)}
+function pick(i){cur=i;mode='isle';for(const d of document.querySelectorAll('dialog'))d.open&&d.close();show()}
+function move(k){if(mode==='step'){if(si+k>=STEPS.length){pick(shown().find(i=>i.id==='cactus'));return}si=Math.max(0,si+k)}else{const L=shown();cur=L[(L.indexOf(cur)+k+L.length)%L.length]}show()}
+function setFull(v){full=v;$('card').classList.toggle('full',v);$('open').textContent=v?'短くする':'くわしく';$('open').setAttribute('aria-expanded',v)}
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('open').onclick=()=>setFull(!full);
+$('zi').onclick=()=>G&&G.zoom(.8);$('zo').onclick=()=>G&&G.zoom(1.25);$('zh').onclick=()=>show();
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft'&&!$('prev').disabled)move(-1);else if(e.key==='+'||e.key===';')G&&G.zoom(.85);else if(e.key==='-')G&&G.zoom(1.18)});
+// ネタバレの範囲
+function levels(){$('lvt').textContent=LEVELS[lv-1][0];$('lv').textContent='';LEVELS.forEach((l,i)=>{const b=el('button');b.id='lv'+(i+1);b.setAttribute('aria-pressed',lv===i+1);b.append(el('b','',l[0]),el('span','',l[1]));b.onclick=()=>{lv=i+1;try{localStorage.setItem('sekai.lv',lv)}catch(e){}levels();$('dl').close();show()};$('lv').append(b)})}
+$('lvb').onclick=()=>$('dl').showModal();
+// 島の一覧
+let sea='';const kata=s=>s.replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).toLowerCase();
+function list(){const q=kata($('q').value.trim()),L=$('list');L.textContent='';$('chips').textContent='';for(const k of['',...Object.keys(SEAS)]){if(k&&!shown().some(i=>i.sea===k))continue;const b=el('button','',k?SEAS[k]:'すべて');b.setAttribute('aria-pressed',sea===k);b.onclick=()=>{sea=k;list()};$('chips').append(b)}
+ const r=shown().filter(i=>(!sea||i.sea===sea)&&(!q||kata(i.n+i.s+i.c+SEAS[i.sea]).includes(q)));for(const i of r){const b=el('button');b.append(el('b','',i.n),el('small','',SEAS[i.sea]),el('span','',i.s));b.onclick=()=>pick(i);L.append(b)}
+ const h=ISLES.length-shown().length;$('hid').textContent=(r.length?'':'見つかりませんでした。別の言葉でもさがせます。')+(h?` ほかに${h}か所は、ネタバレの範囲の外なので隠しています。`:'')}
+$('q').oninput=list;$('t2').onclick=()=>{sea='';$('q').value='';list();$('di').showModal();$('di').querySelector('.db').scrollTop=0;$('q').blur()};
+$('t1').onclick=()=>{mode='step';show()};$('t3').onclick=()=>{$('ds').showModal();$('ds').querySelector('.db').scrollTop=0};
+for(const d of document.querySelectorAll('dialog')){d.querySelector('[data-x]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+for(const[a,b]of DIFF){const p=el('p');p.append(el('b','',a+'：'),b);$('diff').append(p)}
+for(const[a,u]of SRC){const l=el('li'),k=el('a','',a);k.href=u;k.target='_blank';k.rel='noopener';l.append(k);$('src').append(l)}
+levels();text();
+const NO3D='この画面では3Dの図を出せませんでした。説明と島の一覧は、このまま読めます。';
+function boot(){try{if(!T)throw Error('three');G=start3d();$('no3d').hidden=true;$('no3d').textContent=NO3D;show()}catch(e){G=null;console.error(e);$('no3d').textContent=NO3D;$('no3d').hidden=false;$('zoom').hidden=true;$('labels').textContent=''}}
+// 文章を先に画面へ出してから、3Dを始める
+setTimeout(boot,60);window.__app={get G(){return G},pick,STEPS,ISLES,show};
+}
+
+</script></body></html>
