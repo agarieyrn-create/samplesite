@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>確認用の見本</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#14303c;background:#fff;font:16px/1.8 "Yu Gothic UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}main{max-width:400px;margin:12vh auto;padding:0 20px}h1{font-size:23px;margin:0 0 8px;line-height:1.5}p{margin:0 0 20px}label{display:block;font-weight:700;margin-bottom:4px}input{width:100%;min-height:52px;font:inherit;font-size:19px;letter-spacing:.06em;padding:8px 12px;border:1px solid #7f979f;border-radius:6px}.h{font-size:14px;color:#556870;margin:6px 0 0}button{margin-top:18px;min-height:50px;padding:8px 34px;font:inherit;font-weight:700;color:#fff;background:#074b5e;border:0;border-radius:6px;cursor:pointer}button:disabled{opacity:.6}#m{margin:14px 0 0;font-weight:700;color:#b3261e;min-height:1.8em}#m.w{color:#14303c}input:focus,button:focus-visible{outline:3px solid #e0a526;outline-offset:2px}</style></head>
+<body><main><h1>予約システムの見本です</h1><p>見せたい方にだけ、合言葉をお伝えしています。お店も予約も架空のものです。</p>
+<form id="f"><label for="p">合言葉</label><input id="p" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" aria-describedby="h m"><p class="h" id="h">英字と数字で12文字です。「-」は入れなくてもかまいません。</p><button id="b">開く</button><p id="m" role="status"></p></form>
+<noscript><p>このページを開くには、ブラウザのJavaScriptをオンにしてください。</p></noscript></main>
+<script>
+(function(){
+'use strict';
+var K='mihon-key',f=document.getElementById('f'),p=document.getElementById('p'),b=document.getElementById('b'),m=document.getElementById('m'),data;
+function say(t,w){m.textContent=t;m.className=w?'w':'';}
+function get(){return data||(data=fetch('data.bin?v=f8b0e369a7').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).catch(function(e){data=null;throw e;}));}
+function hex(u){return Array.prototype.map.call(u,function(x){return('0'+x.toString(16)).slice(-2);}).join('');}
+async function open(raw){var d=await get(),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,16,12)},k,new Uint8Array(d,28)));}
+function show(h){document.open();document.write(h);document.close();}
+async function key(t){var d=await get(),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(d,0,16),iterations:1000000},k,256));}
+f.addEventListener('submit',async function(e){e.preventDefault();var t=p.value.normalize('NFKC').toLowerCase().replace(/[^0-9a-z]/g,'');if(!t){say('合言葉を入れてください。');p.focus();return;}
+b.disabled=true;say('開いています。',1);var raw;
+try{raw=await key(t);}catch(x){b.disabled=false;say('読み込めませんでした。電波のよい所で、もう一度お試しください。');return;}
+var h;try{h=await open(raw);}catch(x){b.disabled=false;say('合言葉がちがいます。もう一度確かめて入れてください。');p.focus();p.select();return;}
+try{sessionStorage.setItem(K,hex(raw));}catch(x){}show(h);});
+var s=null;try{s=sessionStorage.getItem(K);}catch(x){}
+if(s&&/^[0-9a-f]{64}$/.test(s)){say('開いています。',1);open(new Uint8Array(s.match(/../g).map(function(x){return parseInt(x,16);}))).then(show,function(){say('');try{sessionStorage.removeItem(K);}catch(x){}p.focus();});}else p.focus();
+})();
+</script></body></html>
