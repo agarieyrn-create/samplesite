@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#03050a"><link rel="icon" href="data:,">
+<title>東京スキャン｜国の3D都市データで描く街</title>
+<style>
+@font-face{font-family:B612;src:url(fonts/b612-mono-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:B612;font-weight:700;src:url(fonts/b612-mono-700.woff2) format("woff2");font-display:swap}
+:root{--o:#ff8a34;--w:#e9eefb;--d:#8b9ab8;--l:rgba(160,185,235,.26);--p:rgba(5,9,17,.78);--jp:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;--n:B612,ui-monospace,Menlo,Consolas,monospace;--b:max(14px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#03050a;color:var(--w);font-family:var(--jp);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas#v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}canvas#v:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.hud{position:fixed;pointer-events:none;font-family:var(--n);font-size:11px;line-height:1.7;color:var(--d);text-shadow:0 0 6px #000}
+.hud b{color:var(--o);font-weight:400}
+#tl{left:calc(16px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top))}
+#tl h1{font:700 15px/1.3 var(--jp);color:var(--w);letter-spacing:.02em}#tl .cnt{font-size:22px;color:var(--w);line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}#tl .cnt small{font:12px var(--jp);color:var(--d);margin-left:4px}
+#tr{right:calc(16px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));text-align:right;font-variant-numeric:tabular-nums}
+#alt{left:calc(16px + env(safe-area-inset-left));top:50%;height:min(34vh,260px);transform:translateY(-50%);width:80px}
+#alt i{position:absolute;left:0;width:7px;height:1px;background:var(--l)}#alt i.m{width:13px;background:var(--d)}#alt i span{position:absolute;left:18px;top:-9px;font-style:normal;font-size:10px}
+#alt u{position:absolute;left:0;text-decoration:none;color:var(--o);transform:translateY(-50%);white-space:nowrap;background:linear-gradient(90deg,rgba(3,5,10,.85),transparent);padding:0 10px 0 0}#alt u:before{content:"";display:inline-block;width:14px;height:1px;background:var(--o);vertical-align:middle;margin-right:4px}
+#cap{position:fixed;left:0;right:0;bottom:calc(118px + var(--b));padding:0 20px;text-align:center;pointer-events:none;transition:opacity .35s}
+#cap p{display:inline;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(17px,4.6vw,24px);font-weight:700;line-height:1.75;background:var(--p);padding:.18em .5em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#cap small{display:table;margin:9px auto 0;padding:2px 9px;background:rgba(5,9,17,.6);font-size:12px;color:#c3cee6;line-height:1.6}
+#bar{position:fixed;left:0;right:0;bottom:calc(var(--b) + 24px);display:flex;justify-content:center;gap:6px;padding:0 10px}
+#bar button{height:48px;min-width:48px;padding:0 13px;background:var(--p);border:1px solid var(--l);font-size:14px;font-weight:600;white-space:nowrap;border-radius:3px}
+#bar button small{display:block;font:9px var(--n);color:var(--d);letter-spacing:.04em}#bar button.on{border-color:var(--o);color:var(--o)}#bar button.on small{color:var(--o)}#bar #auto{background:var(--o);border-color:var(--o);color:#140700}#bar #auto.on{background:var(--p);color:var(--o)}
+#side{position:fixed;right:calc(12px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}#side[hidden]{display:none}
+#side button{width:62px;white-space:nowrap;height:52px;background:var(--p);border:1px solid var(--l);border-radius:3px;font-size:11px;line-height:1.3;font-weight:600}#side button svg{display:block;margin:0 auto 2px}#side button.on{color:var(--o);border-color:var(--o)}
+#credit{position:fixed;left:0;right:0;padding:3px 10px;background:rgba(3,5,10,.62);bottom:calc(var(--b) - 8px);text-align:center;font-size:10px;line-height:1.35;color:#93a1bd;text-shadow:0 0 4px #000}#credit button{text-decoration:underline;padding:6px 8px;margin:-6px 0;color:#c4cfe6}
+.mk{position:fixed;left:0;top:0;pointer-events:none;font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 0 5px #000,0 0 2px #000;will-change:transform}.mk span{position:absolute;left:0;bottom:0;padding-left:7px;border-left:1px solid var(--o);transform:translateY(0);padding-bottom:16px;line-height:1.35}.mk em{display:block;font:11px var(--n);color:var(--o)}
+#tgt{position:fixed;left:0;top:0;pointer-events:none;border:1px solid var(--o);display:none}#tgt:before,#tgt:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--o)}#tgt:before{left:-3px;top:-3px;border-right:0;border-bottom:0}#tgt:after{right:-3px;bottom:-3px;border-left:0;border-top:0}#tgt span{position:absolute;left:0;top:-24px;font-size:12px;font-weight:600;color:var(--o);white-space:nowrap;text-shadow:0 0 4px #000}
+#wipe{position:fixed;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}#wipe[hidden]{display:none}#wipe:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--w)}#wipe i{position:absolute;left:0;top:44%;width:44px;height:44px;border-radius:50%;background:var(--w);color:#0a0f1a;display:grid;place-items:center;font:700 15px var(--n)}#wipe.auto i{display:none}#wipe b{position:absolute;top:calc(104px + env(safe-area-inset-top));font-size:12px;background:var(--p);padding:4px 8px;white-space:nowrap}#wipe .a{right:30px}#wipe .z{left:30px}
+#st{position:fixed;inset:0;pointer-events:none;display:none;grid-template-rows:repeat(4,1fr);padding:calc(96px + env(safe-area-inset-top)) 0 calc(206px + var(--b))}#st.on{display:grid}#st div{position:relative;border-top:1px solid var(--l)}#st div:last-child{border-bottom:1px solid var(--l)}#st b{position:absolute;left:14px;top:8px;font-size:15px;text-shadow:0 0 6px #000,0 0 3px #000}#st b small{font:10px var(--n);color:var(--d);margin-left:7px}#st span{position:absolute;right:14px;bottom:8px;font:16px var(--n);color:var(--o);background:var(--p);padding:2px 8px}#st span small{font:11px var(--jp)}
+#load{position:fixed;left:0;right:0;top:0;height:2px;background:transparent}#load i{display:block;height:100%;width:0;background:var(--o);transition:width .4s}
+#msg{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:min(88vw,420px);background:var(--p);border:1px solid var(--l);padding:20px;font-size:15px;line-height:1.8;text-align:center}#msg[hidden]{display:none}#msg button{display:block;margin:14px auto 0;padding:12px 22px;background:var(--o);color:#140700;font-weight:700;border-radius:3px}
+#hint{position:fixed;left:50%;bottom:calc(92px + var(--b));transform:translateX(-50%);font-size:13px;background:var(--p);padding:8px 14px;width:max-content;max-width:88vw;text-align:center;line-height:1.6;pointer-events:none;transition:opacity .4s;opacity:0}body[data-mode=drone] #hint{bottom:calc(150px + var(--b))}#hint.on{opacity:1}
+dialog{margin:auto;width:min(92vw,520px);max-height:82vh;overflow:auto;background:#0a101c;color:var(--w);border:1px solid var(--l);padding:22px;font-size:14px;line-height:1.85;-webkit-user-select:text;user-select:text}dialog::backdrop{background:rgba(0,0,0,.65)}dialog h2{font-size:17px;margin-bottom:8px}dialog h3{font-size:14px;margin:16px 0 2px;color:var(--o)}dialog ul{padding-left:1.2em}dialog a{color:#a9c4ff;word-break:break-all}dialog button{margin-top:18px;width:100%;height:46px;border:1px solid var(--l);border-radius:3px}
+@media (min-width:900px){#tl h1{font-size:18px}.hud{font-size:12px}#cap{bottom:calc(112px + var(--b))}#st{padding-bottom:calc(196px + var(--b))}}
+@media (max-width:430px){#bar{gap:4px;padding:0 6px}#bar button{padding:0 8px;font-size:13px}}
+@media (max-height:480px){#alt,#cap small{display:none}#cap{bottom:calc(82px + var(--b))}#bar button{height:40px}#side button{height:44px}#st{padding:60px 0 calc(130px + var(--b))}}
+body.rec #bar,body.rec #side,body.rec #dr,body.rec #hint{display:none!important}
+#side button span{display:inline}#side button{width:68px}body:not([data-mode=free]) #side .f{display:none}body[data-mode=drone] #bar{display:none}
+body.strips #side{display:none}#hint{word-break:keep-all}#dr{position:fixed;left:0;right:0;bottom:calc(var(--b) + 30px);display:none;align-items:flex-end;justify-content:space-between;padding:0 14px;pointer-events:none}body[data-mode=drone] #dr{display:flex}#dr button{pointer-events:auto;touch-action:none;background:var(--p);border:1px solid var(--l);border-radius:3px;height:48px;padding:0 12px;font-size:13px;font-weight:600}#d-sp{display:flex}#d-sp button{border-radius:0;margin-left:-1px}#d-sp button.on{color:var(--o);border-color:var(--o);position:relative}
+#dr #d-go{width:92px;height:92px;border-radius:50%;background:var(--o);border:0;color:#140700;font-size:18px;font-weight:700;box-shadow:0 0 0 5px rgba(255,138,52,.22)}#dr #d-go.on{background:#ffb27a;box-shadow:0 0 0 10px rgba(255,138,52,.35)}
+#st b{background:var(--p);padding:1px 8px;left:10px}#st b,#st b small{color:var(--w)}@media (min-width:700px){#dr{justify-content:center;gap:14px;align-items:center}}
+</style></head><body>
+<canvas id="v" aria-label="東京の3D都市データ"></canvas>
+<div id="labels"></div><div id="tgt"><span></span></div>
+<div id="st"></div>
+<div id="wipe" hidden><b class="a">仕上げ</b><b class="z">もとのデータ</b><i>◂▸</i></div>
+<div class="hud" id="tl"><h1>東京スキャン</h1><div class="cnt"><span id="n">0</span><small>棟</small></div><div id="ph"></div></div>
+<div class="hud" id="tr"></div><div class="hud" id="alt"></div>
+<div id="cap"><p></p><small></small></div>
+<div id="hint"></div>
+<nav id="side" aria-label="遊ぶ・見え方"><button id="s-drone" class="f"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="5" r="2.600"/><circle cx="16" cy="5" r="2.600"/><circle cx="4" cy="15" r="2.600"/><circle cx="16" cy="15" r="2.600"/><path d="M6 7l8 6M14 7l-8 6"/></svg>ドローン</button><button id="s-fire"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v5M10 14v5M1 10h5M14 10h5M3.600 3.600l3.500 3.500M12.900 12.900l3.500 3.500M16.400 3.600l-3.500 3.500M7.100 12.900l-3.500 3.500"/></svg>花火</button><button id="s-music" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 18V9h3v9M8.500 18V3h3v15M15 18v-6h3v6"/></svg><span>街を鳴らす</span></button><button id="s-top" class="f"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v9M6.500 7.500 10 11l3.500-3.500M3 16h14"/></svg>真上</button><button id="s-raw" class="f"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v18M3 5h4v10H3zM13 5h4v10h-4z"/></svg>くらべる</button></nav><div id="dr"><button id="d-exit">おりる</button><div id="d-sp" role="group" aria-label="速さ"></div><button id="d-go">進む</button></div>
+<nav id="bar" aria-label="街をえらぶ"></nav>
+<div id="credit"><span id="cr"></span> <button id="about-o">このページについて</button></div>
+<div id="load"><i></i></div><div id="msg" hidden></div>
+<dialog id="about"><h2>東京スキャン</h2><p>国土交通省が無料で公開している3D都市モデル「PLATEAU」で、新宿・渋谷・銀座・浅草を描いたページです。</p>
+<h3>実際のデータ</h3><ul><li>建物の形・位置・高さ・棟数(2025年度版)</li><li>道路・線路・川の位置</li></ul>
+<h3>演出・推定</h3><ul><li>電車・車・人の動きと数、窓の明かり、信号の間隔</li><li>音は、建物の実際の高さを音の高さに置きかえたもの。花火は飾り</li><li>地面の起伏は、建物の足元の高さから推定</li><li>高架の高さは一律の仮の値。渋谷の横断歩道はおおよその位置</li></ul>
+<h3>出典</h3><ul><li>3D都市モデル(Project PLATEAU)新宿区・渋谷区・目黒区・港区・中央区・千代田区・台東区・墨田区(2025年度)(国土交通省)を加工して作成<br><a href="https://www.mlit.go.jp/plateau/" target="_blank" rel="noopener">https://www.mlit.go.jp/plateau/</a></li><li>国土地理院最適化ベクトルタイルを加工して作成<br><a href="https://github.com/gsi-cyberjapan/optimal_bvmap" target="_blank" rel="noopener">https://github.com/gsi-cyberjapan/optimal_bvmap</a></li></ul><p style="margin-top:10px">国土交通省・国土地理院が作ったページではありません。はじめて開くときは、Wi-Fiがおすすめです。</p>
+<button id="about-x">閉じる</button></dialog>
+<script src="app.js?v=1225232239"></script></body></html>
