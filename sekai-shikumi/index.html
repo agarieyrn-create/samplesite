@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>世界のしくみ図解</title>
-<meta name="claude:search" content="漫画「ワンピース」の世界のつくりを、回して見られる3Dの図と短い文章で説明する非公式の解説ページ。4つの海、大陸、航路、風のない帯、航海のしくみ、空と海の底を10枚の図で順に読める。主な島を名前や海からさがせて、ネタバレの範囲を3段階で選べる。黄色い背景に青い地球儀の、明るい図鑑のような見た目。">
+<meta name="claude:search" content="漫画「ワンピース」の世界のつくりを、回して見られる3Dの図と短い文章で説明する非公式の解説ページ。4つの海、大陸、航路、風のない帯、航海のしくみ、空と海の底を10枚の図で順に読める。主な38か所のつくりや暮らしを読め、名前や特徴からさがせて、ネタバレの範囲を3段階で選べる。黄色い背景に青い地球儀の、明るい図鑑のような見た目。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
@@ -38,7 +38,7 @@ header p{font-size:13px;font-weight:700;line-height:1.4;margin-top:3px}
 #kind{font-size:13px;font-weight:700;color:var(--sub);line-height:1.4}
 #card h2{font-size:22px;line-height:1.3;font-weight:900;margin:2px 0 6px;text-wrap:balance}
 #more{padding:10px 0 6px}#more p{margin-bottom:9px}
-#more dl{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}#more dt{font-weight:700;color:var(--sub);font-size:14px;line-height:1.85}#more dd{margin:0}
+#more .nt{margin-bottom:12px}#more h3{font-size:15px;font-weight:900;line-height:1.4;margin-bottom:3px}#more .nt p{margin-bottom:5px}#more dl{border-top:1.5px solid var(--line);padding-top:8px;margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}#more dt{font-weight:700;color:var(--sub);font-size:14px;line-height:1.85}#more dd{margin:0}
 #nav{display:flex;align-items:center;gap:8px;padding:8px 12px 12px}
 #nav button{min-height:44px;border-radius:9px;font-weight:700;padding:0 14px}
 #next{background:var(--ink);color:#fff;margin-left:auto}#prev{border:2px solid var(--ink)}
@@ -63,7 +63,7 @@ dialog::backdrop{background:rgba(23,35,59,.5)}
  :root{--w:auto}
  header{padding:7px 12px}h1{font-size:18px}header p{margin-top:1px}header p span{display:none}
  #lvb{padding:3px 9px}#zoom{right:12px;top:84px}
- #card{left:10px;right:10px;width:auto;bottom:calc(68px + var(--sb));max-height:62%;border-radius:14px}
+ #card{left:10px;right:10px;width:auto;bottom:calc(68px + var(--sb));max-height:58%;border-radius:14px}
  #body{padding:10px 14px 0}#card h2{font-size:18px;margin:0 0 2px}#body>p{font-size:15px;line-height:1.55}#kind{display:none}
  #card:not(.full) #more{display:none}#open{display:block}#nav{padding:4px 8px 8px}#nav button{padding:0 11px}
  #tabs{left:10px;right:10px;width:auto;bottom:calc(8px + var(--sb))}
@@ -85,11 +85,11 @@ dialog::backdrop{background:rgba(23,35,59,.5)}
 <dialog id="ds" aria-label="資料"><div class="dlg"><div class="dh"><h2>この図について</h2><button data-x>閉じる</button></div><div class="db"><h3>非公式の解説です</h3><p>漫画「ONE PIECE」（作者：尾田栄一郎）の世界のつくりを、公開されている資料をもとに短くまとめました。作者、出版社、アニメの制作会社とは関係ありません。図は自作の簡単な形だけで、公式の地図や絵は使っていません。</p>
 <h3>点の見かた</h3><p>黒い点は、並び順や位置関係が資料にある場所です。白い輪は、どの海にあるかだけがわかる場所で、図の中の位置は推測です。黒い点も、細かい距離は目安です。</p>
 <h3>資料で食いちがう所、わからない所</h3><div id="diff"></div><h3>参考にした資料</h3><p>どれもファンや記事による二次資料です。原作の本文では確かめていません。先の話の内容が書かれているページもあります。</p><ul id="src" style="margin-top:8px"></ul></div></div></dialog>
-<style>@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=18bfc892) format("woff2");}
+<style>@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=556c961f) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-la-400.woff2?v=b89e5555) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=8146f551) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=3bd0823b) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-la-700.woff2?v=03116c61) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=b7747bb2) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=5e68c78b) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-la-900.woff2?v=81d5c076) format("woff2");unicode-range:U+0-FF}
 </style>
 <script src="three.min.js?v=128"></script>
@@ -177,7 +177,48 @@ const DIFF=[
 ['大陸の高さ','はっきりした数字を見つけられませんでした。断面図の高さは目安です。'],
 ['最後の島の位置','後半の海にあると見られていますが、確かな位置は不明です。図の点は推測です。']];
 const SRC=[
-['Grand Line（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Grand_Line'],['Blue Planet（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Blue_Planet'],['New World（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/New_World'],['Fish-Man Island（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Fish-Man_Island'],['地理（One Piece Wiki、日本語）','https://onepiece.fandom.com/ja/wiki/%E5%9C%B0%E7%90%86'],['ONE PIECE世界の地理（アニヲタWiki）','https://w.atwiki.jp/aniwotawiki/pages/54303.html'],['ONE PIECEの地理（Weblio）','https://www.weblio.jp/content/ONE+PIECE%E3%81%AE%E5%9C%B0%E7%90%86'],['グランドラインの解説（ciatr）','https://ciatr.jp/topics/316010'],['ワンピースの地理（RENOTE）','https://renote.net/articles/18495'],['気象・自然現象まとめ（RENOTE）','https://renote.net/articles/323699'],['海（ワンピース wiki）','https://wikiwiki.jp/one-piece/%E6%B5%B7'],['Sky Ocean（Sportskeeda、英語）','https://wiki.sportskeeda.com/one-piece/sky-ocean-one-piece'],['The World Map of One Piece（MyAnimeList、英語）','https://myanimelist.net/featured/805/The_World_Map_of_One_Piece'],['One Piece Map Explained（Otakus Notes、英語）','https://otakusnotes.com/one-piece-map-explained/'],['Grand Line（Wikipedia、英語）','https://en.wikipedia.org/wiki/Grand_Line']];
+['Grand Line（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Grand_Line'],['Blue Planet（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Blue_Planet'],['New World（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/New_World'],['Fish-Man Island（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Fish-Man_Island',2],['地理（One Piece Wiki、日本語）','https://onepiece.fandom.com/ja/wiki/%E5%9C%B0%E7%90%86'],['ONE PIECE世界の地理（アニヲタWiki）','https://w.atwiki.jp/aniwotawiki/pages/54303.html'],['ONE PIECEの地理（Weblio）','https://www.weblio.jp/content/ONE+PIECE%E3%81%AE%E5%9C%B0%E7%90%86'],['グランドラインの解説（ciatr）','https://ciatr.jp/topics/316010'],['ワンピースの地理（RENOTE）','https://renote.net/articles/18495'],['気象・自然現象まとめ（RENOTE）','https://renote.net/articles/323699'],['海（ワンピース wiki）','https://wikiwiki.jp/one-piece/%E6%B5%B7'],['Sky Ocean（Sportskeeda、英語）','https://wiki.sportskeeda.com/one-piece/sky-ocean-one-piece'],['The World Map of One Piece（MyAnimeList、英語）','https://myanimelist.net/featured/805/The_World_Map_of_One_Piece'],['One Piece Map Explained（Otakus Notes、英語）','https://otakusnotes.com/one-piece-map-explained/'],['Grand Line（Wikipedia、英語）','https://en.wikipedia.org/wiki/Grand_Line'],['Water 7（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Water_7'],['Jaya（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Jaya'],['Loguetown（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Loguetown'],['Arabasta Kingdom（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Arabasta_Kingdom'],['Sabaody Archipelago（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Sabaody_Archipelago'],['Enies Lobby（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Enies_Lobby'],['Mary Geoise（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Mary_Geoise'],['Reverse Mountain（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Reverse_Mountain'],['Long Ring Long Land（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Long_Ring_Long_Land'],['Cactus Island（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Cactus_Island'],['Goa Kingdom（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Goa_Kingdom'],['Cocoyasi Village（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Cocoyasi_Village'],['Syrup Village（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Syrup_Village'],['Orange Town（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Orange_Town'],['Shells Town（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Shells_Town'],['Ohara（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Ohara'],['Flevance（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Flevance'],['Kano Country（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Kano_Country'],['Torino Kingdom（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Torino_Kingdom'],['Amazon Lily（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Amazon_Lily',2],['Ryugu Kingdom（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Ryugu_Kingdom',2],['Dressrosa（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Dressrosa',2],['Wano Country（One Piece Wiki、英語）','https://onepiece.fandom.com/wiki/Wano_Country',2],['ONE PIECEの空島まとめ（RENOTE）','https://renote.net/articles/324096'],['インペルダウンの解説（ciatr）','https://ciatr.jp/topics/340380',2],['Drum Island（Sportskeeda、英語）','https://wiki.sportskeeda.com/one-piece/drum-island-in-one-piece']];
+// 場所ごとの詳しい説明。a:つくり b:暮らし c:ほかの島とのつながり。[文, 範囲] の範囲は省くとその場所と同じ
+const NOTES={
+reverse:{a:['4つの海から上ってくる水路と、航路へ下る水路が1本あり、頂上で合わさります。','寒く、流れも荒いので、船が岩にぶつかる事故が多い難所です。'],c:['下りきった所は「双子岬」。ここから7本の道すじに分かれます。','大陸のちょうど反対側にマリージョアがあります。']},
+mary:{a:['雲より高い場所にあり、まわりの森は人の手で植えたものとされています。'],b:['世界政府を作った王たちの子孫「天竜人」が暮らします。','4年に一度、加盟国の代表が集まる会議が開かれます。'],c:['ふもとの赤い港から乗り物で上がります。使えるのは許可を得た人だけです。',['真下の深い海に、魚人島があります。',2]]},
+dawn:{a:[['ゴア王国の都は高い壁で区切られ、中心に近いほど身分の高い人が住みます。',2],['壁の外には、大きなごみ捨て場があります。',2]],b:['フーシャ村は小さな港村で、風車が目印です。',['王国は世界政府の加盟国ですが、身分の差がとても大きい社会です。',2]]},
+shells:{a:['町の中心に、海軍の第153支部があります。']},
+orange:{b:['海賊に町を失った人たちが、荒れ地を開いて作り直した町です。','町長を中心に、住民が力を合わせて暮らしています。']},
+syrup:{a:['海岸は高いがけで、村へ上がれる坂は2か所だけです。'],b:['海賊が来ることはほとんどない、静かな村です。']},
+cocoyasi:{b:['みかん作りのほか、田んぼもあります。'],c:['となりにゴサの町があります。']},
+logue:{a:['島のほとんどが町で、中央に広場があります。'],b:['武器や服、魚などの店が並び、旅の支度がひととおりそろいます。','海軍の基地が町を守っています。'],c:['航路に入る前の、東の海で最後の補給地になっています。']},
+ohara:{a:['小さな島の中央に、図書館として使われた巨大な木がありました。'],b:['世界中から考古学者が集まり、歴史を研究していました。']},
+kano:{b:['王が治め、水軍を持つ国です。']},
+lvneel:{b:['約400年前の探検家の話が、童話として北の海に広まっています。']},
+flevance:{a:['土も草木も建物も白く、「白い町」と呼ばれました。'],b:['地下の「珀鉛」で食器や塗料などを作り、豊かになりました。','あとになって、この鉱石は体に毒だとわかりました。']},
+torino:{a:['島の中央に、とても大きな木が1本立っています。'],b:['大きな鳥が木に住み、人より強い立場にいます。','薬草の本を集めた図書館があり、医学の知識が豊かです。']},
+baterilla:{a:['きれいな海と砂浜が広がります。']},
+cactus:{a:['サボテンのように見える大きな岩山があり、川から島の中へ船で入れます。'],b:['町はウイスキーピークだけです。旅人を歓迎する町に見えますが、裏では賞金かせぎの拠点でした。'],c:['指針がたまるのは約半日。次はリトルガーデンを指します。']},
+little:{b:['人の町はなく、大昔の動物や植物がそのまま残っています。','長く待つあいだに命を落とす旅人が多い、厳しい島です。'],c:['指針がたまるまで約1年。待てない船には、行き先の決まった永久指針が役立ちます。']},
+drum:{a:['筒のように切り立った山が並び、いちばん高い山の上に城があります。','ふもとにはビッグホーンなどの町や村が散らばっています。'],b:['医学が進んだ国として知られていました。','雪が深いので、移動にはそりを使います。'],c:['指針がたまるのは約1日です。']},
+sandy:{a:['中央を大きな川が流れ、国を東西に分けています。','首都アルバーナは、砂漠の中の高い岩の上にあります。'],b:['水場のまわりに町ができます。港町ナノハナは香水と貿易、レインベースはカジノで知られます。','ネフェルタリ家が治める、世界政府の加盟国です。',['政府を作った20の国の1つで、王家が地上に残った、ただ1つの例です。',2]]},
+jaya:{a:['島の多くは森で、西の海岸に港町モックタウンがあります。','昔はもっと大きな島でしたが、一部が海流で空へ飛ばされました。'],b:['海賊が集まる町ですが、世界政府は手を出していません。'],c:['指針がたまるのは約4日。空のスカイピアは、この島の一部を受け止めています。']},
+skypiea:{a:['住民の町は雲の上のエンジェル島。となりのアッパーヤードは、空ではめずらしい土の大地です。'],b:['水や火や風をためて出せる貝殻「ダイアル」を、道具として使います。','木や金属が少ないため、海から飛んできた船の残骸も貴重な材料です。','お金の単位は「エクストル」です。'],c:['下の白海から門を通って入り、入るにはお金がかかります。','アッパーヤードは、もとはジャヤの一部でした。']},
+long:{a:['10の島が輪のように並んで見えますが、もとは1つの大きな島です。','年に一度、潮が大きく引くと、島どうしが道でつながります。'],b:['草原で暮らす人たちは、数年ごとにとなりの島へ移ります。','動物は、首や胴がとても長く育ちます。'],c:['指針がたまるのは1日以内。次はウォーターセブンを指します。']},
+water7:{a:['水路が道の代わりで、水の生き物が引く小舟で行き来します。','島が少しずつ沈むため、古い建物の上に新しい建物を重ねてきました。'],b:['7つの造船所が1つの会社にまとまり、その社長が市長も務めています。','年に一度、「アクア・ラグナ」という高潮が来ます。'],c:['海の上を走る列車で、プッチ、セント・ポプラ、サン・ファルド、エニエス・ロビーとつながります。','指針がたまるのは約1週間です。',['次は、大陸の下の魚人島を指します。',2]]},
+enies:{a:['海にあいた大きな穴の上に、島が突き出しています。まわりの海水は滝のように落ち続けます。','正門、裁判所、「司法の塔」が一直線に並びます。'],b:['住民の町ではなく、約1万人の役人や兵が働く施設です。'],c:['ウォーターセブンとは海列車で結ばれています。','奥の「正義の門」の先は、海軍本部や政府の監獄へ続きます。']},
+triangle:{b:['霧で見通しがきかず、毎年100隻ほどの船が行方知れずになるとされています。'],c:['ウォーターセブンから大陸へ向かう船は、この海域を通ります。']},
+sabaody:{a:['79本の巨大な木の集まりで、1本ごとに番号があります。','番号で町の役割が分かれます。30番台は遊園地、40番台は観光の店、50番台は造船と船の準備、60番台は海軍、70番台は宿。1〜29番は無法地帯です。'],b:['木から出る樹脂がシャボン玉になり、乗り物や建物に使われます。','大陸の上に近いので、天竜人が訪れることがあります。'],c:['磁気がないので、指針には記録されません。','後半へ向かう船が、もぐるための準備をする最後の場所です。']},
+amazon:{a:['密林の島で、中央の大きな山の内側に村があります。'],b:['強さで選ばれた皇帝が治めます。お金も島だけの「ゴル」を使います。','男性は入れない決まりです。'],c:['凪の帯の中なので、外の船はほとんど近づけません。']},
+impel:{a:['海の中へのびる塔のような建物で、下の階ほど罪の重い人が入れられます。','階ごとに、暑さや寒さなどの違う苦しみが待っています。'],c:['「正義の門」が開いたときの、政府専用の流れに乗らないと着けません。','海軍本部、エニエス・ロビーと、門と海流でつながっています。']},
+fishman:{a:['二重の泡に包まれ、泡の中に水のある所と空気のある所があります。','貝やサンゴのような建物が並び、空中を通る水の道を泳いで移動します。'],b:['人魚と魚人が暮らすリュウグウ王国で、王が治めます。世界政府の加盟国です。'],c:['後半の海へもぐって向かう船の、通り道です。','次の指針は、ライジン島、リスキーレッド島、ミストリア島の3つを指します。']},
+punk:{a:['中央の大きな湖をはさんで、燃える側と凍った側に分かれます。'],b:['もとは政府の科学の研究所でした。事故のあと、立ち入り禁止になっています。'],c:['ドレスローザへは、それほど遠くありません。']},
+dress:{a:['中央の高台に王宮があり、そばに大きな闘技場があります。'],b:['花畑と料理、闘技場の試合で知られる国です。世界政府に加盟しています。'],c:['北のグリーンビットとは、鉄の橋でつながっています。']},
+zou:{a:['象の背中に森と町があり、いちばん大きな町は「クラウ都」です。'],b:['毛皮を持つミンク族の「モコモ公国」です。昼と夜で、別の王が治めていました。','象は1日に2回水を浴び、背中に海水と魚が降ります。水はろ過して使い、魚は食べ物になります。'],c:['指針が使えないので、行くには別の手がかりがいります。']},
+cake:{a:['まわりの34の島と合わせて「万国（トットランド）」と呼ばれます。中央の都はスイートシティです。'],b:['女王が治め、子どもたちが大臣として島を1つずつ受け持ちます。','いろいろな種族が一緒に暮らす代わりに、住民は決まった時期に寿命を納めます。']},
+wano:{a:['高い土地の真ん中がくぼみ、川で6つの地方に分かれています。中央に「花の都」があります。','地方で季節がちがい、鈴後は雪、白舞は秋のような気候です。'],b:['将軍が治め、侍がいる国です。世界政府には入っていません。','武器の工場が増え、都の外では水や畑が汚れていました。'],c:['入り口は、大きな滝を登る道と、かくれた港の2つだけです。']},
+egg:{a:['下は工場のある層、雲の上は研究所のある層に分かれています。'],b:['世界政府の科学者の研究所があり、進んだ技術が使われています。'],c:['近くの海は吹雪と渦が激しく、船が近づきにくい島です。','エルバフとの間には、眠気をさそう霧の海があります。']},
+elbaf:{a:['地面に近い寒い層、村のある明るい層、いちばん上の層の3段に分かれています。','枝の上の道で、村と村がつながっています。'],b:['巨人族のウォーランド王国です。木の上なので、火と雷を特におそれます。']},
+hachi:{b:['昔は罪人を送る島でした。いまは店の人まで元は悪党です。','金の鉱脈があり、裏の世界の人が集まるようになりました。']},
+lode:{c:['ここより先は針が乱れて、指針では進めません。','名前から「最後の島」だと思われやすい場所ですが、その先があります。']},
+laugh:{c:['場所を知るには、世界にある4つの特別な石碑を読み、書かれた地点を結ぶ必要があります。'],b:['島の様子は、ほとんど明かされていません。']}};
+const NOTE_T={a:'つくり',b:'暮らし',c:'つながり'};
 
 {
 const $=i=>document.getElementById(i),T=window.THREE,D=Math.PI/180,el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -185,6 +226,9 @@ const calmMo=matchMedia('(prefers-reduced-motion: reduce)');
 let lv=1,mode='step',si=0,cur=null,full=false;
 try{lv=Math.min(3,Math.max(1,+localStorage.getItem('sekai.lv')||1))}catch(e){}
 const shown=()=>ISLES.filter(i=>i.lv<=lv);
+// いまの範囲で見せてよい詳しい説明だけを返す
+const notes=(i,k)=>((NOTES[i.id]||{})[k]||[]).filter(x=>!Array.isArray(x)||x[1]<=lv).map(x=>Array.isArray(x)?x[0]:x);
+const allNotes=i=>['a','b','c'].flatMap(k=>notes(i,k));
 const pos=(lat,lon,r=1)=>new T.Vector3(Math.cos(lat*D)*Math.sin(lon*D)*r,Math.sin(lat*D)*r,Math.cos(lat*D)*Math.cos(lon*D)*r);
 
 /* ---------- 3D ---------- */
@@ -294,7 +338,8 @@ function start3d(){
 const st=()=>STEPS[si];
 function text(){const M=$('more');M.textContent='';let n,i;
  if(mode==='step'){const s=st();$('kind').textContent='世界のしくみ';$('ttl').textContent=s.t;$('sum').textContent=s.s;for(const x of s.d){if(x.lv&&x.lv>lv)continue;M.append(el('p','',x.t||x))}n=STEPS.length;i=si}
- else{const L=shown();if(!L.includes(cur))cur=L[0];$('kind').textContent=SEAS[cur.sea];$('ttl').textContent=cur.n;$('sum').textContent=cur.s;const d=el('dl');for(const[a,b]of[['場所',SEAS[cur.sea]],['気候',cur.c||'資料では確かめられませんでした'],['図の位置',cur.p>1?'並び順や位置関係が資料にあります':'どの海かだけが資料にあり、位置は推測です']])d.append(el('dt','',a),el('dd','',b));M.append(d);n=L.length;i=L.indexOf(cur)}
+ else{const L=shown();if(!L.includes(cur))cur=L[0];$('kind').textContent=SEAS[cur.sea];$('ttl').textContent=cur.n;$('sum').textContent=cur.s;for(const k of['a','b','c']){const N=notes(cur,k);if(!N.length)continue;const s=el('div','nt');s.append(el('h3','',NOTE_T[k]));for(const t of N)s.append(el('p','',t));M.append(s)}
+ const d=el('dl');for(const[a,b]of[['場所',SEAS[cur.sea]],['気候',cur.c||'資料では確かめられませんでした'],['図の位置',cur.p>1?'並び順や位置関係が資料にあります':'どの海かだけが資料にあり、位置は推測です']])d.append(el('dt','',a),el('dd','',b));M.append(d);n=L.length;i=L.indexOf(cur)}
  $('dots').textContent=(i+1)+' / '+n;$('prev').disabled=i===0&&mode==='step';$('next').textContent=mode==='step'&&i===n-1?'島を見る':'次へ';$('body').scrollTop=0;$('t1').setAttribute('aria-pressed',mode==='step');$('t2').setAttribute('aria-pressed',mode==='isle')}
 function show(){text();if(!G)return;const s=mode==='step'?st():null;G.scene(s);G.labels(s);if(s)G.go(s.view[0],s.view[1],s.view[2]);else G.go(cur.lon+(cur.sea==='red'?10:0),Math.max(-50,Math.min(50,cur.lat*.8+8)),['east','west','north','south'].includes(cur.sea)?.8:.62)}
 function pick(i){cur=i;mode='isle';for(const d of document.querySelectorAll('dialog'))d.open&&d.close();show()}
@@ -304,18 +349,17 @@ $('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('open').onclick=(
 $('zi').onclick=()=>G&&G.zoom(.8);$('zo').onclick=()=>G&&G.zoom(1.25);$('zh').onclick=()=>show();
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft'&&!$('prev').disabled)move(-1);else if(e.key==='+'||e.key===';')G&&G.zoom(.85);else if(e.key==='-')G&&G.zoom(1.18)});
 // ネタバレの範囲
-function levels(){$('lvt').textContent=LEVELS[lv-1][0];$('lv').textContent='';LEVELS.forEach((l,i)=>{const b=el('button');b.id='lv'+(i+1);b.setAttribute('aria-pressed',lv===i+1);b.append(el('b','',l[0]),el('span','',l[1]));b.onclick=()=>{lv=i+1;try{localStorage.setItem('sekai.lv',lv)}catch(e){}levels();$('dl').close();show()};$('lv').append(b)})}
+function levels(){$('src').textContent='';let hid=0;for(const[a,u,l]of SRC){if((l||1)>lv){hid++;continue}const e=el('li'),k=el('a','',a);k.href=u;k.target='_blank';k.rel='noopener';e.append(k);$('src').append(e)}if(hid)$('src').append(el('li','',`ほかに${hid}件は、名前がネタバレになるため隠しています。`));$('lvt').textContent=LEVELS[lv-1][0];$('lv').textContent='';LEVELS.forEach((l,i)=>{const b=el('button');b.id='lv'+(i+1);b.setAttribute('aria-pressed',lv===i+1);b.append(el('b','',l[0]),el('span','',l[1]));b.onclick=()=>{lv=i+1;try{localStorage.setItem('sekai.lv',lv)}catch(e){}levels();$('dl').close();show()};$('lv').append(b)})}
 $('lvb').onclick=()=>$('dl').showModal();
 // 島の一覧
 let sea='';const kata=s=>s.replace(/[ぁ-ん]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).toLowerCase();
 function list(){const q=kata($('q').value.trim()),L=$('list');L.textContent='';$('chips').textContent='';for(const k of['',...Object.keys(SEAS)]){if(k&&!shown().some(i=>i.sea===k))continue;const b=el('button','',k?SEAS[k]:'すべて');b.setAttribute('aria-pressed',sea===k);b.onclick=()=>{sea=k;list()};$('chips').append(b)}
- const r=shown().filter(i=>(!sea||i.sea===sea)&&(!q||kata(i.n+i.s+i.c+SEAS[i.sea]).includes(q)));for(const i of r){const b=el('button');b.append(el('b','',i.n),el('small','',SEAS[i.sea]),el('span','',i.s));b.onclick=()=>pick(i);L.append(b)}
+ const r=shown().filter(i=>(!sea||i.sea===sea)&&(!q||kata([i.n,i.s,i.c,SEAS[i.sea],...allNotes(i)].join('\n')).includes(q)));for(const i of r){const b=el('button'),hit=q&&!kata(i.n+i.s+i.c+SEAS[i.sea]).includes(q)&&allNotes(i).find(t=>kata(t).includes(q));b.append(el('b','',i.n),el('small','',SEAS[i.sea]),el('span','',hit||i.s));b.onclick=()=>pick(i);L.append(b)}
  const h=ISLES.length-shown().length;$('hid').textContent=(r.length?'':'見つかりませんでした。別の言葉でもさがせます。')+(h?` ほかに${h}か所は、ネタバレの範囲の外なので隠しています。`:'')}
 $('q').oninput=list;$('t2').onclick=()=>{sea='';$('q').value='';list();$('di').showModal();$('di').querySelector('.db').scrollTop=0;$('q').blur()};
 $('t1').onclick=()=>{mode='step';show()};$('t3').onclick=()=>{$('ds').showModal();$('ds').querySelector('.db').scrollTop=0};
 for(const d of document.querySelectorAll('dialog')){d.querySelector('[data-x]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 for(const[a,b]of DIFF){const p=el('p');p.append(el('b','',a+'：'),b);$('diff').append(p)}
-for(const[a,u]of SRC){const l=el('li'),k=el('a','',a);k.href=u;k.target='_blank';k.rel='noopener';l.append(k);$('src').append(l)}
 levels();text();
 const NO3D='この画面では3Dの図を出せませんでした。説明と島の一覧は、このまま読めます。';
 function boot(){try{if(!T)throw Error('three');G=start3d();$('no3d').hidden=true;$('no3d').textContent=NO3D;show()}catch(e){G=null;console.error(e);$('no3d').textContent=NO3D;$('no3d').hidden=false;$('zoom').hidden=true;$('labels').textContent=''}}
