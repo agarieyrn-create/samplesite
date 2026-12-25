@@ -4,13 +4,16 @@
 <meta name="description" content="ドラゴンボールの世界のつくりを3Dで見て回る、非公式のファンページです。">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="img/earth-color.webp?v=10c674bf">
+<link rel="preload" as="image" href="img/earth-shape.webp?v=8edeb59f">
+<link rel="preload" as="script" href="three.min.js?v=128">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=b75ce99e) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=c9878693) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-la-400.woff2?v=b89e5555) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=fc17da80) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=e69ded7f) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-la-700.woff2?v=03116c61) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=a1443c49) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=ff863464) format("woff2");}
 @font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-la-900.woff2?v=81d5c076) format("woff2");unicode-range:U+0-FF}
 :root{color-scheme:light;--bg:#070b0e;--paper:#fbfdfc;--tint:#e6eff0;--line:#c9d7d9;--ink:#12242d;--sub:#4b626b;--hot:#ff6a4a;--ih:88px;--nh:62px;--sb:env(safe-area-inset-bottom,0px);
 --edge:1.5px 0 0 #0b1a22,-1.5px 0 0 #0b1a22,0 1.5px 0 #0b1a22,0 -1.5px 0 #0b1a22,1.1px 1.1px 0 #0b1a22,-1.1px 1.1px 0 #0b1a22,1.1px -1.1px 0 #0b1a22,-1.1px -1.1px 0 #0b1a22}
@@ -300,6 +303,7 @@ body.fly header *,body.fly #dock *,body.fly #tools *,body.tour header *,body.tou
 </section>
 <div id="msg">3Dを準備しています</div>
 <script src="three.min.js?v=128"></script>
+<script>window.EARTHMAP=['img/earth-color.webp?v=10c674bf', 'img/earth-shape.webp?v=8edeb59f'];</script>
 <script>
 // 表示する中身。文章はすべてこのページのために書いたもの。
 // tag: s=作中に出てくる g=設定図・ガイド本 a=アニメで描かれた d=諸説あり p=置き場所はこのページの推測
@@ -479,17 +483,21 @@ SRC.push(
 </script>
 <script>
 // 質感づくり。模様は最初に一度だけ画像に焼き、毎フレームは貼るだけにして軽くする
-function makeLook(T,gl,uT){
+function makeLook(T,gl,uT,boot){
 const C=h=>{const c=new T.Color(h);return c};
 const L={uL:{value:new T.Vector3(-.6,.5,.6)}};
-const N3=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+// Windows(Direct3D)は、くり返しを全部書き下そうとして準備が長引く。回数を実行時に決める形にして防ぐ
+const loop=s=>boot.d3d&&gl.capabilities.isWebGL2?s.replace(/for\(int (\w+)=(-?)(\d+);/g,(m,v,g,n)=>`for(int ${v}=Z0${n==='0'?'':(g||'+')+n};`):s;L.loop=loop;
+const N3=(boot.d3d&&gl.capabilities.isWebGL2?`uniform float zz;
+#define Z0 int(zz)
+`:'')+loop(`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<7;i++){s+=a*n3(p);p=p.yzx*2.03+7.13;a*=.5;}return s;}
 float rg(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){float n=1.-abs(n3(p)*2.-1.);s+=a*n*n;p=p.zxy*2.07+3.7;a*=.5;}return s;}
 vec2 vor(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),q=i+g;vec3 r=g+vec3(h3(q),h3(q+31.7),h3(q+77.3))-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(vec2(a,b));}
 vec2 vor2(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){vec2 g=vec2(x,y);vec3 q=vec3(i+g,5.);vec2 r=g+vec2(h3(q),h3(q+31.7))-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(vec2(a,b));}
 // 高さを2色に分けて細かく持つ
-vec4 pk(float h){h=clamp(h*.5,0.,.9999)*255.;return vec4(floor(h)/255.,fract(h),0.,1.);}float un(vec4 q){return (q.r+q.g/255.)*2.;}`;
+vec4 pk(float h){h=clamp(h*.5,0.,.9999)*255.;return vec4(floor(h)/255.,fract(h),0.,1.);}float un(vec4 q){return (q.r+q.g/255.)*2.;}`);
 const TONE=`vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 tone(vec3 c){c=max(c,0.)*.92;c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);return pow(c,vec3(.4545));}`;
 // アニメ調の塗り: 影・ふつう・明るい面の3色だけにする
@@ -499,8 +507,10 @@ L.N3=N3;L.TONE=TONE;L.CEL=CEL;
 const VQ=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1),qm=new T.Mesh(new T.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
 function bake(w,h,body,u={},opt={}){const rt=new T.WebGLRenderTarget(w,h,{depthBuffer:false,stencilBuffer:false,generateMipmaps:!opt.raw,minFilter:opt.raw?T.NearestFilter:T.LinearMipmapLinearFilter,magFilter:opt.raw?T.NearestFilter:T.LinearFilter,wrapS:T.RepeatWrapping,wrapT:opt.clamp?T.ClampToEdgeWrapping:T.RepeatWrapping,anisotropy:4});
- const m=new T.ShaderMaterial({uniforms:u,vertexShader:VQ,fragmentShader:N3+`varying vec2 vUv;`+body,depthTest:false,depthWrite:false,blending:T.NoBlending});qm.material=m;gl.setRenderTarget(rt);gl.render(qs,qc);gl.setRenderTarget(null);m.dispose();rt.texture.userData={rt};return rt.texture}
-const drop=t=>t.userData.rt.dispose();
+ const m=new T.ShaderMaterial({uniforms:Object.assign({},u),vertexShader:VQ,fragmentShader:N3+`varying vec2 vUv;`+(/texture2D/.test(body)?body:loop(body)),depthTest:false,depthWrite:false,blending:T.NoBlending});
+ L.jobs.push({m,first:L.first,run(){qm.material=m;gl.setRenderTarget(rt);gl.render(qs,qc);gl.setRenderTarget(null)}});rt.texture.userData={rt};return rt.texture}
+// 模様を焼く仕事は並べておき、描き方の準備ができてから順に片づける
+L.jobs=[];L.first=true;L.bake=bake;const drop=t=>L.jobs.push({first:L.first,run(){t.userData.rt.dispose()}});
 const col=h=>({value:C(h)}),f=v=>({value:v});
 
 /* ---- 惑星 ---- */
@@ -982,6 +992,35 @@ const DRIFT={petal:[0xffb8d0,0xffffff,-.20,.22,1,.95,1],leaf:[0x9ad05c,0xf0d060,
 
 </script>
 <script>
+// 描き方(シェーダー)の準備係。ブラウザの裏側で同時に進め、終わったものから表示する。
+// 1つずつ終わるのを待つと、Windowsでは開くまでが長くなり、時間切れで絵が黒くなることがある
+function makeBoot(T,gl,cam){
+const C=gl.getContext(),px=C.getExtension('KHR_parallel_shader_compile'),inf=C.getExtension('WEBGL_debug_renderer_info');
+let gpu='';try{gpu=String(inf?C.getParameter(inf.UNMASKED_RENDERER_WEBGL):C.getParameter(C.RENDERER))}catch(e){}
+const B={gpu,d3d:/Direct3D|D3D/i.test(gpu)||!!window.__d3d,slow:/SwiftShader|Basic Render|llvmpipe|Software/i.test(gpu),bad:[],n:0,done:0,px:!!px};
+gl.debug.checkShaderErrors=false;
+const wait=new Map();let groups=[];
+// objs: 物か、描き方の一覧。使う描き方をまとめて頼み、全部そろったら f(うまくいったか)
+B.prep=(objs,f)=>{const ms=new Set(),hold=new T.Group(),G={left:new Set(),ok:true,f};
+ for(const o of objs){if(o.isMaterial){const m=new T.Mesh(B.geo||(B.geo=new T.PlaneGeometry(2,2)),o);hold.add(m);ms.add(o)}else o.traverse(q=>{if(q.material)(Array.isArray(q.material)?q.material:[q.material]).forEach(m=>ms.add(m))})}
+ if(px)C.getProgramParameter=function(p,k){return k===C.ACTIVE_UNIFORMS?0:WebGL2orGL(p,k)};
+ const was=new Set(gl.info.programs);
+ try{for(const o of objs)if(!o.isMaterial)gl.compile(o,cam);if(hold.children.length)gl.compile(hold,cam)}finally{delete C.getProgramParameter}
+ for(const m of ms){const p=gl.properties.get(m).currentProgram;if(!p)continue;let e=wait.get(p);if(!e&&!was.has(p)){e={p,ms:new Set(),stub:!!px};wait.set(p,e);B.n++}if(e){if(!e.ms.has(m)){e.ms.add(m);if(m.visible){m.visible=false;m.userData.wait=1}}G.left.add(p)}else if(p.bad){G.ok=false;m.visible=false}}
+ groups.push(G);return G};
+const WebGL2orGL=(p,k)=>Object.getPrototypeOf(C).getProgramParameter.call(C,p,k);
+function finish(e){const p=e.p;wait.delete(p);B.done++;const ok=C.getProgramParameter(p.program,C.LINK_STATUS);
+ if(!ok){p.bad=true;B.bad.push((p.name||'')+' '+String(C.getProgramInfoLog(p.program)).slice(0,160));return}
+ if(e.stub){const u=p.getUniforms(),K=u.constructor,n=new K(C,p.program);u.seq=n.seq;u.map=n.map;for(const m of e.ms){const q=gl.properties.get(m);if(q.currentProgram===p)q.uniformsList=K.seqWithValue(u.seq,q.uniforms)}}
+ for(const m of e.ms)if(m.userData.wait){m.visible=true;delete m.userData.wait}}
+// 終わったものを受け取る。1回に使う時間は ms まで
+B.poll=(ms=8)=>{const t=performance.now();for(const e of[...wait.values()]){if(px&&!C.getProgramParameter(e.p.program,px.COMPLETION_STATUS_KHR))continue;finish(e);if(performance.now()-t>ms)break}
+ for(const G of groups.slice()){for(const p of G.left)if(!wait.has(p)){G.left.delete(p);if(p.bad)G.ok=false}if(!G.left.size){groups.splice(groups.indexOf(G),1);if(G.f)G.f(G.ok)}}
+ return groups.length};
+return B}
+
+</script>
+<script>
 // 空を飛ぶ主人公。どの作品の人物にも寄せない自作のデザイン:
 // 白い飛行帽と丸いゴーグル、すもも色の布の羽、水色と白のしま模様の長いマフラー、背中に小さな荷物
 function makeHero(T,KIT,pack,objM,V){
@@ -1038,7 +1077,7 @@ return{g,extra:[sc,si,...tr],trM,reset(){fresh=true},
 </script>
 <script>
 // 地表まで近づける地球。地形は1つの式から作り、近づいた所だけ細かい地図を焼き直して重ねる(遠くは粗いまま)
-function makeEarth(T,gl,LK,uT,still,uPx){
+function makeEarth(T,gl,LK,uT,still,uPx,boot){
 const KIT=makeKit(T);
 const RE=10,HS=.085,TAU=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z),D2=Math.PI/180;
 const dir=(lon,lat)=>{const a=lon*D2,b=lat*D2;return V(Math.cos(b)*Math.cos(a),Math.sin(b),-Math.cos(b)*Math.sin(a))};
@@ -1123,20 +1162,30 @@ const U={LAND:{value:LAND},MT:{value:MT},DR:{value:DR},PL:{value:PL},RA:{value:R
 const VQ=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1),qm=new T.Mesh(new T.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
 const rtN=(w,h,raw,rep)=>new T.WebGLRenderTarget(w,h,{depthBuffer:false,stencilBuffer:false,generateMipmaps:false,minFilter:raw?T.NearestFilter:T.LinearMipmapLinearFilter,magFilter:raw?T.NearestFilter:T.LinearFilter,wrapS:rep?T.RepeatWrapping:T.ClampToEdgeWrapping,wrapT:T.ClampToEdgeWrapping,anisotropy:4});
-// 0:全体(経緯度) 1:近くの正方形
-const POS=[`vec3 at(vec2 u){float f=u.x*6.2831853,t=(1.-u.y)*3.14159265;return vec3(-cos(f)*sin(t),cos(t),sin(f)*sin(t));}`,`uniform vec3 cc,ce,cn;uniform float cr;vec3 at(vec2 u){vec2 q=(u*2.-1.)*cr;return normalize(cc+ce*q.x+cn*q.y);}`];
-const mats=[0,1].map(k=>{const loc=()=>k?{cc:{value:V(1,0,0)},ce:{value:V(0,0,-1)},cn:{value:V(0,1,0)},cr:{value:1}}:{};
- const mk=(f,u)=>new T.ShaderMaterial({uniforms:u,vertexShader:VQ,fragmentShader:LK.N3+`varying vec2 vUv;`+POS[k]+f,depthTest:false,depthWrite:false,blending:T.NoBlending});
- const h=mk(MACRO+`void main(){gl_FragColor=pk(terra(at(vUv))+1.);}`,Object.assign({LAND:U.LAND,MT:U.MT,PL:U.PL,oc:{value:6}},loc()));
+const AT=`uniform vec3 cc,ce,cn;uniform float cr;vec3 at(vec2 u){vec2 q=(u*2.-1.)*cr;return normalize(cc+ce*q.x+cn*q.y);}`;
+// 近くの正方形を焼く
+const mats=(()=>{const loc=()=>({cc:{value:V(1,0,0)},ce:{value:V(0,0,-1)},cn:{value:V(0,1,0)},cr:{value:1}});
+ const mk=(f,u)=>new T.ShaderMaterial({uniforms:u,vertexShader:VQ,fragmentShader:LK.N3+`varying vec2 vUv;`+AT+f,depthTest:false,depthWrite:false,blending:T.NoBlending});
+ const h=mk(LK.loop(MACRO)+`void main(){gl_FragColor=pk(terra(at(vUv))+1.);}`,Object.assign({LAND:U.LAND,MT:U.MT,PL:U.PL,oc:{value:6}},loc()));
  // 傾き(東向き,北向き)
- const n=mk(`uniform sampler2D hm;uniform vec2 tx;uniform float sx;float H(vec2 u){return max(un(texture2D(hm,u))-1.,0.);}void main(){float s=${k?'1.':'max(sin((1.-vUv.y)*3.14159265),.1)'};vec2 g=vec2((H(vUv+vec2(tx.x,0.))-H(vUv-vec2(tx.x,0.)))/s${k?'':'*.5'},H(vUv+vec2(0.,tx.y))-H(vUv-vec2(0.,tx.y)))*sx;float z=un(texture2D(hm,vUv))-1.;gl_FragColor=vec4(g/(1.+abs(g))*.5+.5,z<0.?clamp(-z*6.,.02,1.):0.,1.);}`,{hm:{value:null},tx:{value:new T.Vector2()},sx:{value:1}});
- const c=mk(COLOR+`uniform sampler2D hm,nm;uniform float px,ik;uniform vec2 tx;float hh(float x,float y){return un(texture2D(hm,vUv+tx*vec2(x,y)))-1.;}void main(){vec2 g=texture2D(nm,vUv).xy*2.-1.;g=g/(1.-min(abs(g),.98));float h=hh(0.,0.),w=0.,lo=1.,hi=-1.,av=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){float q=hh(float(i),float(j));w+=(q<0.?1.:0.)*(i==0?2.:1.)*(j==0?2.:1.)/16.;lo=min(lo,q);hi=max(hi,q);av+=max(q,0.)/9.;}float lap=(av-max(h,0.))*ik;float s=length(g)/(1.+length(g))*.7;vec3 p=at(vUv);if(w<=0.||w>=1.)gl_FragColor=paint(p,h,s,px,lap);else{vec4 a=paint(p,max(hi,.001),s,px,0.),b=paint(p,min(lo,-.001),0.,px,0.);gl_FragColor=vec4(mix(a.rgb,b.rgb,w),w>.5?1.:0.);}}`,Object.assign({DR:U.DR,PL:U.PL,RA:U.RA,RB:U.RB,hm:{value:null},nm:{value:null},tx:{value:new T.Vector2()},px:{value:.003},ik:{value:1}},loc()));
- return{h,n,c}});
+ const n=mk(`uniform sampler2D hm;uniform vec2 tx;uniform float sx;float H(vec2 u){return max(un(texture2D(hm,u))-1.,0.);}void main(){vec2 g=vec2((H(vUv+vec2(tx.x,0.))-H(vUv-vec2(tx.x,0.))),H(vUv+vec2(0.,tx.y))-H(vUv-vec2(0.,tx.y)))*sx;float z=un(texture2D(hm,vUv))-1.;gl_FragColor=vec4(g/(1.+abs(g))*.5+.5,z<0.?clamp(-z*6.,.02,1.):0.,1.);}`,{hm:{value:null},tx:{value:new T.Vector2()},sx:{value:1}});
+ const c=mk(LK.loop(COLOR)+`uniform sampler2D hm,nm;uniform float px,ik;uniform vec2 tx;float hh(float x,float y){return un(texture2D(hm,vUv+tx*vec2(x,y)))-1.;}void main(){vec2 g=texture2D(nm,vUv).xy*2.-1.;g=g/(1.-min(abs(g),.98));float h=hh(0.,0.),w=0.,lo=1.,hi=-1.,av=0.;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){float q=hh(float(i),float(j));w+=(q<0.?1.:0.)*(i==0?2.:1.)*(j==0?2.:1.)/16.;lo=min(lo,q);hi=max(hi,q);av+=max(q,0.)/9.;}float lap=(av-max(h,0.))*ik;float s=length(g)/(1.+length(g))*.7;vec3 p=at(vUv);bool sh=w>0.&&w<1.;vec4 a=vec4(0.);`+LK.loop(`for(int i=0;i<2;i++){if(i==1&&!sh)break;bool B=i==1;vec4 b=paint(p,B?min(lo,-.001):sh?max(hi,.001):h,B?0.:s,px,sh?0.:lap);a=B?vec4(mix(a.rgb,b.rgb,w),w>.5?1.:0.):b;}`)+`gl_FragColor=a;}`,Object.assign({DR:U.DR,PL:U.PL,RA:U.RA,RB:U.RB,hm:{value:null},nm:{value:null},tx:{value:new T.Vector2()},px:{value:.003},ik:{value:1}},loc()));
+
+ // 軽い版: 全体の地図を引きのばし、場所の地面だけ描き足す。細かい版の準備ができるまでと、細かい版が使えない機械で使う
+ const UV=`uniform sampler2D bh,bc;const vec2 BS=vec2(2048.,1024.);float rh(vec2 i){return un(texture2D(bh,(vec2(mod(i.x,BS.x),clamp(i.y,0.,BS.y-1.))+.5)/BS,-9.))-1.;}vec2 lu(vec3 p){return vec2(fract(atan(p.z,-p.x)/6.2831853),1.-acos(clamp(p.y,-1.,1.))/3.14159265);}`;
+ const h2=mk(LK.loop(UP)+UV+`float bl(vec3 p,vec4 b){vec3 d=p-b.xyz;return exp(-.693*dot(d,d)/(b.w*b.w));}`+LK.loop(`void lay(vec3 p,inout float h){float pw=0.,ph=0.;for(int i=0;i<${nP};i++){vec4 c;float H,ty;upl(PL[i],c,H,ty);float k=smoothstep(.3,.74,bl(p,c));if(k>pw){pw=k;ph=H;}}h=mix(h,ph,pw);}`)+`void main(){vec3 p=at(vUv);vec2 q=lu(p)*BS-.5,i=floor(q),f=fract(q);f=f*f*(3.-2.*f);float h=mix(mix(rh(i),rh(i+vec2(1.,0.)),f.x),mix(rh(i+vec2(0.,1.)),rh(i+vec2(1.,1.)),f.x),f.y);lay(p,h);gl_FragColor=pk(h+1.);}`,Object.assign({PL:U.PL,bh:{value:null}},loc()));
+ const c2=mk(LK.loop(UP)+UV+LK.loop(`vec4 lay(vec3 p,vec4 o){for(int i=0;i<${nP};i++){vec4 c;float H,ty;upl(PL[i],c,H,ty);float r=distance(p,c.xyz)/c.w;if(r>1.||ty<.5||H<0.)continue;vec3 k=ty<1.5?vec3(.86,.85,.80):ty<2.5?vec3(.78,.60,.45):ty<3.5?vec3(.95,.98,1.):ty<4.5?vec3(.66,.80,.32):ty<5.5?o.rgb:ty<6.5?vec3(.45,.30,.32):ty<7.5?vec3(.46,.73,.31):ty<8.5?vec3(.95,.82,.54):ty<9.5?vec3(.93,.86,.71):ty<10.5?vec3(.58,.81,.34):vec3(.56,.81,.33);o=mix(o,vec4(k,0.),1.-smoothstep(.68,.74,r));}return o;}`)+`void main(){vec3 p=at(vUv);vec4 o=texture2D(bc,lu(p),-9.);if(o.a<.5)o=lay(p,o);gl_FragColor=o;}`,Object.assign({PL:U.PL,bc:{value:null},bh:{value:null}},loc()));
+ return{full:{h,n,c},lite:{h:h2,n,c:c2}}})();
 function pass(m,rt,y0,y1,last){qm.material=m;const w=rt.width,h=rt.height;rt.scissorTest=true;rt.scissor.set(0,Math.floor(h*y0),w,Math.ceil(h*(y1-y0))+1);rt.texture.generateMipmaps=!!last&&rt.texture.minFilter!==T.NearestFilter;const o=gl.getRenderTarget(),ac=gl.autoClear;gl.autoClear=false;gl.setRenderTarget(rt);gl.render(qs,qc);gl.setRenderTarget(o);gl.autoClear=ac}
 const setOf=(w,h,rep)=>({h:rtN(w,h,1,rep),n:rtN(w,h,0,rep),c:rtN(w,h,0,rep)});
 const slopeK=HS/RE*2.4; // 見やすいよう傾きを強める
-const BW=window.__hold?1024:2048;const base=setOf(BW,BW/2,true);
-{const m=mats[0];m.h.uniforms.oc.value=6.6;pass(m.h,base.h,0,1,1);m.n.uniforms.hm.value=base.h.texture;m.n.uniforms.tx.value.set(1/BW,2/BW);m.n.uniforms.sx.value=slopeK/(4*Math.PI/BW);pass(m.n,base.n,0,1,1);m.c.uniforms.hm.value=base.h.texture;m.c.uniforms.nm.value=base.n.texture;m.c.uniforms.px.value=.003;m.c.uniforms.ik.value=slopeK/.0031;m.c.uniforms.tx.value.set(1/BW,2/BW);pass(m.c,base.c,0,1,1)}
+const BW=2048;const base=setOf(BW,BW/2,true);
+// 全体の地図は、先に描いておいた画像(色と、傾き・高さ・水と森)を読む。その場で描かないので早く、機械による失敗もない
+const pic=[0,1].map(()=>{const t=new T.Texture();t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter;return t});let picOk=0,picNg=false;const IM=window.EARTHMAP||[];pic.forEach((t,i)=>{const im=new Image();im.onload=()=>{t.image=im;t.needsUpdate=true;picOk++};im.onerror=()=>{picNg=true};im.src=IM[i]});
+const upk=new T.ShaderMaterial({uniforms:{i0:{value:pic[0]},i1:{value:pic[1]},k:{value:0}},vertexShader:VQ,fragmentShader:`uniform sampler2D i0,i1;uniform float k;varying vec2 vUv;float P(vec2 o){vec2 q=clamp(vUv,vec2(.0005,.001),vec2(.9995,.999));return texture2D(i1,(q+o)*.5).r;}
+float hd(float v){float t=v*2.-1.004;return sign(t)*t*t;}vec4 pk(float h){h=clamp(h*.5,0.,.9999)*255.;return vec4(floor(h)/255.,fract(h),0.,1.);}
+void main(){float h=hd(P(vec2(0.)));if(k<.5)gl_FragColor=pk(h+1.);else if(k<1.5)gl_FragColor=vec4(P(vec2(0.,1.)),P(vec2(1.,1.)),h<-.001?clamp(-h*6.,.02,1.):0.,1.);else gl_FragColor=vec4(texture2D(i0,vUv).rgb,P(vec2(1.,0.)));}`,depthTest:false,depthWrite:false,blending:T.NoBlending});
+LK.jobs.push({m:upk,first:true,ok:()=>picOk>1,run(){['h','n','c'].forEach((n,i)=>{upk.uniforms.k.value=i;pass(upk,base[n],0,1,1)});pic[1].dispose();pic[1].image=null}});for(const q of[mats.lite.h,mats.lite.c])q.uniforms.bh.value=base.h.texture;mats.lite.c.uniforms.bc.value=base.c.texture;
 
 /* ---- 見た目(アニメ調) ---- */
 const sun={value:V(1,0,0)},nite={value:0},eve={value:0},wx={value:new T.Vector4(0,0,0,0)},md={value:new T.Vector4(1,1,1,0)},cp={value:V(0,0,0)},skE={value:V(0,0,-1)},skN={value:V(0,1,0)};
@@ -1152,11 +1201,11 @@ vec3 skyc(vec2 a,vec3 rd){float w=mix(a.y/max(a.x,1e-4),1.,nite);vec3 k=mix(vec3
  k=mix(k,mix(vec3(.42,.34,.66),mix(vec3(.98,.58,.36),vec3(1.,.82,.48),g),smoothstep(.2,1.9,a.x)),eve);k=mix(k,mix(vec3(.05,.08,.24),vec3(.16,.24,.48),smoothstep(.3,2.4,a.x)),nite);vec3 gy=mix(vec3(.46,.55,.68),vec3(.80,.86,.92),smoothstep(.35,2.4,a.x));gy=mix(gy,mix(vec3(.13,.16,.27),vec3(.22,.28,.44),smoothstep(.3,2.4,a.x)),nite);gy*=mix(vec3(1.),vec3(1.02,.84,.76),eve*(1.-nite));k=mix(k,gy,wx.x*.92)+vec3(.35,.38,.48)*wx.z;k=mix(k,md.rgb*(dot(k,vec3(.32,.5,.18))*1.12+.03),md.a*(1.-.5*nite)*(1.-.6*wx.x)*smoothstep(.1,1.7,a.x));return k*mix(.12,1.,w);}
 vec3 haze(vec3 o,vec3 v,float d){vec2 a=air(cp,v,d);return mix(o,skyc(a+vec2(1.6),v),(1.-exp(-a.x*.42))*.78);}`;
 // 手描きの印: 草の束・小花・波の線。くり返して貼る
-const dtl={value:null};{const rt=rtN(512,512,0,true);rt.texture.wrapT=T.RepeatWrapping;qm.material=new T.ShaderMaterial({vertexShader:VQ,fragmentShader:LK.N3+`varying vec2 vUv;float seg(vec2 p,vec2 a,vec2 b,float w){vec2 q=b-a;float t=clamp(dot(p-a,q)/dot(q,q),0.,1.);return smoothstep(w,w*.5,length(p-a-q*t)/(1.-.55*t));}
+const dtl={value:LK.bake(512,512,`float seg(vec2 p,vec2 a,vec2 b,float w){vec2 q=b-a;float t=clamp(dot(p-a,q)/dot(q,q),0.,1.);return smoothstep(w,w*.5,length(p-a-q*t)/(1.-.55*t));}
  void main(){float g=0.,f=0.,w=0.,s=0.;for(int L=0;L<2;L++){float n=L==0?7.:11.;vec2 u=vUv*n,i=floor(u);for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){vec2 c=i+vec2(x,y),m=mod(c,n);vec3 k=vec3(m,float(L)*7.+1.);vec2 o=c+vec2(h3(k),h3(k+17.))-u;o=-o;float r=h3(k+31.);
   if(r<.62){float z=.16+.12*h3(k+5.);g=max(g,max(seg(o,vec2(0.),vec2(-.7,1.)*z,.05),max(seg(o,vec2(0.),vec2(.05,1.35)*z,.05),seg(o,vec2(0.),vec2(.75,.95)*z,.05))));}else if(r<.75){f=max(f,smoothstep(.09,.07,length(o)));}
   float z2=.5*h3(k+9.)+.35;vec2 q=o;q.y+=.05*cos(q.x*9.);w=max(w,smoothstep(.035,.02,abs(q.y))*smoothstep(z2,z2*.6,abs(q.x))*step(.45,h3(k+13.)));}}
-  gl_FragColor=vec4(g,f,w,fb(vec3(vUv*9.,2.)));}`,depthTest:false,depthWrite:false,blending:T.NoBlending});const mt=qm.material;pass(mt,rt,0,1,1);mt.dispose();dtl.value=rt.texture}
+  gl_FragColor=vec4(g,f,w,fb(vec3(vUv*9.,2.)));}`)};
 const groundF=(patch)=>LK.N3+CEL+`uniform sampler2D tc,tn,dt,tk;uniform vec4 h0,h1;uniform float ck,near_,uT;${patch?'uniform vec3 pe,pn;':''}varying vec3 W;varying vec2 U;
 void main(){vec3 p=normalize(W);${patch?'if(distance(p,h0.xyz)>h0.w)discard;':''}if(distance(p,h1.xyz)<h1.w)discard;
  vec4 c=texture2D(tc,U),tt=texture2D(tn,U);vec2 g=tt.xy*2.-1.;g=g/(1.-min(abs(g),.97));
@@ -1180,14 +1229,17 @@ const bm=new T.Mesh(new T.SphereGeometry(1,320,160),new T.ShaderMaterial({unifor
 const GN=176,pg=new T.PlaneGeometry(2,2,GN,GN);
 const lev=[{w:window.__hold?512:768,k:4,lo:.14,hi:.8,far:9},{w:window.__hold?768:1024,k:1,lo:.045,hi:.8,far:17}].map(o=>{const m=new T.Mesh(pg,new T.ShaderMaterial({uniforms:Object.assign(comm(),{tc:{value:null},tn:{value:null},hm:{value:null},pc:{value:V(1,0,0)},pe:{value:V(0,0,-1)},pn:{value:V(0,1,0)},pr:{value:1}}),vertexShader:UNH+`uniform sampler2D hm;uniform vec3 pc,pe,pn;uniform float pr;varying vec3 W;varying vec2 U;void main(){U=uv;float h=max(un(texture2D(hm,uv))-1.,0.);vec3 p=normalize(pc+(pe*position.x+pn*position.y)*pr);W=p*(${RE}.+h*${HS});gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);}`,fragmentShader:groundF(1)}));m.frustumCulled=false;m.visible=false;g.add(m);
  return Object.assign(o,{m,a:setOf(o.w,o.w),b:setOf(o.w,o.w),cur:null,job:null})});
-function startJob(l,c,r){const N=V(0,1,0).addScaledVector(c,-c.y).normalize(),E=N.clone().cross(c);l.job={c:c.clone(),r,E,N,i:0,n:air.on?12:6,m:air.on?8:4}}  // 飛んでいる間は細かく分けて、1コマの負担を減らす
-function workJob(l){const j=l.job,ST=j.n,s=l.b,m=mats[1];const loc=x=>{x.uniforms.cc.value.copy(j.c);x.uniforms.ce.value.copy(j.E);x.uniforms.cn.value.copy(j.N);x.uniforms.cr.value=j.r};const px=2*j.r/l.w;
- if(j.i<ST){loc(m.h);m.h.uniforms.oc.value=Math.min(9,Math.log2(1/px/4.5)-.6);pass(m.h,s.h,j.i/ST,(j.i+1)/ST,0)}
+let tier=0;const setTier=v=>{tier=v;for(const l of lev){l.job=null;if(l.cur)l.cur.old=1}};
+function startJob(l,c,r){const N=V(0,1,0).addScaledVector(c,-c.y).normalize(),E=N.clone().cross(c);l.job={c:c.clone(),r,E,N,i:0,M:tier>1?mats.full:mats.lite,n:air.on?12:6,m:air.on?8:4}}  // 飛んでいる間は細かく分けて、1コマの負担を減らす
+function workJob(l){const j=l.job,ST=j.n,s=l.b,m=j.M;const loc=x=>{x.uniforms.cc.value.copy(j.c);x.uniforms.ce.value.copy(j.E);x.uniforms.cn.value.copy(j.N);x.uniforms.cr.value=j.r};const px=2*j.r/l.w;
+ if(j.i<ST){loc(m.h);if(m.h.uniforms.oc)m.h.uniforms.oc.value=Math.min(9,Math.log2(1/px/4.5)-.6);pass(m.h,s.h,j.i/ST,(j.i+1)/ST,0)}
  else if(j.i===ST){m.n.uniforms.hm.value=s.h.texture;m.n.uniforms.tx.value.set(1/l.w,1/l.w);m.n.uniforms.sx.value=slopeK/(2*px);pass(m.n,s.n,0,1,1)}
- else{const q=j.i-ST-1;loc(m.c);m.c.uniforms.hm.value=s.h.texture;m.c.uniforms.nm.value=s.n.texture;m.c.uniforms.px.value=px;m.c.uniforms.ik.value=slopeK/px;m.c.uniforms.tx.value.set(1/l.w,1/l.w);pass(m.c,s.c,q/j.m,(q+1)/j.m,q===j.m-1)}
- if(++j.i>ST+j.m){const u=l.m.material.uniforms;u.tc.value=s.c.texture;u.tn.value=s.n.texture;u.hm.value=s.h.texture;u.pc.value.copy(j.c);u.pe.value.copy(j.E);u.pn.value.copy(j.N);u.pr.value=j.r;l.b=l.a;l.a=s;l.cur={c:j.c,r:j.r};l.job=null;holes()}}
+ else{const q=j.i-ST-1;loc(m.c);if(m.c.uniforms.hm){m.c.uniforms.hm.value=s.h.texture;m.c.uniforms.nm.value=s.n.texture;m.c.uniforms.px.value=px;m.c.uniforms.ik.value=slopeK/px;m.c.uniforms.tx.value.set(1/l.w,1/l.w)}pass(m.c,s.c,q/j.m,(q+1)/j.m,q===j.m-1)}
+ if(++j.i>ST+j.m){const u=l.m.material.uniforms;u.tc.value=s.c.texture;u.tn.value=s.n.texture;u.hm.value=s.h.texture;u.pc.value.copy(j.c);u.pe.value.copy(j.E);u.pn.value.copy(j.N);u.pr.value=j.r;l.b=l.a;l.a=s;l.cur={c:j.c,r:j.r};l.job=null;if(j.M===mats.full&&!l.seen&&(!window.__hold||window.__look)){l.seen=1;if(blank(s.c)){boot.bad.push('near map blank');setTier(1)}}holes()}}
+// 焼いた地図が真っ黒なら、描き方がその機械に合っていない
+const blank=rt=>{const a=new Uint8Array(4*16);let n=0;for(let i=0;i<4;i++){gl.readRenderTargetPixels(rt,(rt.width*(.15+.23*i))|0,(rt.height*(.8-.2*i))|0,4,1,a);for(let k=0;k<16;k+=4)if(a[k]+a[k+1]+a[k+2]<12)n++}return n>13};
 const ch=r=>2*Math.sin(Math.atan(r)/2)*.965;
-function holes(){const[a,b]=lev,ha=a.cur&&a.on?new T.Vector4(a.cur.c.x,a.cur.c.y,a.cur.c.z,ch(a.cur.r)):none,hb=b.cur&&b.on?new T.Vector4(b.cur.c.x,b.cur.c.y,b.cur.c.z,ch(b.cur.r)):none;
+function holes(){if(API.flat)return;const[a,b]=lev,ha=a.cur&&a.on?new T.Vector4(a.cur.c.x,a.cur.c.y,a.cur.c.z,ch(a.cur.r)):none,hb=b.cur&&b.on?new T.Vector4(b.cur.c.x,b.cur.c.y,b.cur.c.z,ch(b.cur.r)):none;
  const cut=(v,k)=>v===none?none:new T.Vector4(v.x,v.y,v.z,v.w*k);
  bm.material.uniforms.h1.value.copy(cut(ha,.965));a.m.material.uniforms.h0.value.copy(ha);a.m.material.uniforms.h1.value.copy(cut(hb,.965));b.m.material.uniforms.h0.value.copy(hb);a.m.visible=!!(a.cur&&a.on);b.m.visible=!!(b.cur&&b.on)}
 // 空。地平線には、もくもくした雲を描く
@@ -1269,7 +1321,7 @@ const ink=inkM.clone();ink.uniforms=inkM.uniforms;ink.vertexShader=inkM.vertexSh
  const a=[];for(const s of spots){const f=D[s.e.id];if(!f)continue;KIT.seed(9);const b=KIT.builder();f(b);const ge=b.geo(),m=new T.Mesh(ge,objM),i=new T.Mesh(ge,ink);m.add(i);m.frustumCulled=i.frustumCulled=false;m.position.copy(s.o.position);m.quaternion.copy(s.o.quaternion);if(s.e.id==='x_ice')m.position.copy(s.d).multiplyScalar(RE);g.add(m);a.push(m)}
  const X=V(0,0,0),Y=V(0,0,0),Z=V(0,0,0),mx=new T.Matrix4();const f=d=>{const k=Math.max(0,Math.min(1,(d-7)/8)),v=k>0&&!air.on;for(const m of a){m.visible=v;if(!v)continue;m.scale.setScalar(.2+k*24);
   // 画面の上のほうへ少し起こして、真上から見ても形が分かるようにする
-  Z.copy(m.position).normalize();Y.copy(Z).multiplyScalar(.62).addScaledVector(upC,.8*k).normalize();X.crossVectors(Y,Z.subVectors(cp.value,m.position)).normalize();Z.crossVectors(X,Y);mx.makeBasis(X,Y,Z);m.quaternion.setFromRotationMatrix(mx)}};f.has=Object.keys(D);return f})(),upC=V(0,1,0);
+  Z.copy(m.position).normalize();Y.copy(Z).multiplyScalar(.62).addScaledVector(upC,.8*k).normalize();X.crossVectors(Y,Z.subVectors(cp.value,m.position)).normalize();Z.crossVectors(X,Y);mx.makeBasis(X,Y,Z);m.quaternion.setFromRotationMatrix(mx)}};f.has=Object.keys(D);f.all=a;return f})(),upC=V(0,1,0);
 // 区分けの線
 const grid=new T.Group();grid.visible=false;{const mt=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false}),ln=p=>grid.add(new T.Line(new T.BufferGeometry().setFromPoints(p.map(q=>dir(...q).multiplyScalar(RE+.1))),mt));for(const x of[-160,-80,0,80,160])ln(Array.from({length:70},(_,i)=>[x,-58+i*136/69]));for(const y of[78,32,-12,-58])ln(Array.from({length:180},(_,i)=>[-160+i*320/179,y]))}g.add(grid);
 
@@ -1413,7 +1465,7 @@ function update(dt,cam,k){tk+=dt;if(!fly&&to.u&&cur.c.angleTo(upAt)>.08)to.u=0;i
  nearU.value=cur.d<4?1:0;skE.value.copy(E);skN.value.copy(N);lw.value=1.15*gl.getPixelRatio()/uPx.value;{const c=cuU;cuM.visible=API.cloud&&cur.d<5;c.fz.value=Math.max(0,Math.min(1,(5-cur.d)/1.5));c.cl.value=air.on||cur.d>2?.02:cur.d>1.2?.25:.45;c.nc.value.set(air.on?.03:.35,air.on?.07:.6);c.ctr.value.copy(cur.c);c.ll.value.set(-Math.atan2(cur.c.z,cur.c.x),Math.asin(cur.c.y))}clM.material.uniforms.op.value=API.cloud?Math.max(0,Math.min(1,(cur.d-3.6)/2)):0;clM.visible=clM.material.uniforms.op.value>.01;cks.value=clM.material.uniforms.op.value*.9;
  weather(dt,cam);mood(dt,cam);
  // 細かい地図。飛んでいるあいだは行き先を先に用意する
- for(const l of lev){const cd=fly&&fly.k>.25?fly.d1:lodD();let cc=fly&&fly.k>.25?fly.b:cur.c;const am=air.on&&!air.at;const was=l.on;l.on=cur.d<l.far;if(was!==l.on)holes();if(cd<l.far){const mk=Math.max(0,Math.min(1,(cd-1)/3)),r=Math.min(l.hi,Math.max(l.lo,cd*(.105-.037*mk)*l.k*wide)),q=l.job||l.cur;if(am)cc=cur.c.clone().addScaledVector(head(cur.c,air.h),r*.4).normalize();if(!q||q.c.distanceTo(cc)>q.r*(am?.38:.24)||q.r/r>1.75||r/q.r>1.35){if(!l.job||l.job.i<2||q.c.distanceTo(cc)>q.r*.8)startJob(l,cc,r)}}}
+ if(tier)for(const l of lev){const cd=fly&&fly.k>.25?fly.d1:lodD();let cc=fly&&fly.k>.25?fly.b:cur.c;const am=air.on&&!air.at;const was=l.on;l.on=cur.d<l.far;if(was!==l.on)holes();if(cd<l.far){const mk=Math.max(0,Math.min(1,(cd-1)/3)),r=Math.min(l.hi,Math.max(l.lo,cd*(.105-.037*mk)*l.k*wide)),q=l.job||l.cur;if(am)cc=cur.c.clone().addScaledVector(head(cur.c,air.h),r*.4).normalize();if(!q||q.old||q.c.distanceTo(cc)>q.r*(am?.38:.24)||q.r/r>1.75||r/q.r>1.35){if(!l.job||l.job.i<2||q.c.distanceTo(cc)>q.r*.8)startJob(l,cc,r)}}}
  for(let n=still||dt>.5?40:1;n--;){const l=lev[1].job||null,m=lev[0].job;const j=l&&(!m||lev[1].cur===null||tk%2<2)?lev[1]:m?lev[0]:null;if(!j)break;workJob(j)}
  if(lev[0].job&&lev[1].job===null&&false)workJob(lev[0]);
  for(const s of spots){const d=s.o.position.distanceTo(cam.position);const v=d<4.2;if(v&&!s.mesh&&(dt>.5||still||(!update.b&&(!air.on||tk-lastR>.35)))){raise(s);update.b=true;lastR=tk}s.o.visible=v;if(v&&s.sub){const ink=d<2.6&&!(API.lite>1);s.mesh.children[0].visible=ink;s.mesh.children[1].visible=d<3;for(const[m,f]of s.sub){f(m,uT.value);m.children[0].visible=ink}}}
@@ -1421,7 +1473,15 @@ function update(dt,cam,k){tk+=dt;if(!fly&&to.u&&cur.c.angleTo(upAt)>.08)to.u=0;i
 const vis=s=>{const c=cp.value,n=s.d;return c.dot(n)>RE*1.002-(s.near>.2?.6:.02)};
 function drift(){if(vel){const v=vel;to.c.copy(cur.c);const a=fr(),u=2*Math.min(cur.d,over*.62)*Math.tan(v.fov*Math.PI/360)/v.vh/RE;to.c.addScaledVector(a.r,-v.x*u*5).addScaledVector(a.f,v.y*u*5/Math.max(.45,Math.cos(cur.t))).normalize();if(Math.abs(to.c.y)>.985){to.c.y=Math.sign(to.c.y)*.985;to.c.normalize()}vel=null}}
 const crystal=c=>{const b=KIT.builder();b.add('cone',0,0,0,5.4,6.4,5.4,c,2,0,0,0,0);b.add('cone',0,0,0,5.4,9,5.4,c,2,0,3.14159,0,0);b.add('cone',1.1,1.2,1.6,1.3,3,1.3,0xffffff,2,0,.35,0,0);return pack(b)};
-let wide=1;const API={setWeather(k){WX.kind=k;WX.auto=0;WX.next=1.6},WX,mini:minis.has,crystal,over:()=>over,air,hero,airStart,airOff,probe,hAt,head,bear,raise1:s=>{if(!s.mesh)raise(s)},lite:0,setLite,lev,raise,built,get tv(){return FD.map(f=>f.verts())},setWide(v){wide=v},get fly(){return fly},lon0:-10,glide,g,spots,cur,to,base,flyTo,pan,zoom,spin,stop,drift,update,vis,grid,cloud:true,HS,RE,busy:()=>!!fly||lev.some(l=>l.job),setOver:v=>{over=v},setTime:t=>{time=t},getTime:()=>time,tilt:v=>{tiltAdd=v-autoT(cur.d)},north:()=>{stop();to.h=0;cur.h=wrap(cur.h);tiltAdd=0},near:id=>{const e=by(id);return e.kind==='karin'?1.75:e.id==='pirate'?.42:(e.kind==='city'?.36:.29)*GD(e)[1]}};
+let wide=1;
+/* ---- 準備の順番 ---- */
+// 宇宙から見た地球にいるもの → 近くのもの → 細かい地図
+const far_=[bm,skyM,clM,nl,...minis.all];
+// 地面の描き方が合わない機械では、地図をそのまま貼った球に替える
+const plain=new T.Mesh(new T.SphereGeometry(RE+.004,96,48),new T.MeshBasicMaterial({map:pic[0]}));plain.visible=false;g.add(plain);
+const flat=()=>{if(plain.visible)return;plain.visible=true;bm.visible=false;tier=0;for(const l of lev){l.m.visible=false;l.on=false;l.job=l.cur=null}API.flat=true};
+const near_all=(safe,f)=>{boot.prep([g,mats.lite.h,mats.lite.n,mats.lite.c],()=>{if(API.flat)return f&&f();setTier(1);if(safe)return f&&f();boot.prep([mats.full.h,mats.full.c],ok=>{if(ok&&!API.flat)setTier(2);f&&f()})})};
+const API={first:far_,plain,flat_:flat,near_all,flat:false,get tier(){return tier},get picNg(){return picNg},setWeather(k){WX.kind=k;WX.auto=0;WX.next=1.6},WX,mini:minis.has,crystal,over:()=>over,air,hero,airStart,airOff,probe,hAt,head,bear,raise1:s=>{if(!s.mesh)raise(s)},lite:0,setLite,lev,raise,built,get tv(){return FD.map(f=>f.verts())},setWide(v){wide=v},get fly(){return fly},lon0:-10,glide,g,spots,cur,to,base,flyTo,pan,zoom,spin,stop,drift,update,vis,grid,cloud:true,HS,RE,busy:()=>!!fly||lev.some(l=>l.job),setOver:v=>{over=v},setTime:t=>{time=t},getTime:()=>time,tilt:v=>{tiltAdd=v-autoT(cur.d)},north:()=>{stop();to.h=0;cur.h=wrap(cur.h);tiltAdd=0},near:id=>{const e=by(id);return e.kind==='karin'?1.75:e.id==='pirate'?.42:(e.kind==='city'?.36:.29)*GD(e)[1]}};
 return API}
 
 </script>
@@ -1670,7 +1730,7 @@ function click(b,d){if(d.close!==undefined)close();else if(d.cat){cat=d.cat;fill
  else if(b.id==='tsnd')soundOn(!son);else if(b.id==='tview'){setMode('clean')}else if(b.id==='back')setMode(null);else if(b.id==='btop')intro();
  else if(b.id==='foff')land();else if(b.id==='fgo'){halt();openList()}else if(b.id==='fgear'){gear=(gear+1)%3;A.gear=GEAR[gear][1];store.set('gear',gear);gearBtn()}else if(b.id==='fpass'){const s=pass;if(s){A.to=null;dest(s.e.id)}}
  else if(d.m==='list')openList();else if(d.m==='fly'){fly()}else if(d.m==='tour')tour();else if(d.m==='story')story();else if(d.m==='trip')openTrip();else if(d.m==='games')openGames();else if(d.m==='quiz')quiz();else if(d.m==='qnext')qNext();else if(d.m==='qhint')qHint();else if(d.m==='qend')qEnd();else if(d.m==='tpause')tourPause(!tr.pause);else if(d.m==='stones')openGems();else if(d.m==='free'){setMode(null);X.goHome();toast('気になる場所の名前を<br>タップしてみてください',3000)}else if(d.m==='land')land();else if(d.m==='hover'){A.at=null;hideCard()}else if(d.m==='tnext')tourNext();else if(d.m==='tend')tourEnd();else if(d.m==='reset'){got.clear();store.set('gems',[]);EA.hero.trM.uniforms.rb.value=0;gemBtn();openGems()}}
-let tm=0;const API={card:false,get mode(){return mode},fly,dest,tour,story,quiz,endTour:()=>{const t=tr;tourEnd();return t},openTrip,openGames,get qz(){return qz},get tr(){return tr},intro,land,openList,openGems,click,key,down,move,up,sfx,burst,gems,find,choose,touch,free,pinchAir,wxTold,
+let tm=0;const API={card:false,get mode(){return mode},fly,dest,tour,story,quiz,endTour:()=>{const t=tr;tourEnd();return t},openTrip,openGames,get qz(){return qz},get tr(){return tr},intro,land,openList,openGems,click,key,down,move,up,sfx,burst,gems,find,choose,touch,free,pinchAir,toast,wxTold,
  tap(x,y,lab){if(mode==='quiz'){const p=touch(x,y);if(p&&qz&&qz.s!=='move')EA.glide(p.d);return true}if(!lab&&tapGem(x,y))return true;return!lab&&!X.hit(x,y)?touch(x,y):null},
  tick(dt){tm+=dt;if(X.view==='earth')gemTick(dt,tm);if(mode==='fly')flyTick(dt);else if(mode==='tour')tourTick(dt);else if(mode==='intro')introTick(dt);else if(mode==='quiz')quizTick(dt);else{lines*=1-Math.min(1,dt*6);if(mode==='clean')drift(dt)}draw(dt);ambient(dt)}};
 fx.style.display='none';soundOn(false);gemBtn();if(got.size===GEMS.length)EA.hero.trM.uniforms.rb.value=1;
@@ -1681,6 +1741,8 @@ return API}
 {
 const $=s=>document.querySelector(s),T=window.THREE,msg=$('#msg');
 let gl=null;
+// 前に開いたとき描画が止まった機械では、軽い描き方で始める
+const mem={get(k){try{return sessionStorage.getItem('dbmap.'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('dbmap.'+k,v);return true}catch(e){return false}}},safe=mem.get('safe')==='1',born=performance.now(),TEST=!!window.__hold;
 if(T)try{gl=new T.WebGLRenderer({canvas:$('#cv'),antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(!gl){msg.textContent=T?'このブラウザでは3D表示が使えません。SafariかChromeの新しい版で開いてください。':'3Dの部品を読み込めませんでした。通信を確かめて、開き直してください。'}
 else requestAnimationFrame(()=>setTimeout(start,30));
@@ -1688,15 +1750,21 @@ else requestAnimationFrame(()=>setTimeout(start,30));
 function start(){
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BG=0x05070a,TAU=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z),C=h=>new T.Color(h);
-let dpr=Math.min(devicePixelRatio||1,2),slow=16,cnt=0;gl.setPixelRatio(dpr);gl.setClearColor(BG);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.05,400);
+const cam0=new T.PerspectiveCamera(42,1,.05,400),boot=makeBoot(T,gl,cam0);
+// パソコンは画面が大きいので、描く点の数に上限を置く。足りなければ動きを見てさらに下げる
+const PC=!TEST&&matchMedia('(hover:hover) and (pointer:fine)').matches,LOW=PC?.55:.9;
+let dpr=Math.min(devicePixelRatio||1,2),slow=16,cnt=0;if(PC)dpr=Math.max(LOW,Math.min(dpr,Math.sqrt(2.3e6/(innerWidth*innerHeight))));if(safe&&!TEST)dpr=Math.min(dpr,1);if(boot.slow&&!TEST)dpr=.5;gl.setPixelRatio(dpr);
+$('#cv').addEventListener('webglcontextlost',e=>{e.preventDefault();hold=true;const n=+(mem.get('lost')||0);if(document.hidden){document.addEventListener('visibilitychange',()=>location.reload(),{once:true});return}
+ if(performance.now()-born<9e4)mem.set('safe','1');if(n<3&&mem.set('lost',n+1))location.reload();else{document.body.append(msg);msg.textContent='3Dの表示が止まりました。ほかのタブを閉じて、開き直してください。'}});
+gl.setClearColor(BG);
+const scene=new T.Scene(),cam=cam0;
 const clock={t:0},uT={value:0},uPx={value:1};
 // 乱数は固定。開くたびに同じ星空になる
 let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,G=()=>(R()+R()+R()-1.5)/1.5;
 
 const sh=(o,v,f,u)=>new T.ShaderMaterial(Object.assign({uniforms:Object.assign({uT},u),vertexShader:v,fragmentShader:f},o));
 /* ---------- 部品 ---------- */
-const LK=makeLook(T,gl,uT),EA=makeEarth(T,gl,LK,uT,still,uPx),sph=(r,q=48)=>new T.SphereGeometry(r,q,q/2|0);
+const LK=makeLook(T,gl,uT,boot),EA=makeEarth(T,gl,LK,uT,still,uPx,boot),sph=(r,q=48)=>new T.SphereGeometry(r,q,q/2|0);
 const hash=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
 const vn=(x,z)=>{const i=Math.floor(x),j=Math.floor(z);let f=x-i,g=z-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*f+(c-a)*g+(a-b-c+d)*f*g};
 const fbm=(x,z)=>vn(x,z)*.52+vn(x*2.1+9,z*2.1)*.26+vn(x*4.3,z*4.3+5)*.14+vn(x*8.7+3,z*8.7)*.08;
@@ -1728,7 +1796,7 @@ w=max(w*.8,1.-smoothstep(.0,.03+e,abs(f.y+.5)));float n=fb(o*7.),n2=n3(o*60.);
 vec3 k=mix(vec3(.0015,.003,.006),vec3(.008,.015,.024),n*n*1.6);k*=.7+.5*n2;k+=vec3(.009,.022,.032)*w*(.25+1.*smoothstep(.35,.7,n));k*=.55+.75*smoothstep(-1.,.2,o.y);gl_FragColor=vec4(tone(k),.93);}`,{});
 
 /* ---------- 背景の星空 ---------- */
-const sky=new T.Group();sky.add(LK.sky());sky.add(points(420,()=>{const v=V(G(),G(),G()).normalize().multiplyScalar(150),t=R();return{p:v.toArray(),c:C(t<.18?0xffc9a0:t<.4?0xbfd6ff:0xffffff),b:.3+.7*Math.pow(R(),2),s:.5+1.1*Math.pow(R(),4)}},1));scene.add(sky);
+const sky=new T.Group();sky.add(LK.sky());sky.add(points(420,()=>{const v=V(G(),G(),G()).normalize().multiplyScalar(150),t=R();return{p:v.toArray(),c:C(t<.18?0xffc9a0:t<.4?0xbfd6ff:0xffffff),b:.3+.7*Math.pow(R(),2),s:.5+1.1*Math.pow(R(),4)}},1));scene.add(sky);LK.first=false;
 
 const W={},A={},shells=[],orbits=[],souls=[],spin=[];  // A[view][id]={o:Object3D,r:半径,l:名前を出す高さ}
 const world=k=>{const g=new T.Group();scene.add(g);W[k]=g;A[k]={};return g};
@@ -1933,9 +2001,19 @@ function setHash(){try{history.replaceState(null,'','#'+(sel?view+'-'+sel:view))
 // 宇宙以外の場所は番号順の並びでしか出ないので、並びを戻す
 function toRing(id){if(view==='all'&&id&&!/^u\d/.test(id)&&arr!=='ring'){arr='ring';for(const u of uni)uniGoal(u,u.p);subs()}}
 function pick(id,swiped){toRing(id);const was=sel;sel=id;if(id!==was&&PL)PL.sfx('go');build();bars();measure();id?focusCam():goHome();setHash();if(!swiped)slide()}
-let warm=false;
+/* ---------- 準備 ---------- */
+// いま見る画面の描き方から用意し、残りは裏で少しずつ進める
+const ready_={},asked={};let bakes=null,firstN=1,later=false;
+const jobsOk=j=>(!j.m||j.m.visible&&!j.m.userData.wait)&&(!j.ok||j.ok());
+function runJobs(all,ms){const t=performance.now();const q=LK.jobs;while(q.length){const j=all?q[0]:q.find(j=>j.first);if(!j)break;const bad=j.m&&!j.m.visible&&!j.m.userData.wait;if(!bad&&!jobsOk(j))return false;q.splice(q.indexOf(j),1);if(!bad)j.run();if(performance.now()-t>ms)return !(all?q.length:q.some(j=>j.first))}return true}
+function need(v){if(asked[v])return;asked[v]=1;const e=v==='earth';const js=LK.jobs.filter(j=>j.m&&(e?j.first:true));boot.prep([...(e?EA.first:[W[v]]),EA.plain,sky,...js.map(j=>j.m)],()=>{ready_[v]=1})}
+function makeReady(){boot.poll(TEST?1e4:10);const e=isE();if(!ready_[view])return false;if(!runJobs(!e,TEST?1e4:14))return false;return true}
+// 地球が映ったあと: 近くの景色と細かい地図、そのあとほかの画面
+let bgT=0,told=!boot.slow||TEST;function background(dt){if(!told&&FLY()!=='intro'){told=true;PL.toast('ブラウザの「グラフィック アクセラレーション」が切れているようです。<br>ブラウザの設定で入れると、なめらかに動きます',9000)}boot.poll(5);if(!asked.earth&&(bgT+=dt)>1){bgT=0;need('earth')}if(!later&&ready_.earth){later=true;EA.near_all(safe||boot.slow&&!TEST,()=>{later=2})}
+ if(later===2&&!fast()&&(bgT+=dt)>.35){bgT=0;const v=['u7','all','demon'].find(k=>!asked[k]);if(v)need(v);else if(Object.values(ready_).length>3)runJobs(true,1)}}
+const fast=()=>isE()&&(EA.air.on||EA.busy());
 function show(v,id=null,snap){view=v;toRing(id);sel=id;for(const k of['all','u7','earth','demon'])W[k].visible=k===v;build();bars();subs();measure();slide(true);
- if(v==='earth'){if(!warm){warm=true;gl.compile(scene,cam)}EA.setWide(vw>vh?1.35:1);EA.setOver(overE());if(!snap||still)EA.flyTo(EA.lon0,14,overE()*1.5,{now:1});id?focusCam():goHome();EA.update(1,cam,1);setHash();return}
+ need(v);if(v==='earth'){EA.setWide(vw>vh?1.35:1);EA.setOver(overE());if(!snap||still)EA.flyTo(EA.lon0,14,overE()*1.5,{now:1});id?focusCam():goHome();EA.update(1,cam,1);setHash();return}
  cam.up.set(0,1,0);cam.near=.05;S.t.copy(FIT[v][1]);goHome();S.r=snap&&still?Q.r:rOver()*1.9;S.th=Q.th-.5;S.ph=Q.ph-.12;if(id)focusCam();if(still)Object.assign(S,{th:Q.th,ph:Q.ph,r:Q.r}),S.t.copy(Q.t);setHash()}
 const go=t=>t[0]==='#'?pick(t.slice(1)):show(t);
 const step=d=>{const a=ids();pick(a[(a.indexOf(sel)+d+a.length)%a.length])};
@@ -1986,9 +2064,10 @@ function hit(x,y){if(isE()){let b=null,bd=26;for(const id in A.earth){const s=sc
 /* ---------- 毎フレーム ---------- */
 const cut0=()=>sel==='galaxy';
 const scr={};let prev=performance.now(),ready=false,hold=!!window.__hold,easy=0;
-function frame(now){requestAnimationFrame(frame);if(document.hidden||hold)return;const raw=now-prev,dt=Math.max(0,Math.min(.05,raw/1000));prev=now;if(raw<400){slow=slow*.95+raw*.05;if(++cnt>50&&slow>25){cnt=0;if(isE()&&EA.lite<2&&dpr<1.75&&easy%2){easy++;EA.setLite(EA.lite+1);slow=16}else if(dpr>.9){easy++;dpr=Math.max(.9,dpr*.82);gl.setPixelRatio(dpr);resize();slow=16}else if(isE()&&EA.lite<2){EA.setLite(EA.lite+1);slow=16}}}tick(dt)}
+const say=()=>{if(EA.picNg){msg.textContent='地図の画像を読み込めませんでした。通信を確かめて、開き直してください。';return}const n=Math.round(100*boot.done/Math.max(1,boot.n));msg.textContent='3Dを準備しています'+(n<100?` ${n}%`:'')};
+function frame(now){requestAnimationFrame(frame);if(document.hidden||hold)return;const raw=now-prev,dt=Math.max(0,Math.min(.05,raw/1000));prev=now;if(!makeReady()){if(!msg.isConnected)document.body.append(msg);ready=false;slow=16;cnt=0;say();return}background(dt);if(raw<400&&boot.n===boot.done){slow=slow*.95+raw*.05;if(++cnt>(PC?24:50)&&slow>(PC?22:25)){cnt=0;if(isE()&&EA.lite<2&&(dpr<1.75||PC)&&easy%2){easy++;EA.setLite(EA.lite+1);slow=16}else if(dpr>LOW){easy++;dpr=Math.max(LOW,dpr*.82);gl.setPixelRatio(dpr);resize();slow=16}else if(isE()&&EA.lite<2){EA.setLite(EA.lite+1);slow=16}}}tick(dt)}
 function tick(dt){const k=still?1:1-Math.exp(-dt*5),d=dt*speed;clock.f=(clock.f||0)+1;clock.t+=isE()?dt:d;uT.value=clock.t;if(PL)PL.tick(dt);compass();
- if(isE()){EA.update(dt,cam,k);viewOff(k);sky.position.copy(cam.position);cam.updateMatrixWorld();gl.render(scene,cam);labelsE();if(!ready){ready=true;msg.remove()}return}
+ if(isE()){EA.update(dt,cam,k);viewOff(k);sky.position.copy(cam.position);cam.updateMatrixWorld();gl.render(scene,cam);if(!seen)look();labelsE();if(!ready){ready=true;msg.remove()}return}
  for(const[o,s,ax]of spin)o.rotation[ax||'y']+=s*Math.min(d,.2)*.6;
  if(view==='all'){for(const u of uni){u.p.lerp(uniGoal(u,tmp),k*.7);const y=u.p.y+Math.sin(clock.t*.6+u.n)*.09;u.o.position.set(u.p.x,y,u.p.z);const lo=-3.2,h=y-1.55-lo;u.pole.scale.y=Math.max(.01,h);u.pole.position.set(u.p.x,lo+h/2,u.p.z);u.foot.position.set(u.p.x,lo,u.p.z);if(u.o.userData.face)u.o.userData.face.quaternion.copy(cam.quaternion)}
   const a=uni[5].o.position,b=uni[6].o.position,ne=A.all.neutral.o;ne.position.set((a.x+b.x)/2,(a.y+b.y)/2+.2,(a.z+b.z)/2);
@@ -2005,6 +2084,10 @@ function tick(dt){const k=still?1:1-Math.exp(-dt*5),d=dt*speed;clock.f=(clock.f|
  viewOff(k);sky.position.copy(cam.position);
  cam.updateMatrixWorld();Lw.lerp(Lg,k*.6);LK.uL.value.copy(Lw).normalize().transformDirection(cam.matrixWorldInverse);
  gl.render(scene,cam);labels();if(!ready){ready=true;msg.remove()}}
+// 最初の1回だけ、地球が本当に映ったかを画面の点で確かめる。真っ黒なら、地図をそのまま貼った球に替える
+let seen=TEST&&!window.__look;function look(){if(EA.cur.d<6||nightNow())return;const p=tmp.set(0,0,0).project(cam),W_=gl.getContext(),w=W_.drawingBufferWidth,h=W_.drawingBufferHeight,r=vh/2/Math.tan(cam.fov*Math.PI/360)*10/Math.max(1,cam.position.length())*gl.getPixelRatio()*.55,a=new Uint8Array(4);let n=0,m=0;for(let i=0;i<16;i++){const q=i*2.4,k=Math.sqrt((i+.5)/16)*r,x=(p.x+1)/2*w+Math.cos(q)*k|0,y=(p.y+1)/2*h+Math.sin(q)*k|0;if(x<0||y<0||x>=w||y>=h)continue;m++;W_.readPixels(x,y,1,1,W_.RGBA,W_.UNSIGNED_BYTE,a);if(a[0]+a[1]+a[2]<40)n++}
+ if(m<8)return;seen=true;if(n>m*.6||EA.first[0].material.visible===false){boot.bad.push('earth dark '+n+'/'+m);EA.flat_();gl.render(scene,cam)}}
+const nightNow=()=>EA.getTime()!==0;
 function viewOff(k){off.x+=((ins.r-ins.l)/2-off.x)*k;off.y+=((ins.b-ins.t)/2-off.y)*k;cam.setViewOffset(vw,vh,off.x,off.y,vw,vh)}
 // 道具ボタンの場所。名前を重ねない
 let tb=null,tbT=-1;function toolBox(){if(clock.f!==tbT){tbT=clock.f;const r=$('#tools').getBoundingClientRect();tb=r.width?[r.left-4,r.top-4,r.right+4,r.bottom+4]:null}return tb}
@@ -2049,7 +2132,8 @@ const route=()=>{const m=location.hash.slice(1).split('-');if(VIEWS[m[0]])show(m
 addEventListener('hashchange',route);
 PL=makePlay({freeTouch(){P.clear();pinch=0;tw=null},T,EA,LK,V,$,cam,scene,still,uT,svg,esc,Q,L,pick,show,step,measure,resize,focusCam,goHome,open_,norm,hit,project,wxBtn,setMode(){tools();wxBtn();measure();sizeLabels()},get view(){return view},get sel(){return sel},set sel(v){sel=v},bars,slide,build,setHash,get vw(){return vw},get vh(){return vh},turn(a){Q.th+=a;S.th+=a}});
 resize();if(/^#\w/.test(location.hash)){route();resize();goHome();if(sel)focusCam()}else PL.intro();marks();requestAnimationFrame(frame);
-window.__t={PL,scene,gl,step,info,S,Q,tick,scr,show,pick,EA,cam,settle(){for(let i=0;i<(isE()?2:5);i++)tick(i?.9:4)},hold(v){hold=v}};
+const expose=()=>{window.__t={PL,boot,scene,gl,step,info,S,Q,tick,scr,show,pick,EA,cam,settle(){for(let i=0;i<(isE()?2:5);i++)tick(i?.9:4)},hold(v){hold=v}}};
+if(!TEST)expose();else{const w=()=>{hold=false;const ok=makeReady();hold=true;if(ok)background(0);if(ok&&later===2)expose();else setTimeout(w,15)};w()}
 }
 }
 
