@@ -9,12 +9,12 @@
 <link rel="preload" as="script" href="three.min.js?v=128">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=c9878693) format("woff2");}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-la-400.woff2?v=b89e5555) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=e69ded7f) format("woff2");}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-la-700.woff2?v=03116c61) format("woff2");unicode-range:U+0-FF}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=ff863464) format("woff2");}
-@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-la-900.woff2?v=81d5c076) format("woff2");unicode-range:U+0-FF}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-ja-400.woff2?v=2e996467) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-la-400.woff2?v=7f0cddfa) format("woff2");unicode-range:U+0-FF}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-ja-700.woff2?v=9bc5a834) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-la-700.woff2?v=a10c00ee) format("woff2");unicode-range:U+0-FF}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-ja-900.woff2?v=29f74b61) format("woff2");}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url(fonts/zen-la-900.woff2?v=ad0b473e) format("woff2");unicode-range:U+0-FF}
 :root{color-scheme:light;--bg:#070b0e;--paper:#fbfdfc;--tint:#e6eff0;--line:#c9d7d9;--ink:#12242d;--sub:#4b626b;--hot:#ff6a4a;--ih:88px;--nh:62px;--sb:env(safe-area-inset-bottom,0px);
 --edge:1.5px 0 0 #0b1a22,-1.5px 0 0 #0b1a22,0 1.5px 0 #0b1a22,0 -1.5px 0 #0b1a22,1.1px 1.1px 0 #0b1a22,-1.1px 1.1px 0 #0b1a22,1.1px -1.1px 0 #0b1a22,-1.1px -1.1px 0 #0b1a22}
 *{box-sizing:border-box;min-width:0}
@@ -130,6 +130,7 @@ dt,dd{margin:0;padding:5px 0;border-top:1px solid var(--line)}dt{color:var(--sub
 #fast.on{background:var(--ink)!important;color:#fff}
 #fhint{left:50%;bottom:calc(238px + var(--sb));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;color:#fff;font-weight:900;font-size:17px;line-height:1.5;text-shadow:var(--edge);pointer-events:none;transition:opacity .4s}
 #fhint.off{opacity:0}
+@media(min-width:1000px){#fhint.pc{bottom:44px}}
 #fpass{left:16px;bottom:calc(34px + var(--sb));max-width:calc(100% - 146px);text-align:left;padding:8px 14px;line-height:1.35}
 #fpass span{display:block;color:var(--sub);font-size:13px;font-weight:700}
 #fcard,#tcard,#qcard{left:10px;right:10px;bottom:calc(10px + var(--sb));padding:14px 16px 14px;border-radius:14px!important;max-width:520px;margin:0 auto}
@@ -1630,42 +1631,50 @@ function choose(v,id){close();if(mode==='fly'){dest(id);return}if(X.view===v)X.p
 
 /* ---- 空を飛ぶ ---- */
 const A=EA.air,spot=id=>EA.spots.find(s=>s.e.id===id);let st=null,hintT=0,pass=null,passT=0,played=store.get('fly2')||0;
+// パソコンでは、キーの使い方を最初の1回だけ短く出す
+const PC=matchMedia('(hover:hover) and (pointer:fine)').matches;let kh=PC&&!store.get('fkey');if(PC)$('#fhint').classList.add('pc');
 function fly(id){close();const s=spot(id||X.sel)||(X.view==='earth'&&EA.cur.d<8?null:spot('kame'));const far=id&&X.view==='earth'&&EA.cur.d<6&&spotNear()!==spot(id);
- if(X.view!=='earth')X.show('earth');setMode('fly');EA.airStart(far?null:s);if(far){EA.raise1(spot(id));A.to=spot(id)}pass=null;$('#fdest').hidden=true;halt();hint(played?'':'「すすむ」を押している間だけ、進みます');hintT=0;$('#fgear').hidden=false;$('#fcard').hidden=true;$('#fpass').hidden=true;$('#fast').hidden=false;sfx('go')}
+ if(X.view!=='earth')X.show('earth');setMode('fly');EA.airStart(far?null:s);if(far){EA.raise1(spot(id));A.to=spot(id)}pass=null;$('#fdest').hidden=true;held.clear();halt();hint(kh?'矢印キーで、向きと高さを変えます。「すすむ」かスペースキーで進みます':played?'':HINT[0]);hintT=0;$('#fgear').hidden=false;$('#fcard').hidden=true;$('#fpass').hidden=true;$('#fast').hidden=false;sfx('go')}
 function hint(t){const e=$('#fhint');if(t)e.textContent=t;e.classList.toggle('off',!t)}
 function land(out){halt();const s=out?null:A.at&&A.at.e.id?A.at:spotNear();EA.airOff();setMode(null);if(s)X.pick(s.e.id);else{X.sel=null;X.build();X.bars();X.slide();X.setHash()}}
 function dest(id){const s=spot(id);if(!s)return;hideCard();EA.raise1(s);A.at=null;A.to=s;halt();hint('');sfx('go');pass=null;$('#fpass').hidden=true}
 function hideCard(){API.card=false;$('#fcard').hidden=true;$('#fast').hidden=$('#fgear').hidden=false;X.measure()}
 const FAM=['kame','west','goku','karin','papaya','satan','frypan','pilaf','central','north','penguin','gohant','south','east','muscle','yunza','cellgame','x_desert','baba','x_ice'];let been=[];
 function nextOf(s){been.push(s.e.id);const a=FAM.filter(i=>!been.includes(i));if(!a.length)been=[s.e.id];const c=(a.length?a:FAM).map(spot).filter(q=>q!==s);c.sort((p,q)=>p.d.angleTo(s.d)-q.d.angleTo(s.d));return c[0]}
-A.onArrive=s=>{const e=s.e;if(!e.id){A.at=null;return}const n=nextOf(s);API.card=true;halt();$('#fast').hidden=$('#fgear').hidden=true;$('#fpass').hidden=true;const c=$('#fcard');c.hidden=false;c.innerHTML=`<h2>${esc(e.n)}<button data-m="hover">自分で飛ぶ</button></h2><p>${esc(e.p)}</p><div class="row"><button class="go" data-dest="${n.e.id}">${esc(n.e.n.length>9?'次の場所':n.e.n)}へ飛ぶ</button><button class="sub" data-m="land">ここでおりる</button></div>`;X.measure();sfx('arrive');burst(/arena|ring/.test(e.kind)?'party':'star',X.vw/2,X.vh*.36)};
+A.onArrive=s=>{const e=s.e;if(!e.id){A.at=null;return}const n=nextOf(s);API.card=true;halt();if(PC)hint('');$('#fast').hidden=$('#fgear').hidden=true;$('#fpass').hidden=true;const c=$('#fcard');c.hidden=false;c.innerHTML=`<h2>${esc(e.n)}<button data-m="hover">自分で飛ぶ</button></h2><p>${esc(e.p)}</p><div class="row"><button class="go" data-dest="${n.e.id}">${esc(n.e.n.length>9?'次の場所':n.e.n)}へ飛ぶ</button><button class="sub" data-m="land">ここでおりる</button></div>`;X.measure();sfx('arrive');burst(/arena|ring/.test(e.kind)?'party':'star',X.vw/2,X.vh*.36)};
 function flyTick(dt){A.pause=!$('#list').hidden;if(!A.on)return;lines+=((A.v>.75?Math.min(1,(A.v-.6)*.9):0)-lines)*Math.min(1,dt*5);hintT+=dt;
  const fs_=A.to?'とまる':'すすむ';if(fs_!==fst){fst=fs_;fast.textContent=fst;fast.classList.toggle('stop',!!A.to)}
  const f=$('#fdest');if(A.to){f.hidden=false;const t=A.to.e.n;if(f.dataset.t!==t){f.dataset.t=t;f.lastElementChild.textContent=t+'へ'}f.firstElementChild.style.transform=`rotate(${(A.brg*57.3).toFixed(0)}deg)`}else f.hidden=true;
  if((passT-=dt)<0&&!(A.at&&A.at.e.id)&&!A.to){passT=.3;const s=spotNear(),k=s&&A.alt<.45?s:null;if(k!==pass){pass=k;const b=$('#fpass');b.hidden=!k;if(k)b.innerHTML=`${esc(k.e.n)}<span>立ち寄って見る</span>`}}
- if(!played&&hintT>4&&!st&&!A.to&&!A.at&&!A.go){hint(['「すすむ」を押している間だけ、進みます','画面をなぞると、向きが変わります','指を上へ動かすと、高く上がります','地面をタップすると、そこへ飛びます'][(hintT/4|0)%4])}}
+ if(kh){if(hintT>9){kh=false;store.set('fkey',1);hint('')}}else if(!played&&hintT>4&&!st&&!A.to&&!A.at&&!A.go){hint(HINT[(hintT/4|0)%4])}}
+const HINT=PC?['「すすむ」かスペースキーを押している間だけ、進みます','← → キーで、向きが変わります','↑ ↓ キーで、高さが変わります','地面をクリックすると、そこへ飛びます']:['「すすむ」を押している間だけ、進みます','画面をなぞると、向きが変わります','指を上へ動かすと、高く上がります','地面をタップすると、そこへ飛びます'];
 const stick=$('#stick'),nub=stick.firstElementChild;
 // 最初の画面とツアーは、画面にさわった時点で止めて、そのまま自由に動かせるようにする
 function free(){if(mode==='tour'){if(tr&&!tr.pause){tourPause(1);toast('止めました。自由に動かせます',2000)}}else if(mode==='intro'){setMode(null);EA.stop();EA.to.d=Math.min(EA.to.d,EA.over()*1.05);return EA.to.d}return 0}
-const two=new Map();let pz=0;const rest=()=>{st=null;A.sx=A.sy=0;stick.hidden=true};
+const two=new Map();let pz=0;const rest=()=>{st=null;steer();stick.hidden=true};
 function pinchAir(k){A.z=Math.max(.6,A.z*k);if(A.z>9){land(1);EA.zoom(1.5)}}
 function down(e){if(mode!=='fly')return false;if(e.isPrimary){two.clear();rest()}two.set(e.pointerId,[e.clientX,e.clientY]);if(two.size>1){rest();pz=0;return true}st={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};return true}
 function move(e){if(mode!=='fly')return false;const q=two.get(e.pointerId);if(q){q[0]=e.clientX;q[1]=e.clientY}if(two.size>1){const[a,b]=[...two.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pz&&d>1)pinchAir(pz/d);pz=d;return true}if(!st||st.id!==e.pointerId)return true;const dx=e.clientX-st.x,dy=e.clientY-st.y,l=Math.hypot(dx,dy);st.m=Math.max(st.m,l);if(st.m>8){if(A.at||A.to){A.at=A.to=null;hideCard()}if(stick.hidden){stick.hidden=false;stick.style.left=st.x+'px';stick.style.top=st.y+'px'}const k=Math.min(1,l/56)/(l||1),q=v=>Math.sign(v)*Math.pow(Math.abs(v),1.35);A.sx=q(dx*k);A.sy=q(-dy*k);nub.style.transform=`translate(${dx*k*36}px,${dy*k*36}px)`;}return true}
-function up(e,id){if(mode!=='fly')return false;two.delete(e.pointerId);pz=0;if(!st||st.id!==e.pointerId)return true;const m=st.m;st=null;A.sx=A.sy=0;stick.hidden=true;if(m<=8&&e.type==='pointerup'){if(tapGem(e.clientX,e.clientY))return true;const i=id||X.hit(e.clientX,e.clientY);if(i)dest(i);else{const p=touch(e.clientX,e.clientY);if(p&&A.on){hideCard();hint('');A.at=null;halt();A.to={e:{id:'',n:'タップした場所',kind:''},d:p.d.clone(),R:-.009,near:0,mesh:1};pass=null;$('#fpass').hidden=true}}}return true}
+function up(e,id){if(mode!=='fly')return false;two.delete(e.pointerId);pz=0;if(!st||st.id!==e.pointerId)return true;const m=st.m;rest();if(m<=8&&e.type==='pointerup'){if(tapGem(e.clientX,e.clientY))return true;const i=id||X.hit(e.clientX,e.clientY);if(i)dest(i);else{const p=touch(e.clientX,e.clientY);if(p&&A.on){hideCard();hint('');A.at=null;halt();A.to={e:{id:'',n:'タップした場所',kind:''},d:p.d.clone(),R:-.009,near:0,mesh:1};pass=null;$('#fpass').hidden=true}}}return true}
 // 「すすむ」は押している間だけ進む。自動で飛んでいる間は「とまる」になる
 const fast=$('#fast'),GEAR=[['ゆっくり',.12],['ふつう',.26],['はやい',.7]];let gear=store.get('gear')||0,fid=null,fst='';A.gear=GEAR[gear][1];
-const setGo=v=>{A.go=v;fast.classList.toggle('on',v)},halt=()=>{fid=null;setGo(false)};
+// 進むのは、ボタン(btn)か、スペース・Shiftキーのどれかを押している間。片方を離しても、もう片方を押していれば進み続ける
+const KEY={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d',Space:'b',ShiftLeft:'b',ShiftRight:'b'},held=new Set();let btn=false;
+const on=k=>{for(const c of held)if(KEY[c]===k)return 1;return 0},steer=()=>{A.sx=on('r')-on('l');A.sy=on('u')-on('d')};
+const setGo=()=>{const v=btn||!!on('b');A.go=v;fast.classList.toggle('on',v)},free_=()=>{fid=null;btn=false;setGo()},halt=()=>{for(const c of[...held])if(KEY[c]==='b')held.delete(c);free_()};
 function gearBtn(){$('#fgear').innerHTML=`<span>速さ</span>${GEAR[gear][0]}<i class="gm">${GEAR.map((_,i)=>`<i${i<=gear?' class="on"':''}></i>`).join('')}</i>`}gearBtn();
-function press(){if(A.to){A.to=null;setGo(false);sfx('tap');return false}if(A.at){A.at=null;hideCard()}setGo(true);if(played<2){played=2;store.set('fly2',2);hint('')}return true}
-fast.addEventListener('pointerdown',e=>{if(!press()){fid=null;return}fid=e.pointerId;try{fast.setPointerCapture(e.pointerId)}catch(x){}});
+function press(){if(A.to){A.to=null;halt();sfx('tap');return false}if(A.at){A.at=null;hideCard()}btn=true;setGo();learnt();return true}
+function learnt(){if(played<2){played=2;store.set('fly2',2);if(!kh)hint('')}}
+fast.addEventListener('pointerdown',e=>{if(e.button)return;if(!press()){fid=null;return}fid=e.pointerId;try{fast.setPointerCapture(e.pointerId)}catch(x){}});
 // 指がボタンから大きく外れたら止まり、戻すとまた進む
-fast.addEventListener('pointermove',e=>{if(fid!==e.pointerId)return;const r=fast.getBoundingClientRect(),v=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<r.width*.95;if(v!==A.go)setGo(v)});
-for(const t of['pointerup','pointercancel','lostpointercapture'])fast.addEventListener(t,e=>{if(fid===e.pointerId)halt()});
-fast.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});for(const t of['touchend','touchcancel'])fast.addEventListener(t,e=>{if(!e.targetTouches.length)halt()});
+fast.addEventListener('pointermove',e=>{if(fid!==e.pointerId)return;const r=fast.getBoundingClientRect(),v=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<r.width*.95;if(v!==btn){btn=v;setGo()}});
+for(const t of['pointerup','pointercancel','lostpointercapture'])fast.addEventListener(t,e=>{if(fid===e.pointerId)free_()});
+fast.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});for(const t of['touchend','touchcancel'])fast.addEventListener(t,e=>{if(!e.targetTouches.length)free_()});
 for(const q of[fast,$('#hfly')])q.addEventListener('contextmenu',e=>e.preventDefault());
-const drop=()=>{halt();for(const k in keys)keys[k]=false;rest();two.clear()};addEventListener('blur',drop);document.addEventListener('visibilitychange',drop);
-const keys={};function key(e,dn){if(e.target.id==='q')return true;if(!$('#src').hidden)return false;if(e.key==='Escape'&&dn){if(!$('#list').hidden||!$('#stones').hidden||!$('#pnl').hidden||!$('#set').hidden){close();return true}if(mode==='fly'){land();return true}if(mode==='tour'){tourEnd();return true}if(mode==='quiz'){qEnd();return true}if(mode==='clean'){setMode(null);return true}}
- if(mode==='tour'&&dn){if(e.key==='ArrowRight')tourNext();else if(e.key==='ArrowLeft')tourNext(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tourPause(!tr.pause)}}if(mode==='quiz'&&dn&&/^[1-4]$/.test(e.key)&&qz.c)qAns(qz.c[e.key-1]);if(mode==='tour'||mode==='intro'||mode==='quiz')return true;if(mode!=='fly')return false;const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d',' ':'b',Shift:'b'}[e.key];if(!k)return true;if(e.key===' '&&e.target.tagName==='BUTTON')e.target.blur();e.preventDefault();if(e.repeat)return true;if(dn&&k==='b'&&A.to){A.to=null;return true}keys[k]=dn;if(dn&&(A.at||A.to)){A.at=A.to=null;hideCard()}A.sx=(keys.r?1:0)-(keys.l?1:0);A.sy=(keys.u?1:0)-(keys.d?1:0);setGo(!!keys.b);if(keys.b&&played<2){played=2;store.set('fly2',2);hint('')}return true}
+const drop=()=>{held.clear();halt();rest();two.clear()};addEventListener('blur',drop);document.addEventListener('visibilitychange',drop);
+function key(e,dn){const c=e.code;if(!dn&&held.delete(c)&&mode==='fly'){steer();setGo()}if(e.target.id==='q')return true;if(!$('#src').hidden)return false;if(e.key==='Escape'&&dn){if(!$('#list').hidden||!$('#stones').hidden||!$('#pnl').hidden||!$('#set').hidden){close();return true}if(mode==='fly'){land();return true}if(mode==='tour'){tourEnd();return true}if(mode==='quiz'){qEnd();return true}if(mode==='clean'){setMode(null);return true}}
+ if(mode==='tour'&&dn){if(e.key==='ArrowRight')tourNext();else if(e.key==='ArrowLeft')tourNext(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tourPause(!tr.pause)}}if(mode==='quiz'&&dn&&/^[1-4]$/.test(e.key)&&qz.c)qAns(qz.c[e.key-1]);if(mode==='tour'||mode==='intro'||mode==='quiz')return true;if(mode!=='fly')return false;const k=KEY[c];if(!k||dn&&(e.ctrlKey||e.metaKey||e.altKey))return true;if(c==='Space'&&e.target.tagName==='BUTTON')e.target.blur();e.preventDefault();if(e.repeat||!dn)return true;
+ if(k==='b'&&A.to){A.to=null;return true}held.add(c);if(A.at||A.to){A.at=A.to=null;hideCard()}steer();setGo();if(k==='b')learnt();return true}
 
 /* ---- 光る石 ---- */
 let got=new Set((store.get('gems')||[]).filter(i=>i<GEMS.length));const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{op:{value:0}},vertexShader:`attribute vec3 c;varying vec3 K;varying float Y;void main(){K=c;Y=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 K;varying float Y;uniform float op;void main(){gl_FragColor=vec4(K*(1.-Y)*(1.-Y)*op,1.);}`});
