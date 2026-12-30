@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <script>
-/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
 </script>
 <style>
 :root{--ink:#2a2622;--sub:#6f665d;--mute:#a49a8f;--base:#f6f2ea;--paper:#fffdf9;--line:#e3dbcf;--gold:#a8834a;--gold-d:#8a6a39;--gold-l:#d9c29a;--dark:#24201c;--ok:#3f7a5a;--warn:#b5642a;--max:1120px;--fz-en:"Cormorant Garamond",serif;--fz-m:"Shippori Mincho",serif}
@@ -256,8 +254,8 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 </div>
 <main id="top">
  <section class="hero" id="hero">
-  <div class="sl on"><img src="images/exterior.jpg" data-u="1771877538970-a8273438df6b" data-w="1920" alt="夜の店先とのれん"></div>
-  <div class="sl"><img src="images/chef-counter.jpg" data-u="1522701025355-3b334358d451" data-w="1920" alt="カウンターの向こうの板場" loading="lazy"></div>
+  <div class="sl on"><img src="images/exterior.jpg?v=20261230" alt="夜の店先とのれん"></div>
+  <div class="sl"><img src="images/chef-counter.jpg?v=20261230" alt="カウンターの向こうの板場" loading="lazy"></div>
   <div class="sl"><img src="images/afcc-0.webp" alt="店の入口ののれん" loading="lazy"></div>
   <div class="copy">
    <span class="en">Seasonal Japanese cuisine — Naha</span>
@@ -304,7 +302,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="stage">
    <div class="bg on"><img src="images/afcc-8.webp" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/afcc-1.webp" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/tempura.jpg" data-u="1570078362689-c57c33cca104" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/tempura.jpg?v=20261230" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/afcc-7.webp" alt="" loading="lazy"></div>
    <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
    <div class="tm"><b id="tmb">18:00</b><span id="tml">乾杯・先付</span></div>
@@ -324,7 +322,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="ttl c rv"><span class="en">Course</span><h2>お料理</h2><p>価格はすべて税込・お一人様です。お飲み物は別にいただきます。</p></div>
    <div class="pick-list" role="group" aria-label="お食事の目的"><b>お食事の目的</b><button type="button" aria-pressed="true" data-items="*">すべて</button><button type="button" aria-pressed="false" data-items="01">夜のコース</button><button type="button" aria-pressed="false" data-items="2">記念日</button><button type="button" aria-pressed="false" data-items="3">土日の昼</button><span aria-live="polite"></span></div><div class="courses">
     <article class="co rv"><div class="im"><img src="images/afcc-5.webp" alt="季節のお造り" loading="lazy"></div><div><span class="en">Koyomi</span><h3>季節のおまかせ「暦」</h3><p class="pr">9,900円<small>全8品</small></p><p>先付から甘味まで、その月の献立をひと通り。初めての方にいちばんおすすめしています。</p><span class="dl">前日まで・ご滞在2時間半</span></div></article>
-    <article class="co rv d1"><div class="im"><img src="images/tempura.jpg" data-u="1740982931610-9309b6e88f30" data-w="700" alt="旬菜コースの揚物" loading="lazy"></div><div><span class="en">Irodori</span><h3>旬菜コース「彩」</h3><p class="pr">6,600円<small>全6品</small></p><p>品数を少し抑えて、揚物を加えた献立です。お仕事帰りや、軽めに済ませたい日に。</p><span class="dl">前日まで・ご滞在2時間</span></div></article>
+    <article class="co rv d1"><div class="im"><img src="images/tempura-course.jpg?v=20261230" alt="旬菜コースの揚物" loading="lazy"></div><div><span class="en">Irodori</span><h3>旬菜コース「彩」</h3><p class="pr">6,600円<small>全6品</small></p><p>品数を少し抑えて、揚物を加えた献立です。お仕事帰りや、軽めに済ませたい日に。</p><span class="dl">前日まで・ご滞在2時間</span></div></article>
     <article class="co rv d2"><div class="im"><img src="images/afcc-6.webp" alt="和菓子の甘味" loading="lazy"></div><div><span class="en">Anniversary</span><h3>記念日プラン</h3><p class="pr">12,100円<small>2名様から</small></p><p>「暦」に乾杯酒、お名前入りの甘味、記念写真のプリントをお付けします。</p><span class="dl">2日前まで・個室もご指定可</span></div></article>
     <article class="co rv d3"><div class="im"><img src="images/afcc-7.webp" alt="焼魚の御膳" loading="lazy"></div><div><span class="en">Lunch</span><h3>昼の御膳</h3><p class="pr">3,300円<small>土日のみ</small></p><p>焼魚に小鉢二品、ご飯とお椀。昼は四回転だけの、ゆっくりした営業です。</p><span class="dl">当日も受付・ご滞在1時間半</span></div></article>
    </div>
