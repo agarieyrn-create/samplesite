@@ -10,8 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Josefin+Sans:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
 </script>
 <style>
 :root{
@@ -250,7 +248,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <main id="top">
  <!-- 写真が横にめくれるように切り替わる -->
  <section class="hero" id="hero">
-  <div class="sl on" data-t="南城市・平屋の家"><img src="images/hero-1.jpg" data-u="1747892736982-ee5fb3f6481f" data-w="1920" alt="日差しを受ける木造の家"></div>
+  <div class="sl on" data-t="南城市・平屋の家"><img src="images/hero-1.jpg?v=20261231" alt="日差しを受ける木造の家"></div>
   <div class="sl" data-t="木の梁を見せた居間"><img src="images/hero-2.jpg?v=20261215" alt="木の梁がある部屋" loading="lazy"></div>
   <div class="sl" data-t="庭に面した縁側"><img src="images/hero-3.jpg?v=20261215" alt="庭に面した木の廊下" loading="lazy"></div>
   <div class="sl" data-t="芝生のある小さな家"><img src="images/hero-4.jpg?v=20261215" alt="芝生と小さな木の家" loading="lazy"></div>
@@ -286,8 +284,8 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="ttl rv"><span class="en">Our policy</span><h2>家づくりで、大切にしていること</h2><p>建てる前の相談から、住んだあとの手入れまで。同じ大工が、ずっと担当します。</p></div>
    <div class="values">
     <div class="val rv"><div class="im"><img src="images/2eb2-8.webp" alt="木材に墨付けをする手元" loading="lazy"></div><div><span class="no">01</span><h3>大工が、自分の手で刻む</h3><p>柱や梁は、工場で切るのではなく、自社の作業場で一本ずつ加工しています。</p></div></div>
-    <div class="val rv d1"><div class="im"><img src="images/value-2.jpg" data-u="1749646594612-cd0a2fd0b584" data-w="800" alt="風が抜ける縁側" loading="lazy"></div><div><span class="no">02</span><h3>沖縄の気候に合わせる</h3><p>窓の位置と軒の深さで、風を通して日差しをさえぎる。エアコンに頼りすぎない家にします。</p></div></div>
-    <div class="val rv d2"><div class="im"><img src="images/value-3.jpg" data-u="1632790929202-a79cd10d9076" data-w="800" alt="木の家具がある部屋" loading="lazy"></div><div><span class="no">03</span><h3>建てたあとも、近くにいる</h3><p>事務所から車で30分以内の地域だけで建てています。困ったときに、すぐ行ける距離です。</p></div></div>
+    <div class="val rv d1"><div class="im"><img src="images/value-2.jpg?v=20261231" alt="風が抜ける縁側" loading="lazy"></div><div><span class="no">02</span><h3>沖縄の気候に合わせる</h3><p>窓の位置と軒の深さで、風を通して日差しをさえぎる。エアコンに頼りすぎない家にします。</p></div></div>
+    <div class="val rv d2"><div class="im"><img src="images/value-3.jpg?v=20261231" alt="木の家具がある部屋" loading="lazy"></div><div><span class="no">03</span><h3>建てたあとも、近くにいる</h3><p>事務所から車で30分以内の地域だけで建てています。困ったときに、すぐ行ける距離です。</p></div></div>
    </div>
   </div>
  </section>
@@ -399,7 +397,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
 <footer>
  <a class="logo" href="#top"><span><b>なんじょう工務店</b><small>Nanjo Komuten</small></span></a>
  <nav><a href="#values">考え方</a><a href="#build">家ができるまで</a><a href="#works">施工事例</a><a href="#reform">リフォーム</a><a href="#company">会社案内</a></nav>
- <p class="copy">© Nanjo Komuten (sample)　このサイトは制作サンプルです。会社名・人物・住所・価格・許可番号は架空です。写真はAI生成イメージと、一部Unsplashの参考素材です。</p>
+ <p class="copy">© Nanjo Komuten (sample)　このサイトは制作サンプルです。会社名・人物・住所・価格・許可番号は架空です。写真は制作サンプル用のイメージ（AI生成を含む）です。</p>
 </footer>
 
 <div class="mbar" id="mbar"><a class="btn btn-o" href="tel:0980000000">電話</a><a class="btn btn-g" href="#contact">相談する</a></div>
