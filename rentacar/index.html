@@ -9,10 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-<script>
-/* 写真: images/ に同じ名前の写真があればそれを使い、なければ仮の写真(Unsplash)を表示 */
-addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.u&&!t.dataset.f){t.dataset.f=1;t.src='https://images.unsplash.com/photo-'+t.dataset.u+'?auto=format&fit=crop&q=75&w='+(t.dataset.w||1000)}},true);
-</script>
 <style>
 :root{
   --ink:#1d3140;--sub:#566a77;--mute:#8d9ca5;
@@ -346,7 +342,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
    <div class="bg on"><img src="images/flow-1.jpg?v=20261231" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/flow-2.jpg?v=20261231" alt="" loading="lazy"></div>
    <div class="bg"><img src="images/flow-3.jpg?v=20261231" alt="" loading="lazy"></div>
-   <div class="bg"><img src="images/flow-4.jpg" data-u="1769321725199-fb4d1c22f5ca" data-w="1920" alt="" loading="lazy"></div>
+   <div class="bg"><img src="images/flow-4.jpg?v=20270102" alt="" loading="lazy"></div>
    <div class="head"><span class="en">Flow</span><h2>空港に着いてから、出発まで</h2></div>
    <div class="clock"><b id="clk">14:00</b><small id="clkl">那覇空港に到着</small></div>
    <div class="route" id="route"><svg class="car-ic" id="carIc" viewBox="0 0 48 30" aria-hidden="true"><path d="M3 20l4-9a5 5 0 0 1 4.6-3h20.8a5 5 0 0 1 4.6 3l4 9v5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1.5H8V25a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#f6c445"/><path d="M9 17l3-6h20l3 6z" fill="#0b3a52" opacity=".55"/></svg><i class="on"></i><i></i><i></i><i></i></div>
@@ -376,9 +372,9 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="wrap">
    <div class="ttl rv"><span class="en">Drive course</span><h2>店主おすすめのドライブコース</h2><p>鍵をお渡しするときに、手書きの地図もお付けしています。</p></div>
    <div class="spots">
-    <figure class="a rv"><img src="images/drive-1.jpg" data-u="1633311764953-e415d9c074ab" data-w="1200" alt="白い砂浜と遠くに見える橋" loading="lazy"><figcaption><b>北部の島めぐりコース</b><span>お店から約1時間40分・橋を渡って島のビーチへ</span></figcaption></figure>
-    <figure class="rv d1"><img src="images/drive-2.jpg" data-u="1754228781615-cc3d79670b0e" data-w="800" alt="穏やかな海でパドルボードをする人" loading="lazy"><figcaption><b>西海岸サンセットコース</b><span>お店から約50分・夕方の海沿いを北へ</span></figcaption></figure>
-    <figure class="rv d2"><img src="images/drive-3.jpg" data-u="1664888883235-dd2b4055ae26" data-w="800" alt="静かなビーチ" loading="lazy"><figcaption><b>南部の静かな海コース</b><span>お店から約30分・最終日にもおすすめ</span></figcaption></figure>
+    <figure class="a rv"><img src="images/drive-1.jpg?v=20270102" alt="白い砂浜と遠くに見える橋" loading="lazy"><figcaption><b>北部の島めぐりコース</b><span>お店から約1時間40分・橋を渡って島のビーチへ</span></figcaption></figure>
+    <figure class="rv d1"><img src="images/drive-2.jpg?v=20270102" alt="夕日が沈む海でパドルボードをする人" loading="lazy"><figcaption><b>西海岸サンセットコース</b><span>お店から約50分・夕方の海沿いを北へ</span></figcaption></figure>
+    <figure class="rv d2"><img src="images/drive-3.jpg?v=20270102" alt="静かなビーチ" loading="lazy"><figcaption><b>南部の静かな海コース</b><span>お店から約30分・最終日にもおすすめ</span></figcaption></figure>
    </div>
   </div>
  </section>
@@ -415,7 +411,7 @@ a.pf-home{font:500 13px/1.5 system-ui,sans-serif;text-decoration:underline;text-
   <div class="wrap">
    <div class="ttl rv"><span class="en">Access</span><h2>アクセス・営業時間</h2></div>
    <div class="access">
-    <div class="rv"><div class="ph"><img src="images/shop.jpg" data-u="1630165356623-266076eaceb6" data-w="1000" alt="お店の駐車場に並ぶ車" loading="lazy"></div></div>
+    <div class="rv"><div class="ph"><img src="images/shop.jpg?v=20270102" alt="お店の駐車場に並ぶ車" loading="lazy"></div></div>
     <div class="rv d1">
      <dl>
       <dt>店名</dt><dd>ゆいまーるレンタカー</dd>
